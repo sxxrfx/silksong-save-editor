@@ -1,0 +1,6 @@
+# Never commit anyone's save
+*.dat
+backups/
+__pycache__/
+.DS_Store
+node_modules/
