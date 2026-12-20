@@ -323,8 +323,10 @@
   }
 
   // ---- Changes list ----
+  const crestName = (id) => { const e = sections.find((s) => s.id === "crests").groups()[0].entries.find((x) => x.field === id); return e ? e.name : id; };
   function changeName(d) {
     const look = { Tools: "tools", ToolEquips: "crests", Collectables: "items", Relics: "relics", MateriumCollected: "materium", MementosDeposited: "items", QuestCompletionData: "quests", EnemyJournalKillData: "journal", ToolLiquids: "tools" }[d.field];
+    if (look === "crests") return crestName(d.name);
     if (look) return (cat[look].find((x) => x.id === d.name) || {}).name || d.name;
     if (d.name) return d.name;
     const plain = { CurrentCrestID: "Equipped crest", act2Started: "Act II started", blackThreadWorld: "Act III started", ShellShards: "Shell Shards", geo: "Rosaries" }[d.field];
@@ -343,7 +345,7 @@
     const list = diffs();
     if (!list.length) return $("diff").close();
     $("diff-list").replaceChildren(...list.slice(0, 400).map((d) => {
-      const from = brief(d.from), to = brief(d.to);
+      const say = d.field === "CurrentCrestID" ? crestName : brief, from = say(d.from), to = say(d.to);
       return el("li", {}, el("div", {}, changeName(d), el("span", {}, from === to ? "details changed" : `${from} → ${to}`)), el("button", { type: "button", class: "quiet", onclick: () => { commit(() => [d, ...d.with].forEach((x) => Core.revert(state.orig, state.save, x))); showDiff(); } }, "Revert"));
     }));
     if (!$("diff").open) $("diff").showModal();
