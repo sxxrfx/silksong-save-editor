@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silksong Save Editor</title>
+<meta name="description" content="Edit Hollow Knight: Silksong saves in your browser: tools, crests, items, wishes, journal, travel and story, with the game’s own icons.">
+<meta property="og:title" content="Silksong Save Editor">
+<meta property="og:description" content="Edit Hollow Knight: Silksong saves in your browser, with the game’s own icons.">
+<meta property="og:image" content="https://sxxrfx.github.io/silksong-save-editor/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07090f">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/theme/hp.webp" type="image/webp">
+<link rel="preload" href="fonts/Cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="backdrop" aria-hidden="true"></div>
+
+<main id="start">
+  <header class="title">
+    <img src="assets/theme/Hornet_Title_Fleur_top.webp" alt="" width="222" height="47">
+    <h1>Silksong <span>Save Editor</span></h1>
+    <img src="assets/theme/Hornet_Title_Fleur_bot.webp" alt="" width="306" height="72">
+  </header>
+  <p id="start-error" class="error" role="alert" hidden></p>
+  <div id="slots" hidden></div>
+  <section id="open">
+    <label id="drop" class="drop">
+      <input id="file" type="file" accept=".dat,.json" aria-describedby="drop-hint">
+      <strong>Choose a save file</strong>
+      <span id="drop-hint">or drop it here. It’s called user1.dat, user2.dat, user3.dat or user4.dat.</span>
+    </label>
+    <div class="where">
+      <h2>Where your saves are</h2>
+      <div id="os" class="pick" role="radiogroup" aria-label="Your system"></div>
+      <p class="path"><code id="path"></code><button id="copy" class="quiet" type="button">Copy</button></p>
+      <p id="path-hint" class="hint"></p>
+    </div>
+    <p class="start-foot"><button id="sample" class="quiet" type="button">Try it with a sample save</button></p>
+  </section>
+  <footer>
+    <p>Your save stays on this computer. Nothing is uploaded.</p>
+    <p>An unofficial fan project. Game art and text © Team Cherry. <a href="https://github.com/sxxrfx/silksong-save-editor">Source code</a></p>
+  </footer>
+</main>
+
+<div id="editor" hidden>
+  <header id="top">
+    <div id="hud" aria-label="Summary"></div>
+    <div class="file"><strong id="file-name"></strong><span id="file-note"></span></div>
+    <div class="acts">
+      <button id="undo" class="quiet" type="button" title="Undo (Ctrl or ⌘ Z)">Undo</button>
+      <button id="changes" class="quiet" type="button"></button>
+      <button id="close" class="quiet" type="button">Close</button>
+      <button id="save" class="main" type="button"></button>
+    </div>
+  </header>
+  <nav id="tabs" role="tablist" aria-label="Sections"></nav>
+  <div id="body">
+    <section id="pane" role="tabpanel" tabindex="-1">
+      <div id="find"><input id="search" type="search" placeholder="Search everything" aria-label="Search everything" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>
+      <div id="groups"></div>
+    </section>
+    <aside id="detail" aria-live="polite"></aside>
+  </div>
+</div>
+
+<dialog id="diff" aria-labelledby="diff-title">
+  <h2 id="diff-title">Changes since you opened it</h2>
+  <ul id="diff-list"></ul>
+  <form method="dialog"><button class="main" autofocus>Done</button></form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript><p class="error">This editor needs JavaScript.</p></noscript>
+
+<script src="catalogue.js"></script>
+<script src="core.js"></script>
+<script src="sample.js"></script>
+<script src="sections.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

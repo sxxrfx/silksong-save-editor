@@ -139,6 +139,8 @@
   // ---- Named lists ("savedData": [{Name, Data}]) ----
   const BLANK = {
     Tools: () => ({ IsUnlocked: false, IsHidden: false, HasBeenSeen: false, HasBeenSelected: false, AmountLeft: 0 }),
+    ToolLiquids: () => ({ RefillsLeft: 0, SeenEmptyState: false, UsedExtra: false }),
+    ExtraToolEquips: () => ({ EquippedTool: "", IsUnlocked: false }),
     ToolEquips: () => ({ IsUnlocked: false, Slots: [], DisplayNewIndicator: false }),
     Collectables: () => ({ Amount: 0, IsSeenMask: 0, AmountWhileHidden: 0 }),
     Relics: () => ({ IsCollected: false, IsDeposited: false, HasSeenInRelicBoard: false }),
@@ -155,6 +157,13 @@
     let row = pd[list].savedData.find((r) => r.Name === name);
     if (!row) pd[list].savedData.push((row = { Name: name, Data: BLANK[list]() }));
     return row.Data;
+  }
+
+  const kills = (pd, id) => ((pd.EnemyJournalKillData.list.find((r) => r.Name === id) || {}).Record || {}).Kills || 0;
+  function setKills(pd, id, n) {
+    const list = pd.EnemyJournalKillData.list, row = list.find((r) => r.Name === id);
+    if (row) Object.assign(row.Record, { Kills: n, HasBeenSeen: n > 0 && row.Record.HasBeenSeen });
+    else if (n > 0) list.push({ Name: id, Record: { Kills: n, HasBeenSeen: false } });
   }
 
   // ---- Rules copied from the game ----
@@ -224,6 +233,6 @@
     if (was && at >= 0) rows[at] = structuredClone(was); else if (was) rows.push(structuredClone(was)); else if (at >= 0) rows.splice(at, 1);
   }
 
-  const core = { decode, encode, peek, touch, toolOwned, setTool, setCrest, storage, shardCap, completion, diff, revert };
+  const core = { decode, encode, peek, touch, kills, setKills, toolOwned, setTool, setCrest, storage, shardCap, completion, diff, revert };
   if (typeof module !== "undefined") module.exports = core; else root.Core = core;
 })(typeof self !== "undefined" ? self : this);
