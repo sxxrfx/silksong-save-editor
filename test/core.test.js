@@ -74,3 +74,29 @@ test("every icon in the catalogue exists", () => {
   for (const i of new Set(icons)) assert.ok(fs.existsSync(path.join(app, "assets", i)), i);
   for (const a of Object.values(cat.areas)) assert.ok(fs.existsSync(path.join(app, "assets/area", a + ".webp")), a);
 });
+
+test("every control in every section reads, writes and undoes cleanly", () => {
+  const state = { save: sample() }, secs = require("../app/sections.js")(cat, core, state);
+  const val = (x) => (typeof x === "function" ? x() : x);
+  let entries = 0, controls = 0;
+  for (const s of secs) {
+    const keys = new Set();
+    for (const g of s.groups()) for (const e of g.entries) {
+      entries++;
+      assert.ok(val(e.name), s.id + " entry without a name: " + e.key);
+      assert.ok(!keys.has(e.key), "duplicate key " + e.key); keys.add(e.key);
+      if (!g.table && !e.gem) assert.ok(val(e.icon) && fs.existsSync(path.join(app, "assets", val(e.icon))), "no icon: " + e.key);
+      if (e.own) for (const v of [true, false, true]) { e.own.set(v); assert.strictEqual(e.own.get(), v, e.key); }
+      for (const c of e.controls || []) {
+        if (c.when && !c.when()) continue;
+        controls++;
+        if (c.t === "button") { c.run(); continue; }
+        const picks = val(c.opts) ? val(c.opts).map((o) => o[0]) : c.t === "check" ? [true, false] : [val(c.min), val(c.max)];
+        for (const v of picks) { c.set(v); assert.strictEqual(c.get(), v, e.key + " " + c.label); }
+      }
+      if (e.badge) assert.strictEqual(typeof e.badge(), "string", e.key);
+    }
+  }
+  assert.ok(entries > 2000 && controls > 500, `${entries} entries, ${controls} controls`);
+  assert.deepStrictEqual(core.decode(core.encode(state.save)), state.save);
+});
