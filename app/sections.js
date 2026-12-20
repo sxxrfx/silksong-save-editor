@@ -129,7 +129,7 @@
         { title: "Quest items", entries: [...plain.filter((x) => !SUPPLY.test(x.id) && !isKey(x)), ...cat.items.filter((x) => x.kind === "delivery")].map(itemEntry).concat(["hasLavaLure", "HasLocketLure"].map((id) => { const p = find("pickups", id); return flag(id, p.name, p.icon, "A lure for Linecaster fishing.", "Held"); })) },
         { title: "Mementos", bulk: true, entries: cat.items.filter((x) => x.kind === "memento").map(itemEntry) },
         { title: "Relics", bulk: true, entries: listed("Relics", cat.relics, "Found").map((e, i) => ({ ...e, controls: [{ t: "check", label: "Given to the Relic Seeker", when: e.own.get, get: () => !!(core.peek(pd(), "Relics", cat.relics[i].id) || {}).IsDeposited, set: (v) => (core.touch(pd(), "Relics", cat.relics[i].id).IsDeposited = v) }] })) },
-        { title: "Materium", bulk: true, entries: listed("MateriumCollected", cat.materium, "Found") },
+        { title: "Materium", note: "The game fills in most of these from your tools, wishes and story. Turn one on to add it yourself.", bulk: true, entries: listed("MateriumCollected", cat.materium, "Added") },
         { title: "Reeled catches", note: "Sea of Sorrow", bulk: true, entries: cat.items.filter((x) => x.kind === "catch").map(itemEntry) },
       ];
     };
