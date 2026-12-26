@@ -66,7 +66,7 @@ Two reviewers looked for faults and found 17, among them a crash and a wrong mes
 
 ## Old and new
 
-The browser editor (old) and this app (new) took turns on the same Mac with the same made-up save. These are medians. Times and memory were measured before the overview and the new look came in. [BUDGET.md](BUDGET.md) has the ranges and says how each one was counted.
+The browser editor (old) and this app (new) took turns on the same Mac with the same made-up save. These are medians. Times and memory were measured before the overview and the new look came in, which changed them by less than the spread. [BUDGET.md](BUDGET.md) has the ranges and says how each one was counted.
 
 | | Old | New |
 | --- | --- | --- |

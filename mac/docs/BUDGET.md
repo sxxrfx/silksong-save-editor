@@ -25,7 +25,7 @@ What people do most:
 
 ## Old and new
 
-Measured on 26 December 2026 on this Mac (macOS 27.4, 16 GB) with a made-up save of 439 KB. The browser editor (old) and this app (new) took turns, 20 times each, while other programs kept the Mac busy (load 8 to 20). The table has the medians, with the lowest and the highest in brackets. Size and lines are of the app as it is now. Times and memory were measured before the overview of a save and the new look came in.
+Measured on 26 December 2026 on this Mac (macOS 27.4, 16 GB) with a made-up save of 439 KB. The browser editor (old) and this app (new) took turns, 20 times each, while other programs kept the Mac busy (load 8 to 20). The table has the medians, with the lowest and the highest in brackets. Size and lines are of the app as it is now. Times and memory were measured before the overview of a save and the new look came in. The next table shows that they changed little.
 
 | | Old | New | Better by |
 | --- | --- | --- | --- |
@@ -46,6 +46,22 @@ How it was counted:
 - **Start**: from starting the program until a slot is drawn. In the first row the bare WebKit window starts too, 20 turns at load 19 to 25. The new app was faster in all of them, and in 18 of 20 turns of two earlier, noisier trials. In the second row it was open already.
 - **Open** and **Save**: from the click until the slot is drawn, or until it says that it saved.
 - **Lines**: every line of `Sources`, `Tests` and `scripts`, as for the old one.
+
+## Before and after the new look
+
+Measured on 27 December 2026 with a made-up save of 248 KB. The app without the overview and the new look, and the app with them, took turns. Of 16 pairs only the 10 count where at least half of the processor was idle before and after.
+
+| | Before | After |
+| --- | --- | --- |
+| Start | 190 ms (172 to 231) | 184 ms (175 to 292) |
+| Open another slot | 48 ms (44 to 52) | 45 ms (40 to 51) |
+| Save | 16 ms (12 to 25) | 17 ms (13 to 35) |
+| Memory while open | 28 MB (27 to 32) | 27 MB (27 to 32) |
+| Open the overview | | 52 ms (47 to 55) |
+| Memory with the overview open | | 39 MB (39 to 43) |
+| Memory after it is closed | | 28 MB (28 to 32) |
+
+The differences are smaller than the spread, so the new look costs nothing that can be measured here. These numbers can't be compared with the table above: the save is smaller and the Mac was quieter.
 
 ## Floors
 
