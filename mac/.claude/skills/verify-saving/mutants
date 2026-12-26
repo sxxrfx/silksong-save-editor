@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Takes one guard at a time out of a copy of the last commit, as Saving.tla does with `Broken`. The tests must fail."""
+import os, re, shutil, signal, subprocess, sys, tempfile
+from pathlib import Path
+
+root = Path(__file__).resolve().parents[3]
+skill = Path(__file__).resolve().parent
+SLOT = 'Sources/Files/Slot.swift'
+WAIT = '            if (try? Save(file: bytes, aes)) == nil, abs(now() - (written(file.path) ?? 0)) < patience {'
+GUARDS = {
+    'none': (SLOT, '', ''),
+    'keep-nothing': (SLOT, '        if let old { try versions.keep(old, .game, time: written(path) ?? now()) }\n', '',
+                     '                _ = try? versions.keep(bytes, .game, time: written(file.path) ?? now())\n', '',
+                     '        if versions.has(print) { unlink(file.path) }', '        unlink(file.path)'),
+    'never-look': (SLOT, '            outcome = try settle(versions)\n', '            if let file = beside() { unlink(file.path) }\n            outcome = .saved\n'),
+    'look-once': (SLOT, '            try exchange(back)\n', '            try exchange(back)\n            unlink(back.path)\n            return outcome\n'),
+    'never-put-back': (SLOT, '            if print == file.comesOut {', '            if true {'),
+    'never-wait': (SLOT, WAIT, '            if false {'),
+    'no-rest': (SLOT, '            if !rested {', '            if false {'),
+    'drop-unkept': (SLOT, '        if versions.has(print) { unlink(file.path) }', '        unlink(file.path)'),
+    'ignore-leftovers': (SLOT, '            if let left = beside() {\n                _ = try settle(versions)\n',
+                         '            if let left = beside() {\n                unlink(left.path)\n'),
+    'write-in-place': (SLOT, '            try write(new, to: file)\n',
+                       '            try before("name")\n            try writeFile(path, Array(new[..<(new.count / 2)]))\n            try before("swap")\n'
+                       '            try writeFile(path, new)\n            outcome = .saved\n            return outcome\n'),
+    'fill-the-gap': (SLOT, '            if file.isNew, file.comesOut != Slot.nothing { return }\n', ''),
+    'one-part': ('Sources/Files/Disk.swift', '-\\(pthread_mach_thread_np(pthread_self()))', ''),
+    'no-lock': (SLOT, '        while flock(lock, LOCK_EX | LOCK_NB) < 0 {', '        while false {'),
+}
+chosen = sys.argv[1:] or list(GUARDS)
+work = Path(tempfile.mkdtemp())
+# The last commit, so that nobody has to stop working while this runs.
+subprocess.run(f'git archive HEAD Sources Tests Package.swift | tar -x -C "{work}" && cp -R Resources "{work}"', cwd=root, shell=True, check=True)
+bad = False
+for name in chosen:
+    path, *pairs = GUARDS[name]
+    code = broken = (work / path).read_text()
+    for old, new in zip(pairs[::2], pairs[1::2]):
+        assert old in broken, f'{name}: the code has changed, so change this script and Saving.tla with it'
+        broken = broken.replace(old, new, 1)
+    (work / path).write_text(broken)
+    build = subprocess.run(['nice', '-n', '10', 'swift', 'build', '-c', 'release', '--build-tests'], cwd=work, capture_output=True, text=True)
+    assert build.returncode == 0, build.stdout[-2000:]
+    # A group of its own, because `swift test` leaves its helper behind when it is stopped.
+    test = subprocess.Popen(['swift', 'test', '-c', 'release', '--skip-build', '--filter', 'FilesTests'], cwd=work, start_new_session=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, env={**os.environ, 'SAVER': str(work / '.build/release/saver')})
+    try:
+        said = test.communicate(timeout=400)[0]
+    except subprocess.TimeoutExpired:
+        os.killpg(test.pid, signal.SIGKILL)
+        said = test.communicate()[0]
+    broke = sorted(set(re.findall(r'\b(AlwaysWhole|BeforeIsKept|GameIsKept|GameIsSeen)\b', said)) or set(re.findall(r'Test (\w+)\(.*?recorded an issue', said)))
+    failed = bool(broke)
+    # Neither passed nor failed a check: too slow, or it crashed. That proves nothing.
+    ended = 0 if failed else test.returncode
+    if not failed and ended == 0:
+        disk = subprocess.run([skill / 'full-disk', work / '.build/release/saver'], capture_output=True, text=True)
+        failed = disk.returncode == 1 and 'saves. The disk' in disk.stdout
+        ended, said = 0 if failed else disk.returncode, disk.stdout + disk.stderr
+        broke = sorted(set(re.findall(r'\b(AlwaysWhole|BeforeIsKept|GameIsKept|GameIsSeen)\b', disk.stdout))) + ['on a full disk'] if failed else []
+    if ended != 0:
+        bad = True
+        print(f'NO ANSWER: "{name}" ended with {ended}\n{said[-1500:]}', flush=True)
+        (work / path).write_text(code)
+        continue
+    good = failed == (name != 'none')
+    bad |= not good
+    print(('ok: ' if good else 'WRONG: ') + (f'without "{name}" the tests fail: {", ".join(broke)}' if failed else f'with "{name}" taken out the tests pass'), flush=True)
+    (work / path).write_text(code)
+shutil.rmtree(work)
+sys.exit(bad)

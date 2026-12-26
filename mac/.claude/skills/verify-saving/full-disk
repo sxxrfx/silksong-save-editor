@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+saver=$(cd "$(dirname "${1:-.build/release/saver}")" && pwd)/saver
+work=$(mktemp -d)
+disk=$(hdiutil attach -nomount ram://49152 2>/dev/null | tr -d ' \t')
+mkdir "$work/disk" "$work/notes"
+trap 'umount "$work/disk" 2>/dev/null; hdiutil detach -quiet "$disk"; rmdir "$work/disk"; rm -r "${work:?}"' EXIT
+newfs_apfs -v silksong-full "$disk" >/dev/null
+volume=
+until [ -n "$volume" ]; do
+  sleep 0.2
+  volume=$(diskutil apfs list | grep -B 9 "Physical Store ${disk#/dev/}$\|Physical Store ${disk#/dev/} " | sed -n 's/.*Container \(disk[0-9]*\).*/\1/p' | tail -1)
+done
+mount -t apfs -o nobrowse "/dev/${volume}s1" "$work/disk"
+perl -e 'alarm shift; exec @ARGV' "${LIMIT:-240}" "$saver" full "$work/disk" "$work/notes"

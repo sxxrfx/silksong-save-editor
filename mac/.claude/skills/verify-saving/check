@@ -1,0 +1,36 @@
+#!/bin/sh
+# Checks the model, then each copy with one guard taken away, which must fail.
+cd "$(dirname "$0")" || exit 1
+jar=${TLA_JAR:-$HOME/.cache/tla/tla2tools-1.7.4.jar}
+out=${OUT:-$(mktemp -d)}
+mkdir -p "$out"
+guards=${1:-none,keep nothing,never look,look once,never put back,never wait,no rest,drop unkept,ignore leftovers,write in place,no lock,fill the gap}
+bad=0
+IFS=,
+for guard in $guards; do
+  name=$(echo "$guard" | tr ' ' -)
+  cat > "$out/$name.cfg" <<CFG
+SPECIFICATION Spec
+CONSTANTS
+  Editors = {a, b, c}
+  GameSaves = ${GAME_SAVES:-2}
+  Crashes = ${CRASHES:-2}
+  Broken = "$guard"
+SYMMETRY Same
+INVARIANTS AlwaysWhole NothingDropped BeforeIsKept GameIsKept GameIsSeen
+CHECK_DEADLOCK FALSE
+CFG
+  perl -e 'alarm shift; exec @ARGV' "${LIMIT:-600}" \
+    java -XX:+UseParallelGC "-Xmx${HEAP:-1g}" -cp "$jar" tlc2.TLC -workers "${WORKERS:-4}" \
+    -config "$out/$name.cfg" -metadir "$out/$name" Saving.tla > "$out/$name.log" 2>&1
+  states=$(sed -n 's/.* \([0-9]* distinct states found\).*/\1/p' "$out/$name.log" | tail -1)
+  broke=$(sed -n 's/^Error: Invariant \(.*\) is violated.*/\1/p' "$out/$name.log" | head -1)
+  steps=$(grep -c '^State [0-9]' "$out/$name.log")
+  if [ "$guard" = none ]; then
+    if grep -q 'No error has been found' "$out/$name.log"; then echo "holds: $states"
+    else echo "FAILS: ${broke:-see $out/$name.log} after $steps steps"; bad=1; fi
+  elif [ -n "$broke" ]; then echo "caught without \"$guard\": $broke, after $steps steps"
+  else echo "NOT CAUGHT: \"$guard\" (see $out/$name.log)"; bad=1; fi
+  rm -rf "${out:?}/${name:?}"
+done
+exit $bad
