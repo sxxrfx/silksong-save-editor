@@ -1,0 +1,903 @@
+=hornet	Hornet
++Vitals
+level	maxHealthBase	Masks	abilities/77bfac598d2e26351b0960c2.webp	Hornet’s health	5	10	maxHealth,health,prevHealth
+level	heartPieces	Mask shards	abilities/8b08e66137cf7fd4e72c8a21.webp|abilities/8b08e66137cf7fd4e72c8a21.webp|abilities/8b08e661cf730669df7925b6.webp|abilities/8b08e661ef90b57075739374.webp	Four make a new mask	0	3		free
+level	silkMax	Silk spool	abilities/8b08e661d840aeb45a8e6e62.webp	How much silk Hornet can hold	9	18	
+level	silkSpoolParts	Spool fragments	abilities/8b08e661be2dccb54588bbf9.webp	Two make the spool longer	0	1		free
+level	silkRegenMax	Silk Hearts	items/8b08e6619ae7c208a85c2653.webp	Each one grows back a little silk	0	3	
++Purse
+count	geo	Rosaries	theme/rosary.webp	Money. Hornet drops them when she dies	9999999
+shards	ShellShards	Shell shards	theme/shard.webp	Repair tools at a bench
++Upgrades
+level	nailUpgrades	Needle	abilities/acb849800709e1709c3c008b.webp|abilities/acb849802353ea400b3983f4.webp|abilities/acb8498003452b72a7c6e390.webp|abilities/acb849808119d6d04a6007ba.webp|abilities/acb849804ddc575d0d1ea268.webp	Sharpened with Pale Oil	0	4	
+level	ToolPouchUpgrades	Tool Pouch	items/8b08e6610d84229ccdde2189.webp	Room for more of each tool	0	4	
+level	ToolKitUpgrades	Crafting Kit	items/8b08e66108cc7278d184021d.webp	Tools hit harder	0	4	
++Abilities
+flag	hasDash	Swift Step	abilities/8b08e661a0c5323608ffcd40.webp	Dash and sprint		
+flag	hasBrolly	Drifter’s Cloak	abilities/8b08e661822173a35fcfe830.webp	Float down slowly		
+flag	hasWalljump	Cling Grip	abilities/8b08e661e904f43efa5e4cba.webp	Climb walls		
+flag	hasNeedolin	Needolin	abilities/8b08e66178a361d91c23bf88.webp	Play music on the needle		
+flag	hasHarpoonDash	Clawline	abilities/8b08e6610ff412e4da5aa399.webp	Pull towards enemies and rings		
+flag	hasDoubleJump	Faydown Cloak	items/8b08e661912f1f9ae586d3c5.webp	Jump again in the air		
+flag	hasSuperJump	Silk Soar	abilities/8b08e6614dd1c40ed0bf2248.webp	Launch straight up		
+flag	HasBoundCrestUpgrader	Sylphsong	abilities/8b08e661876e28c4c0ee7ef6.webp	Silk comes back at benches		
+flag	hasChargeSlash	Needle Strike	abilities/acb849802353ea400b3983f4.webp	Hold attack, then let go		
+flag	hasNeedolinMemoryPowerup	Elegy of the Deep	abilities/8b08e66178a361d91c23bf88.webp	Play to the old memories of Pharloom		
+flag	UnlockedFastTravelTeleport	Beastling Call	journal/f14202478607ca525e62e86a.webp	Call the Beastlings from anywhere		
++Story
+act	act	Act	theme/spool_hunter.webp	Which Pharloom you wake up in
+steel	permadeathMode	Steel Soul	quests/8b08e66119770367ab82a05f.webp	One death ends the save
+time	playTime	Play time	items/8b08e6616329565699ce9bee.webp	The time shown on the save slot
+=tools	Tools
++Silk Skills
+tool	Silk Spear	Silkspear	tools/8b08e661da9bd1a3cd9556cf.webp	Throws the needle forward	3	5	1	Silk Spear	hasNeedleThrow
+tool	Thread Sphere	Thread Storm	tools/8b08e66105ae49d1dd3ec8f7.webp	A whirl of silk around you	3	5	1	Thread Sphere	hasThreadSphere
+tool	Parry	Cross Stitch	tools/8b08e661d1bb02bb8c228fd5.webp	Blocks a hit, then strikes back	3	5	1	Parry	hasParry
+tool	Silk Charge	Sharpdart	tools/8b08e661efdc3c553ffdebf3.webp	Dashes through enemies	3	5	1	Silk Charge	hasSilkCharge
+tool	Silk Bomb	Rune Rage	tools/8b08e6611a3b7c69ce0ee2ea.webp	Bursts of runes around you	3	5	1	Silk Bomb	hasSilkBomb
+tool	Silk Boss Needle	Pale Nails	tools/8855bf881b43a88b91036ed8.webp	Silk talons that seek enemies	3	5	1	Silk Boss Needle	hasSilkBossNeedle
++Attack
+tool	Straight Pin	Straight Pin	tools/8b08e6616305bf62f125b47a.webp	Fast, light throwing pin	0	12	1	Straight Pin	
+tool	Tri Pin	Threefold Pin	tools/8b08e661ab5fc989df4c229e.webp	Three pins at once	0	10	1	Tri Pin	
+tool	Sting Shard	Sting Shard	tools/8b08e661dab55b816e520591.webp	A trap that springs shut	0	6	1	Sting Shard	
+tool	Tack	Tacks	tools/8b08e661972d72180c91759d.webp	Spikes scattered on the ground	0	5	1	Tack	
+tool	Harpoon	Longpin	tools/8b08e661e3dfbe00083d642c.webp	Heavy pin that pierces shells	0	10	1	Harpoon	
+tool	Curve Claws	Curveclaw	tools/8b08e661a8c23cadca1041d2.webp	Curved blade that comes back	0	8	1	Curve Claws	
+tool	Curve Claws Upgraded	Curvesickle	tools/8b08e66127999cecec156929.webp	A larger curved blade	0	8	1	Curve Claws	
+tool	Shakra Ring	Throwing Ring	tools/8b08e66190a7472af64ba46f.webp	Rebounds off walls and enemies	0	10	1	Shakra Ring	
+tool	Pimpilo	Pimpillo	tools/8b08e661c4ae2b89931556ae.webp	Small bomb with a fuse	0	4	1	Pimpilo	
+tool	Conch Drill	Conchcutter	tools/8b08e6618889f696fd73b4cf.webp	Ricochets when thrown at an angle	0	8	1	Conch Drill	
+tool	Silk Snare	Snare Setter	tools/8b08e661684262608290e3a2.webp	Silk rune that bursts when touched	0	5	0	Silk Snare	
+tool	Flintstone	Flintslate	tools/8b08e6611b31e084ee007e3f.webp	Sets the needle on fire for a while	0	3	1	Flintstone	
+tool	Screw Attack	Delver’s Drill	tools/8b08e661259eb286ba00240d.webp	Drills straight down	0	9	1	Screw Attack	
+tool	Cogwork Saw	Cogwork Wheel	tools/8b08e6613fd789778b2b60a5.webp	Rolls forward and cuts	0	5	1	Cogwork Saw	
+tool	Cogwork Flier	Cogfly	tools/8b08e661bad5a1c9e96d7b07.webp	Small flier that attacks for you	0	4	1	Cogwork Flier	
+tool	WebShot Architect	Silkshot	tools/8b08e6616155af6df8d86d8c.webp	Repaired by the Twelfth Architect	0	12	1	Broken SilkShot	
+tool	WebShot Forge	Silkshot	tools/8b08e661bc5c499669ee4537.webp	Repaired by the Forge Daughter	0	15	1	Broken SilkShot	
+tool	WebShot Weaver	Silkshot	tools/8b08e661ce5ec33dbea17757.webp	Repaired to its first form	0	8	1	Broken SilkShot	
+tool	Lightning Rod	Voltvessels	tools/8b08e661c08c1cc83dc8802f.webp	Electric orbs, thrown or planted	0	5	1	Lightning Rod	
+tool	Rosary Cannon	Rosary Cannon	tools/8b08e661dcbd5b4f1f2e143f.webp	Fires your rosaries	0	80	1	Rosary Cannon	
+tool	Flea Brew	Flea Brew	tools/8b08e661519829630f0ec360.webp	Move and attack faster for a while	0	3	1	Flea Brew	
+tool	Lifeblood Syringe	Plasmium Phial	tools/8b08e6618846fc9201681cca.webp	Health past your masks	0	3	1	Lifeblood Syringe	
+tool	Extractor	Needle Phial	tools/8b08e6612dc371d2e6b0a4b9.webp	Draws fluid from a target	0	0	0	Extractor	
+tool	Ladybug Straight Pin	Ladybug Straight Pin	tools/8b08e6616305bf62f125b47a.webp		0	0	1	Ladybug Straight Pin	
+tool	Linecaster	Linecaster	tools/9154bc7ab1dbde891932932f.webp	Rotary reel and lure, designed for the catching and collection of water-dwelling creatures.	0	0	1	Linecaster	
+tool	Dustpilo	Saltpillo	tools/9154bc7aafe0960685eecb2e.webp	Fabric pouch containing Undersea salt and volatile powder.	0	5	1	Dustpilo	
++Defend
+tool	Mosscreep Tool 1	Druid’s Eye	tools/8b08e66153ec448963fd91f8.webp	Makes silk when you are hit	1	0	1	Mosscreep Tool 1	
+tool	Mosscreep Tool 2	Druid’s Eyes	tools/8b08e661fe1ceadb6e6d5f5d.webp	Makes more silk when you are hit	1	0	1	Mosscreep Tool 1	
+tool	Lava Charm	Magma Bell	tools/8b08e661a215a5f6093d5d00.webp	Less damage from fire and magma	1	0	1	Lava Charm	
+tool	Bell Bind	Warding Bell	tools/8b08e661c35a72b9b8136327.webp	Shields you while you bind	1	0	1	Bell Bind	
+tool	Poison Pouch	Pollip Pouch	tools/8b08e66143f9e26b9eb79aab.webp	Adds venom to your tools	1	0	1	Poison Pouch	
+tool	Fractured Mask	Fractured Mask	tools/8b08e6610eb3e0ed04c348d5.webp	Survives one deadly hit	1	1	1	Fractured Mask	
+tool	Multibind	Multibinder	tools/8b08e66112994f76f4fd2a97.webp	Slower binding that heals more	1	0	1	Multibind	
+tool	White Ring	Weavelight	tools/8b08e66175c4ecbefb617b77.webp	Silk grows back faster	1	0	1	White Ring	
+tool	Brolly Spike	Sawtooth Circlet	tools/8b08e661c81b6dfda98658e5.webp	Blades on the hem of the cloak	1	0	1	Brolly Spike	
+tool	Quickbind	Injector Band	tools/8b08e661db2a277880a5c218.webp	Faster binding	1	0	1	Quickbind	
+tool	Spool Extender	Spool Extender	tools/8b08e661f8e2438ae91de212.webp	Holds more silk	1	0	1	Spool Extender	
+tool	Reserve Bind	Reserve Bind	tools/8b08e661246a86cc08f2b2c8.webp	One spare bind, refilled at benches	1	1	1	Reserve Bind	
+tool	Dazzle Bind	Claw Mirror	tools/8b08e66119fb6b9d034f3199.webp	A flash when you bind	1	0	1	Dazzle Bind	
+tool	Dazzle Bind Upgraded	Claw Mirrors	tools/8b08e6619c3b5b1ff5c17f39.webp	A burning flash when you bind	1	0	1	Dazzle Bind	
+tool	Revenge Crystal	Memory Crystal	tools/8b08e661b73c89b9c6dd89a8.webp	Leaves a crystal trap when you are hit	1	0	1	Revenge Crystal	
+tool	Thief Claw	Snitch Pick	tools/df0617c2b97fab9443fdd457.webp	Steals rosaries and shards	1	0	1	Thief Claw	
+tool	Zap Imbuement	Volt Filament	tools/8b08e66149e9d92f23c96447.webp	Electric Silk Skills	1	0	1	Zap Imbuement	
+tool	Quick Sling	Quick Sling	tools/8b08e6614a0dced7574bf62a.webp	Throws two tools at once	1	0	1	Quick Sling	
+tool	Maggot Charm	Wreath of Purity	tools/8855bf886598c6785fb08c4c.webp	Keeps maggots off	1	0	1	Maggot Charm	
+tool	Longneedle	Longclaw	tools/8b08e66123efa8fc141e76f9.webp	Longer needle reach	1	0	1	Longneedle	
+tool	Wisp Lantern	Wispfire Lantern	tools/8b08e66106754c1638a5601a.webp	Wisps that burn enemies, for silk	1	0	1	Wisp Lantern	
+tool	Flea Charm	Egg of Flealia	tools/df0617c29a36b7b91a183e0f.webp	Cheaper Silk Skills at full health	1	0	1	Flea Charm	
+tool	Pinstress Tool	Pin Badge	tools/8855bf880610edc6e6fa56f6.webp	Needle Strike charges faster	1	0	1	Pinstress Tool	
+tool	Deep Pearl	Deep Pearl	tools/9154bc7a5851038b90a3bb33.webp	Mystical pearl from the depths of the Undersea.	1	0	1	Deep Pearl	
+tool	Salt Satchel	Salt Satchel	tools/9154bc7a6930a67488e615f3.webp	Thick sack filled with Undersea salt, corrosive to the shells of bugs. Enhances the strength of charged Needle Strikes.	1	0	1	Salt Satchel	
++Explore
+tool	Compass	Compass	tools/8b08e66142f65d0d4b49f746.webp	Shows where you are on the map	2	0	1	Compass	
+tool	Bone Necklace	Shard Pendant	tools/8b08e6618956a2a0b0c22a40.webp	More shell shards from enemies	2	0	1	Bone Necklace	
+tool	Rosary Magnet	Magnetite Brooch	tools/8b08e661a2d74f73e026b128.webp	Pulls loose rosaries to you	2	0	1	Rosary Magnet	
+tool	Weighted Anklet	Weighted Belt	tools/8b08e6616ecb2cf8aab23800.webp	Less knockback	2	0	1	Weighted Anklet	
+tool	Barbed Wire	Barbed Bracelet	tools/8b08e6619edc7720831151dd.webp	Deal more damage, take more damage	2	0	1	Barbed Wire	
+tool	Dead Mans Purse	Dead Bug’s Purse	tools/8b08e661cead563c17862333.webp	Keep some rosaries when you die	2	0	1	Dead Mans Purse	
+tool	Shell Satchel	Shell Satchel	tools/df0617c2e86a9345c48873b8.webp	Carry more of each tool	2	0	1	Dead Mans Purse	
+tool	Magnetite Dice	Magnetite Dice	tools/8b08e661308af3d1019a261e.webp	Lucky now and then	2	0	1	Magnetite Dice	
+tool	Scuttlebrace	Scuttlebrace	tools/8b08e66190d68ee4cae6a6f1.webp	Dash backwards	2	0	1	Scuttlebrace	
+tool	Wallcling	Ascendant’s Grip	tools/8b08e661615d5236979e226e.webp	Stay still on a wall	2	0	1	Wallcling	
+tool	Musician Charm	Spider Strings	tools/8b08e661251697af55469a19.webp	Stronger Needolin	2	0	1	Musician Charm	
+tool	Sprintmaster	Silkspeed Anklets	tools/8b08e661e683c61d78647eef.webp	Sprint faster, for silk	2	0	1	Sprintmaster	
+tool	Thief Charm	Thief’s Mark	tools/df0617c25a19023fb84d004b.webp	More rosaries, but you drop some when hit	2	0	1	Thief Charm	
+tool	Treasure Tracker	Trextant	tools/9154bc7a66b34aba8de3791b.webp	Mechanical apparatus built by seafaring bugs, tuned to detect treasure of all kinds.	2	0	1	Treasure Tracker	
++Carried
+carry	Straight Pin	Straight Pin carried	tools/8b08e6616305bf62f125b47a.webp	How many Hornet has with her	12
+carry	Tri Pin	Threefold Pin carried	tools/8b08e661ab5fc989df4c229e.webp	How many Hornet has with her	10
+carry	Sting Shard	Sting Shard carried	tools/8b08e661dab55b816e520591.webp	How many Hornet has with her	6
+carry	Tack	Tacks carried	tools/8b08e661972d72180c91759d.webp	How many Hornet has with her	5
+carry	Harpoon	Longpin carried	tools/8b08e661e3dfbe00083d642c.webp	How many Hornet has with her	10
+carry	Curve Claws	Curveclaw carried	tools/8b08e661a8c23cadca1041d2.webp	How many Hornet has with her	8
+carry	Curve Claws Upgraded	Curvesickle carried	tools/8b08e66127999cecec156929.webp	How many Hornet has with her	8
+carry	Shakra Ring	Throwing Ring carried	tools/8b08e66190a7472af64ba46f.webp	How many Hornet has with her	10
+carry	Pimpilo	Pimpillo carried	tools/8b08e661c4ae2b89931556ae.webp	How many Hornet has with her	4
+carry	Conch Drill	Conchcutter carried	tools/8b08e6618889f696fd73b4cf.webp	How many Hornet has with her	8
+carry	Silk Snare	Snare Setter carried	tools/8b08e661684262608290e3a2.webp	How many Hornet has with her	5
+carry	Flintstone	Flintslate carried	tools/8b08e6611b31e084ee007e3f.webp	How many Hornet has with her	3
+carry	Screw Attack	Delver’s Drill carried	tools/8b08e661259eb286ba00240d.webp	How many Hornet has with her	9
+carry	Cogwork Saw	Cogwork Wheel carried	tools/8b08e6613fd789778b2b60a5.webp	How many Hornet has with her	5
+carry	Cogwork Flier	Cogfly carried	tools/8b08e661bad5a1c9e96d7b07.webp	How many Hornet has with her	4
+carry	WebShot Architect	Silkshot carried	tools/8b08e6616155af6df8d86d8c.webp	How many Hornet has with her	12
+carry	WebShot Forge	Silkshot carried	tools/8b08e661bc5c499669ee4537.webp	How many Hornet has with her	15
+carry	WebShot Weaver	Silkshot carried	tools/8b08e661ce5ec33dbea17757.webp	How many Hornet has with her	8
+carry	Lightning Rod	Voltvessels carried	tools/8b08e661c08c1cc83dc8802f.webp	How many Hornet has with her	5
+carry	Rosary Cannon	Rosary Cannon carried	tools/8b08e661dcbd5b4f1f2e143f.webp	How many Hornet has with her	80
+carry	Flea Brew	Flea Brew carried	tools/8b08e661519829630f0ec360.webp	How many Hornet has with her	3
+carry	Lifeblood Syringe	Plasmium Phial carried	tools/8b08e6618846fc9201681cca.webp	How many Hornet has with her	3
+carry	Fractured Mask	Fractured Mask carried	tools/8b08e6610eb3e0ed04c348d5.webp	How many Hornet has with her	1
+carry	Reserve Bind	Reserve Bind carried	tools/8b08e661246a86cc08f2b2c8.webp	How many Hornet has with her	1
+carry	Dustpilo	Saltpillo carried	tools/9154bc7aafe0960685eecb2e.webp	How many Hornet has with her	5
+refill	Lifeblood Syringe	Plasmium Phial refills	tools/8b08e6618846fc9201681cca.webp	Refills left before it has to be filled again	20
+refill	Flea Brew	Flea Brew refills	tools/8b08e661519829630f0ec360.webp	Refills left before it has to be filled again	30
+=crests	Crests
++All crests
+crest	Hunter	Hunter	crests/d383ff849850aeceab056d9f.webp	The one you start with		0123012	0000111
+crest	Hunter_v2	Hunter II	crests/d383ff84f5c448e8b1ad171f.webp	Builds focus with each strike	Hunter	0123012	0000111
+crest	Hunter_v3	Hunter III	crests/d383ff84a98afe8b93948528.webp	Builds more focus	Hunter_v2	0123012	0000111
+crest	Reaper	Reaper	crests/d383ff84051308d0288cfee1.webp	Wide, heavy cuts that shake silk loose		3001122	0011010
+crest	Wanderer	Wanderer	crests/d383ff845bee7c43a358df10.webp	Short, quick cuts		3011222	0011100
+crest	Warrior	Beast	crests/d383ff84698fb5cbd4136fcc.webp	Bind to fly into a rage		30022	00011
+crest	Witch	Witch	crests/d383ff840de91ae144b3db2f.webp	Sweeping whip that drains health		300111	001110
+crest	Toolmaster	Architect	crests/d383ff84028d857fbd6880cd.webp	Spend silk to make tools		0001221	0001111
+crest	Spell	Shaman	crests/d383ff84606453a8bf07f854.webp	Throws the blade, stronger Silk Skills		33311	00011
+crest	Seafarer	Seafarer	crests/2e432c296115f9f1dae7fba5.webp	Skewer enemies and follow up with rending cuts.		3001212	0011100
+crest	Seafarer_v2	Seafarer II	crests/2e432c294c8d01e771476633.webp	Skewer enemies and follow up with rending cuts. Bind to temporarily empower rends.	Seafarer	3001212	0011100
++Vesticrest
+vest	Defend1	Vesticrest, Defend	tools/8b08e661a215a5f6093d5d00.webp	An extra slot that stays whichever crest she wears	UnlockedExtraBlueSlot	1
+vest	Explore1	Vesticrest, Explore	tools/8b08e66142f65d0d4b49f746.webp	An extra slot that stays whichever crest she wears	UnlockedExtraYellowSlot	2
+=items	Items
++Supplies
+item	Rosary_Set_Frayed	Frayed Rosary String	items/8b08e661946feaa17f2b5d11.webp	Worth a few rosaries	0	
+item	Rosary_Set_Small	Rosary String	items/8b08e661997e6ee96ec7d781.webp	Worth some rosaries	0	
+item	Rosary_Set_Medium	Rosary Necklace	items/8b08e6618d1c01df51410bd4.webp	Worth many rosaries	0	
+item	Rosary_Set_Large	Heavy Rosary Necklace	items/8b08e661170e16273ee89c05.webp	Worth a great many rosaries	0	
+item	Rosary_Set_Huge_White	Pale Rosary Necklace	items/8b08e66187deb51afe0d0d9d.webp	Worth the most rosaries	0	
+item	Shard Pouch	Shard Bundle	items/8b08e661b9e4a3d47fa23ed8.webp	Breaks into shell shards	0	
+item	Great Shard	Beast Shard	items/8b08e66167a0c2d8cfc315e3.webp	Breaks into many shell shards	10	
+item	Pristine Core	Pristine Core	items/8b08e661a985c2eefee620db.webp	Breaks into many shell shards	10	
+item	Growstone	Growstone	items/df0617c2cb3a3d6d3225c7a3.webp	Shell shards that grow back	0	
+item	Tool Metal	Craftmetal	items/8b08e661803bd1e60f5ca4ac.webp	For making new tools	0	
+item	Pale_Oil	Pale Oil	items/8b08e66117c8894ff6aa99ea.webp	Sharpens the needle	0	
+item	Crest Socket Unlocker	Memory Locket	items/8b08e6611042890d0f8bf390.webp	Opens a crest slot	0	
+item	Silk Grub	Silkeater	items/8b08e661634e33f3fab61498.webp	Finds your cocoon after a death	10	
+item	Fixer Idol	Hornet Statuette	items/8b08e66149be321e1d94a059.webp	A gift from Flick	0	
+item	Plasmium	Plasmium	items/8b08e661e2d9d803b95c94b4.webp	Health past your masks	0	
+item	Plasmium Gland	Plasmium Gland	items/8b08e66129bb35a3db2ee897.webp	For the Alchemist	0	
+item	Plasmium Blood	Plasmified Blood	items/df0617c23bff75eba7d76bfc.webp	For the Alchemist	0	
+item	Rosary_Set_Huge_Pearl	Pearl Cluster	items/9154bc7a216d6bffef6d86dd.webp	Crusted pearl mound from the mouth of an ancient clam. Can be broken into individual rosaries and used to trade.	0	
++Keys
+item	Simple Key	Simple Key	items/8b08e661da27e67b978ce984.webp	Opens one plain lock	0	
+item	Architect Key	Architect’s Key	items/8b08e661c68aff00d3af8bc1.webp	The Architects’ chapel, Underworks	0	
+item	Ward Key	White Key	items/8b08e661ea378248d23e46ae.webp	Whiteward	0	
+item	Ward Boss Key	Surgeon’s Key	items/37a438e6a7076c3beb80e47e.webp	The sluice under Whiteward	0	collectedWardBossKey
+item	Dock Key	Diving Bell Key	items/8b08e66125d59288d94053a6.webp	The diving bell in Deep Docks	0	
+item	Belltown House Key	Bellhome Key	items/8b08e6616bca9fc50a8ca3d1.webp	Hornet’s bell above Bellhart	0	
+item	Mansion Bedroom Key	Bedchamber Key	items/9154bc7acdbae223333c6392.webp	Fine old key of intricate make. Unlocks the master bedchamber in Saltbreak Manor.	0	
+item	Fort Cell Key	Brig Key	items/9154bc7a2231d2983a5735cb.webp	Rusted iron key that unlocks the brig in the Scourer’s Fort.	0	collectedFortCellKey
+item	Dock Demo Key	Gate Key	items/8b08e66125d59288d94053a6.webp	Small worker’s key. Unlocks the gate in the middle of Deep Docks.	0	CollectedDockDemoKey
+item	Bay Island Lab Key	Researcher’s Key	items/9154bc7aafd01495af00a96a.webp	Weighted iron key. Opens the trapdoor to Gamorga’s lower laboratory.	0	
+flag	HasSlabKeyA	Key of Indolent	items/8b08e6610f1955d38974115b.webp	Opens cells in the Slab		
+flag	HasSlabKeyB	Key of Heretic	items/8b08e661d96a538038a2fc5d.webp	Opens cells in the Slab		
+flag	HasSlabKeyC	Key of Apostate	items/8b08e66197bf43c8c9cfaff8.webp	Opens cells in the Slab		
++Quest items
+item	Mossberry	Mossberry	items/8b08e66183fa033b979bed49.webp	For the Druid of Mosshome	0	
+item	Mossberry Stew	Mossberry Stew	items/8b08e6611b3fb55b13d541c7.webp	For the Great Taste of Pharloom	0	
+item	Silver Bellclapper	Silver Bell	items/8b08e66105e607137dbd5e65.webp	For the people of Bellhart	0	
+item	Common Spine	Spine Core	items/8b08e661fedf75cb4076e147.webp	For the Seamstress	0	
+item	Rock Roller Item	Flintgem	items/8b08e6616c4524b68b556834.webp	From a Flintbeetle	0	
+item	Shell Flower	Pollip Heart	items/8b08e6611b3baf82125e5244.webp	For Greyroot of Shellwood	0	
+item	Crow Feather	Ragpelt	items/8b08e66179b3e495885d7375.webp	From a Crawbug	0	
+item	Fine Pin	Fine Pin	items/8b08e661da8fa1b4408b91f6.webp	For Songclave	0	
+item	Pilgrim Rag	Pilgrim Shawl	items/8b08e66157b2574fceecb0cf.webp	For Bone Bottom	0	
+item	Song Pilgrim Cloak	Choir Cloak	items/df0617c23571ef00013308d2.webp	For Songclave	0	
+item	Roach Corpse Item	Roach Guts	items/8b08e661b74d2c2ff353d849.webp	For Crull and Benjin	0	
+item	Vintage Nectar	Vintage Nectar	items/8b08e6614282da85dbe63509.webp	For the Great Taste of Pharloom	0	
+item	Pickled Roach Egg	Pickled Muckmaggot	items/8b08e6619847f6de9960e13a.webp	For the Great Taste of Pharloom	0	
+item	Coral Ingredient	Crustnut	items/8b08e661c88751b433b34e84.webp	For the Great Taste of Pharloom	0	
+item	Shining Cog	Shining Cog	items/8b08e6616329565699ce9bee.webp	From a cogwork bug	0	
+item	Cog Heart Pieces	Cogheart Piece	items/8b08e6616329565699ce9bee.webp	Part of a cogwork heart	0	
+item	Broken SilkShot	Ruined Tool	items/8b08e661c470d8de6f2157fa.webp	Can be repaired three ways	0	
+item	Farsight	Farsight	items/df0617c2b58f6035a814b818.webp	See far places from home	0	
+item	Crawbell	Crawbell	items/df0617c2744c374c6098f20a.webp	Fills up with shards at home	0	
+item	White Flower	Everbloom	items/8b08e66139c369688985fd5b.webp	From an old memory	0	
+item	Craw Summons	Craw Summons	items/8b08e6613181ca611198c0de.webp	A letter from the Craws	0	
+item	Skull King Fragment	Crown Fragment	items/8b08e6611a5da7ac77bcb7cb.webp	From a Skull Tyrant	0	
+item	Beastfly Remains	Horn Fragment	items/8b08e661194ffe57fcdb8f6a.webp	From a Savage Beastfly	0	
+item	Broodmother Remains	Broodmother’s Eye	items/8b08e66122c63d49506649e1.webp	From the Broodmother	0	
+item	Wood Witch Item	Twisted Bud	items/8b08e6618f745d10a07e9e4a.webp	It cries without stopping	0	
+item	Snare Soul Churchkeeper	Maiden’s Soul	items/8b08e661abcef99cf51aaad1.webp	For the Soul Snare	0	
+item	Snare Soul Bell Hermit	Hermit’s Soul	items/8b08e6615dcd0f7733204a9f.webp	For the Soul Snare	0	
+item	Snare Soul Swamp Bug	Seeker’s Soul	items/8b08e66164e58de1810b57f5.webp	For the Soul Snare	0	
+item	Extractor Machine Pins	Steel Spines	items/df0617c28b2e07da2cba42c6.webp	For the Citadel’s machines	0	
+item	Bay Tavern Lookout Keepsake	Bay Tavern Lookout Keepsake	items/df0617c28b2e07da2cba42c6.webp		0	
+item	Coral Chunk	Coral Shard	items/37a438e629c840d740926bfe.webp	Chunk of dense coral-shell.	0	
+item	Conchfly Remains	Crust Spire	items/df0617c200d12e070da188b6.webp	Hard horn piece, broken from the tip of a Conchfly’s shell.	0	
+item	Ant Trapper Item	Grass Doll	items/df0617c2d04e49ca12f85bcf.webp	Carved child’s toy of a bug clad in leaves.	0	
+item	Bay Gull Egg	Groll Egg	items/9154bc7a92e3d74c1182f4c7.webp	Strongly-scented egg of a Grollbug. Particularly useful as bait for sea-dwelling creatures.	0	
+item	Giant Gull Remains	Groll Plume	items/9154bc7a30c0b74b28c781c3.webp	Twin-twined feathers plucked from the head of Abersham the Insatiable.	0	collectedGiantGullRemains
+item	Bay Lightning Shield	Lightning Bulb	items/9154bc7ace7257d30f3a6312.webp	Heavy iron implement designed to attract and discharge lightning. Allows a boat to pass safely through storms.	0	
+item	Bay Wayfinder Stone	Lodestone	items/9154bc7a021ad44193d797a1.webp	Old magnetic device dialed towards a specific location in the Undersea.	0	collectedPirateLodestone
+item	Materium	Materium	items/df0617c2000210ddb2d624aa.webp	Tubes and receptacles built for the storing, recording and research of various materials.	0	
+item	Hornet House Flag	Scourer’s Flag	items/9154bc7a094dbe1c066a0388.webp	Large, woven flag painted with a sigil representing Hornet. A gift from the residents of Pharloom Bay.	0	
+item	Enemy Morsel Seared	Seared Organ	items/df0617c2a126b2f250c3ee51.webp	Meat harvested from a defeated creature. It has been seared in a way that noticeably affects the flavour.	0	
+item	Enemy Morsel Shredded	Shredded Organ	items/df0617c20a8a0c64b02ff3df.webp	Meat harvested from a defeated creature. It has been diced into fine chunks.	0	
+item	Enemy Morsel Speared	Skewered Organ	items/df0617c263288bf2f5788676.webp	Meat harvested from a defeated creature. It has been cleanly speared through, but is otherwise intact.	0	
+item	Fishing Hook	Squib Jig	items/9154bc7a0650e56745cb59d5.webp	Simple device built to attract and snare Squibs around Pharloom Bay.	0	
+item	Courier Supplies Gourmand	Courier’s Rasher	items/8b08e661cfa92ed43bbdd5f7.webp	Fatty meat of indeterminate origin. Once prepared it will quickly spoil if not stored properly.	0	
+item	Courier Supplies	Courier’s Swag	items/8b08e661a9bbaa48c926f05e.webp	Heavy cloth sack containing tools, trinkets and medical aids.	0	
+item	Courier Supplies Mask Maker	Liquid Lacquer	items/8b08e661c508d15d4a4b1447.webp	Pale glaze used in the preparation and protection of bone masks.	0	
+item	Courier Supplies Slave	Queen’s Egg	items/8b08e6612045458d6e3070c3.webp	Fragile egg containing a young Silkeater Queen.	0	
+flag	hasLavaLure	Lava Lure	items/9154bc7a405c363cc7bd5c74.webp	A lure for Linecaster fishing		
+flag	HasLocketLure	Lifeblood Lure	items/9154bc7ad1dd193c7e8f419d.webp	A lure for Linecaster fishing		
++Mementos
+memento	Flower Heart	Pollen Heart	items/8b08e6614814f344c2157332.webp	From Nyleth	0	CollectedHeartFlower
+memento	Coral Heart	Encrusted Heart	items/8b08e661d4fc52f514b3b212.webp	From Crust King Khann	0	CollectedHeartCoral
+memento	Hunter Heart	Hunter’s Heart	items/8b08e66128b4853a32fae8a7.webp	From Skarrsinger Karmelita	0	CollectedHeartHunter
+memento	Clover Heart	Conjoined Heart	items/8b08e661cbdc908c6c12d46b.webp	From the Green Prince	0	CollectedHeartClover
+memento	Hunter Memento	Hunter’s Memento	items/df0617c2fc860b12e0c88317.webp	For a full journal	0	
+memento	Memento Garmond	Hero’s Memento	items/df0617c2041c748e8bae01d4.webp	From Garmond	0	
+memento	Memento Seth	Guardian’s Memento	items/df0617c204e84d29f8cb37e6.webp	From Shrine Guardian Seth	0	FleaGamesMementoGiven
+memento	Sprintmaster Memento	Sprintmaster Memento	items/37a438e6fa397bc38e80b62b.webp	From Sprintmaster Swift	0	CollectedMementoSprintmaster
+memento	Crowman Memento	Craw Memento	items/df0617c2778590ebf48c95a6.webp	From the Craws	0	
+memento	Grey Memento	Grey Memento	items/37a438e66df083da9837cd39.webp	From the Watcher at the Edge	0	CollectedMementoGrey
+memento	Memento Surface	Surface Memento	items/8b08e661d5e302ce3f3cbaab.webp	From above Pharloom	0	
+memento	Sub Hanging Shells	Bright Shells	items/9154bc7a189415b0f81c536f.webp	Vibrant, polished seashells strung together by twine. A common adornment upon the various vessels of Pharloom Bay.	0	
+memento	Reelbug Memento	Reeler’s Memento	items/9154bc7a4739e41a8febbd5e.webp	Hooked iron emblem celebrating a reeler of great renown.	0	
++Relics
+got	Weaver Totem Witch	Weaver Effigy	items/8b08e661ad40280ea7f9e819.webp	Carved figure of a Weaver	Relics
+got	Weaver Totem Bonetown_upper_room	Weaver Effigy	items/8b08e661ad40280ea7f9e819.webp	Carved figure of a Weaver	Relics
+got	Weaver Totem Slab_Bottom	Weaver Effigy	items/8b08e661ad40280ea7f9e819.webp	Carved figure of a Weaver	Relics
+got	Psalm Cylinder Library Roof	Psalm Cylinder	items/8b08e661c3633d1686a2bdd8.webp	A song for the gramophone	Relics
+got	Psalm Cylinder Ward	Psalm Cylinder	items/8b08e661c3633d1686a2bdd8.webp	A song for the gramophone	Relics
+got	Psalm Cylinder Librarian	Psalm Cylinder	items/8b08e661c3633d1686a2bdd8.webp	A song for the gramophone	Relics
+got	Psalm Cylinder Hang	Psalm Cylinder	items/8b08e661c3633d1686a2bdd8.webp	A song for the gramophone	Relics
+got	Psalm Cylinder Grindle	Psalm Cylinder	items/8b08e661c3633d1686a2bdd8.webp	A song for the gramophone	Relics
+got	Psalm Cylinder Bay Kelp Caves	Psalm Cylinder	items/9154bc7ae2d09310801e4aef.webp	A song for the gramophone	Relics
+got	Bone Record Wisp Top	Bone Scroll	items/8b08e6616f9c939dea7167f7.webp	A fallen pilgrim’s journal	Relics
+got	Bone Record Understore_Map_Room	Bone Scroll	items/8b08e6616f9c939dea7167f7.webp	A fallen pilgrim’s journal	Relics
+got	Bone Record Bone_East_14	Bone Scroll	items/8b08e6616f9c939dea7167f7.webp	A fallen pilgrim’s journal	Relics
+got	Bone Record Bay Fort	Bone Scroll	items/8b08e6616f9c939dea7167f7.webp	A fallen pilgrim’s journal	Relics
+got	Bone Record Greymoor_flooded_corridor	Bone Scroll	items/8b08e6616f9c939dea7167f7.webp	A fallen pilgrim’s journal	Relics
+got	Librarian Melody Cylinder	Sacred Cylinder	items/8b08e661bcb37516d0bb5acf.webp	The Vaultkeepers’ melody	Relics
+got	Seal Chit City Merchant	Choral Commandment	items/8b08e6612affed647f1c794c.webp	An order from the Citadel	Relics
+got	Seal Chit Bay Mansion Basement	Choral Commandment	items/8b08e6612affed647f1c794c.webp	An order from the Citadel	Relics
+got	Seal Chit Ward Corpse	Choral Commandment	items/8b08e6612affed647f1c794c.webp	An order from the Citadel	Relics
+got	Seal Chit Aspid_01	Choral Commandment	items/8b08e6612affed647f1c794c.webp	An order from the Citadel	Relics
+got	Seal Chit Silk Siphon	Choral Commandment	items/8b08e6612affed647f1c794c.webp	An order from the Citadel	Relics
+got	Weaver Record Conductor	Rune Harp	items/8b08e6614245ef63cc041a96.webp	The words of a Weaver	Relics
+got	Weaver Record Sprint_Challenge	Rune Harp	items/8b08e6614245ef63cc041a96.webp	The words of a Weaver	Relics
+got	Weaver Record Weave_08	Rune Harp	items/8b08e6614245ef63cc041a96.webp	The words of a Weaver	Relics
+got	Ancient Egg Abyss Middle	Arcane Egg	items/8b08e661b5890c2007a375d7.webp	Older than Pharloom	Relics
++Materium
+got	Silk	Silk	items/8b08e661a2c015bab792498c.webp	Fine thread spun from the soul of its creator. Highly coveted for its remarkable strength and mystical properties.	MateriumCollected
+got	Shell Shard	Shell Shards	items/8b08e661f36693cdfba901ce.webp	Hardened fragments of shell and bone, used in the crafting of tools and traps.	MateriumCollected
+got	Rosary Small	Rosaries	items/8b08e6617e8605f6db09880f.webp	Beads carved from various materials, used as a measure of faith and traded as currency.	MateriumCollected
+got	Rosary Mid	Shell Rosaries	items/8b08e661121663829b8985d7.webp	Beads carved from polished shell. The finer material reflects their increased value.	MateriumCollected
+got	Rosary Big	Pearl Rosaries	items/8b08e6615b8bd08ea46a3664.webp	Gleaming pearl carved over with intricate markings. The rarest and most highly valued rosaries in all of Pharloom.	MateriumCollected
+got	Rosary Pearl	Pearl	items/9154bc7a8b4e93b91552619e.webp	Gleaming gemstone formed within the body of an Undersea clam. Once coveted across all of Pharloom.	MateriumCollected
+got	Mossberry	Mossberry	items/8b08e66183fa033b979bed49.webp	Sweet fruit that grows in moist environments. Its seeds are toxic to most creatures.	MateriumCollected
+got	Mossberry Stew	Mossberry Stew	items/8b08e6611b3fb55b13d541c7.webp	Thick, syrupy soup of Mossberries and druidic herbs. Sweet and aromatic, but poisonous to most creatures.	MateriumCollected
+got	Pilgrim Rag	Pilgrim Shawl	items/8b08e66157b2574fceecb0cf.webp	Simple garment worn by several pilgrims over the ages. Torn, tattered and repaired many times over.	MateriumCollected
+got	Smeltstone	Flintstone	items/df0617c2aa709261bffae4ae.webp	Long burning rock from the base of Pharloom. Mined and used by the Citadel in its forgings.	MateriumCollected
+got	Rock Roller Item	Flintgem	items/8b08e6616c4524b68b556834.webp	Gem-like organ taken from a Flintbeetle. Produces incendiary sparks when abraded, and may explode if cracked or dropped.	MateriumCollected
+got	Tool Metal	Craftmetal	items/8b08e661803bd1e60f5ca4ac.webp	Rare element found naturally within the rock and bone of Pharloom.	MateriumCollected
+got	Common Spine	Spine Core	items/8b08e661fedf75cb4076e147.webp	Flexible fibre from within a Hoker’s spine. Can be woven into garments and accessories by a skilled seamstress.	MateriumCollected
+got	Skull King Fragment	Crown Fragment	items/8b08e6611a5da7ac77bcb7cb.webp	Large spike of bone collected from a defeated Skull Tyrant.	MateriumCollected
+got	Beastfly Remains	Horn Fragment	items/8b08e661194ffe57fcdb8f6a.webp	Hardened chunk of horned shell collected from a defeated Savage Beastfly.	MateriumCollected
+got	Silver Bellclapper	Silver Bell	items/8b08e66105e607137dbd5e65.webp	Finely forged bell made from a gleaming metal.	MateriumCollected
+got	Pale Oil	Pale Oil	items/8b08e66117c8894ff6aa99ea.webp	Bile gland of a rare sylphean slug.	MateriumCollected
+got	Lifeblood	Plasmium	items/8b08e661e2d9d803b95c94b4.webp	Liquid lifeseed, possessed of remarkable regenerative qualities.	MateriumCollected
+got	Plasmium Blood	Plasmified Blood	items/df0617c23bff75eba7d76bfc.webp	Blood of a creature merged full with liquid lifeseed. Possesses powerful regenerative qualities.	MateriumCollected
+got	Crow Feathers	Ragpelt	items/8b08e66179b3e495885d7375.webp	Tattered pelt taken from the body of a Crawbug. Fragile and drab, it is considered to have few practical uses.	MateriumCollected
+got	Shell Flower	Pollip Heart	items/8b08e6611b3baf82125e5244.webp	Core of a flower formed around the body of a consumed Wood Wasp. Secretes a sticky sap that the wasps subsist on.	MateriumCollected
+got	Roach Corpse Item	Roach Guts	items/8b08e661b74d2c2ff353d849.webp	Fresh innards of a Muckroach, tough and slimy with a rank odour. Unpalatable to most.	MateriumCollected
+got	Courier Supplies Generic	Courier’s Swag	items/8b08e661a9bbaa48c926f05e.webp	Heavy cloth sack containing tools, trinkets and medical aids.	MateriumCollected
+got	Courier Supplies Slave	Queen’s Egg	items/8b08e6612045458d6e3070c3.webp	Fragile egg containing a young Silkeater Queen.	MateriumCollected
+got	Courier Supplies Mask Maker	Liquid Lacquer	items/8b08e661c508d15d4a4b1447.webp	Pale glaze used in the preparation and protection of bone masks.	MateriumCollected
+got	Courier Supplies Gourmand	Courier’s Rasher	items/8b08e661cfa92ed43bbdd5f7.webp	Fatty meat of indeterminate origin. Once prepared it will quickly spoil if not stored properly.	MateriumCollected
+got	Vintage Nectar	Vintage Nectar	items/8b08e6614282da85dbe63509.webp	High quality nectar of a long-lived aphid, kept in storage over many lifetimes to allow a complex maturation.	MateriumCollected
+got	Pickled Roach Egg	Pickled Muckmaggot	items/8b08e6619847f6de9960e13a.webp	Pungent delicacy preserved in roach brine. The most famous creation of the disgraced chef Lugoli.	MateriumCollected
+got	Crustnut	Crustnut	items/8b08e661c88751b433b34e84.webp	Tough, furred seed from the centre of a corpora cluster. Stale to taste, but strong once ground as seasoning.	MateriumCollected
+got	Extractor Machine Pins	Steel Spines	items/df0617c28b2e07da2cba42c6.webp	Hard forged spines, intended for use in heavy machinery and able to pierce through even the toughest shell.	MateriumCollected
+got	Song Pilgrim Cloak	Choir Cloak	items/df0617c23571ef00013308d2.webp	Garment gifted to pilgrims on admittance to the Citadel.	MateriumCollected
+got	Magnetite	Magnetite	items/8b08e661328caac4743803fd.webp	Brittle levitating rock, found throughout the fringes of Pharloom.	MateriumCollected
+got	Broodmother Remains	Broodmother’s Eye	items/8b08e66122c63d49506649e1.webp	Gelatinous organ collected from the defeated Broodmother.	MateriumCollected
+got	Enemy Morsel Seared	Seared Organ	items/df0617c2a126b2f250c3ee51.webp	Meat harvested from a defeated creature. It has been seared in a way that noticeably affects the flavour.	MateriumCollected
+got	Enemy Morsel Shredded	Shredded Organ	items/df0617c20a8a0c64b02ff3df.webp	Meat harvested from a defeated creature. It has been diced into fine chunks.	MateriumCollected
+got	Enemy Morsel Speared	Skewered Organ	items/df0617c263288bf2f5788676.webp	Meat harvested from a defeated creature. It has been cleanly speared through, but is otherwise intact.	MateriumCollected
+got	Voltstone	Voltridian	items/8b08e661df77b32a84691181.webp	Hard, charged stone that can catch, store and discharge electricity.	MateriumCollected
+got	Salt	Salt	items/9154bc7a2cd339fdd55869de.webp	Natural crystalline mineral harvested from the ocean of Pharloom Bay, corrosive to the shells of most bugs.	MateriumCollected
+got	Bay Gull Egg	Groll Egg	items/9154bc7a92e3d74c1182f4c7.webp	Strongly-scented egg of a Grollbug. Particularly useful as bait for sea-dwelling creatures.	MateriumCollected
+got	Groll Plume	Groll Plume	items/9154bc7a30c0b74b28c781c3.webp	Twin-twined feathers plucked from the head of Abersham the Insatiable.	MateriumCollected
+got	Snare Soul Bell Hermit	Hermit’s Soul	items/8b08e6615dcd0f7733204a9f.webp	Heavy bell filled with the shimmering soul of the Bell Hermit.	MateriumCollected
+got	Snare Soul Churchkeeper	Maiden’s Soul	items/8b08e661abcef99cf51aaad1.webp	Vial gifted by the Chapel Maid, filled full with swirling soul.	MateriumCollected
+got	Snare Soul Swamp Bug	Seeker’s Soul	items/8b08e66164e58de1810b57f5.webp	Cracked shell containing soul drawn from a long deceased bug.	MateriumCollected
+got	Flower Heart	Pollen Heart	items/8b08e6614814f344c2157332.webp	Enlivened heart of Nyleth. It beats faint and fast.	MateriumCollected
+got	Hunter Heart	Hunter’s Heart	items/8b08e66128b4853a32fae8a7.webp	Enlivened heart of Skarrsinger Karmelita. Its beat is steady and strong.	MateriumCollected
+got	Coral Heart	Encrusted Heart	items/8b08e661d4fc52f514b3b212.webp	Enlivened heart of Crust King Khann. It beats deep and slow.	MateriumCollected
+got	Clover Heart	Conjoined Heart	items/8b08e661cbdc908c6c12d46b.webp	Enlivened heart of the Green Prince. Its beat is sharp and clear.	MateriumCollected
++Reeled catches
+item	Reelbug Bone Worm	Borne	items/9154bc7a326fcaae69bd6b71.webp	Hardy bug that spends most of its life buried in rock, occasionally venturing out to hunt or breed.	0	
+item	Reelbug Bone Worm Tiny	Chask	items/9154bc7afed48b15abab914f.webp	Bone-plated bug found slowly wriggling through Pharloom’s lowlands. Supposedly descended from ancient gargantuans.	0	
+item	Reelbug Rock	Chuttle	items/9154bc7aadb7c2a9fc55c19f.webp	Mineral-eating bug found in magma pools.	0	
+item	Reelbug Hermit Point	Cone Hermit	items/9154bc7ad5cce9781931dff2.webp	Soft crustacean inhabiting a discarded cone-crust. The hard, sharp material can be used as a weapon.	0	
+item	Reelbug Coralnut	Crust Urchin	items/9154bc7a6a8fdd56b499d0d0.webp	Spine-coated crustbug. Roams and rolls along riverbeds until it finds a place to settle and grow its shell.	0	
+item	Reelbug Cucumber	Cuegong	items/9154bc7ad4531e34f72f9390.webp	Soft cylindrical creature that can suction nutrients through its dual mouths.	0	
+item	Reelbug Angel	Engel	items/9154bc7ac0d78af4050d660c.webp	Fine-winged swimmer with a gleaming coat. Its beauty is prized by bugs of refinement.	0	
+item	Reelbug White Flit	Fleur	items/9154bc7a1c520c2c7fb445b8.webp	Lithe and graceful swimmer, found only in the purest of waters.	0	
+item	Reelbug Flit	Flinnlin	items/9154bc7a390b2238d50f645a.webp	Flighty and fast bug that, upon reaching adulthood, can briefly fly above the water’s surface.	0	
+item	Reelbug Long Kite	Floonid	items/9154bc7ad5f788374744a55b.webp	Predatory bug that sucks the innards from smaller creatures until only their shell is left.	0	
+item	Reelbug Rock Glow	Gem Chuttle	items/9154bc7a4ff09fa1a07f71ca.webp	Hard-shelled magma dweller that hunts for and feeds on glittering stones.	0	
+item	Reelbug Gold Spindle	Gildspindle	items/9154bc7a861bdb07d8005262.webp	Domesticated descendant of an ocean-dwelling bug, bred for its gilded scales.	0	
+item	Reelbug Goldsack	Golsac	items/9154bc7aeeb3c10bf910fbde.webp	Cumbersome aquatic creature, resplendent in a gilded shell.	0	
+item	Reelbug Gourd	Gorrag	items/9154bc7a246c57248fdd81e3.webp	Sightless bug that detects prey with its sensitive whiskers.	0	
+item	Reelbug Grand Jelly	Grand Sea Gel	items/9154bc7a49ba0521e80cbee0.webp	Simple gelatinous creature grown large after a long life of scavenging upon the deep ocean floor.	0	
+item	Reelbug Cloverleaf	Greenleaf	items/9154bc7a408fb48aa37a3cde.webp	Pond-dwelling bug that resembles fallen leaves to avoid predators.	0	
+item	Reelbug Redleaf	Greyleaf	items/9154bc7a9d4cfab3985519ef.webp	Camouflaged bug that hides itself from predators amongst fallen leaves.	0	
+item	Reelbug Deep Fly	Lady’s Veil	items/9154bc7a9c11be22faaf162d.webp	Deep-dwelling ocean creature. Admired for its pearls that pulse in many colours.	0	
+item	Reelbug Kelp Jelly	Laoma	items/9154bc7a03586d8aa74a41ef.webp	Frilled gelatinous dweller of the Undersea’s deeper caves. Survives only in the dampest environments.	0	
+item	Reelbug Tar Slug	Lavaslig	items/9154bc7a9a5a277efa87a138.webp	Infant form of a Lavalug. Scavenges for food around the shores of magma pools.	0	
+item	Reelbug Worm	Lydra	items/9154bc7adae2bc95bfebf215.webp	Nimble parasitic bug armed with needle-sharp fangs.	0	
+item	Reelbug Kite	Mandara	items/9154bc7ae35e8f14f9527f5b.webp	Graceful lake-dwelling bug that darts quickly through the waters using its wide fins.	0	
+item	Reelbug Bone Basic	Marrowmunda	items/9154bc7a00dabdf097d9edee.webp	Basic boney bug that drifts within lava flows.	0	
+item	Reelbug Iceflake	Mneminite	items/9154bc7adc27a02979187ae1.webp	Crystalline lifeform found growing from the stone in cold waters.	0	
+item	Reelbug Grand Iceflake	Mnemonodite	items/9154bc7aa2a4b70aa340c079.webp	Large crystalline lifeform found growing from the stone in cold waters. What it feeds on is unknown.	0	
+item	Reelbug Swamp Worm	Morg	items/9154bc7abaa8e1b68361828b.webp	Scum-eating bottom feeder of fetid waters.	0	
+item	Reelbug Moss	Mosspuggle	items/9154bc7a4d10e4c4109939c4.webp	Aquatic herbivore that lives its whole life in algae-filled lakes.	0	
+item	Reelbug Mucklip	Mucklip	items/9154bc7a13ec78ce7fcc7040.webp	Descendant of an ocean-dwelling bug. It has developed a resemblance to Muckmaggots as a form of protection.	0	
+item	Reelbug Iceshard	Okara-kara	items/9154bc7a395165312c20504b.webp	Crystal-shelled swimmer that flourishes in the kingdom’s coldest waters.	0	
+item	Reelbug Wispcroak	Ooglig	items/9154bc7aa5b34916c349d85d.webp	Toxic-skinned hopping bug. Considered a harbinger of ill fortune.	0	
+item	Reelbug Dragonfly	Pendralin	items/9154bc7ab1bd3d20527f50dd.webp	Larval form of a Pendra that hunts smaller creatures beneath the water before it is large enough to emerge.	0	
+item	Reelbug Deep Worm	Plasmamor	items/9154bc7a3a2518b56b150232.webp	Deep-dwelling ocean creature overtaken by Plasmium. Bright orbs of the substance pulse along its length.	0	
+item	Reelbug Deep Jelly	Plasmella	items/9154bc7a358953d32aa9cb67.webp	Gelatinous ocean drifter overtaken by a mysterious substance. Its innards pulse with glowing light.	0	
+item	Reelbug Blue Jelly	Plasmified Gel	items/9154bc7ae751f18af1889763.webp	Gelatinous creature imbued with a foreign substance. If harmed, it will quickly regenerate to full form.	0	
+item	Reelbug Blue Prawn	Plasmified Squibble	items/9154bc7a4aef295dbe563057.webp	Larval form of a Squib, overtaken by Plasmium. It glows faintly with liquid life.	0	
+item	Reelbug Hermit Pod	Pod Hermit	items/9154bc7aa42cd272c6f145c9.webp	Soft crustacean inhabiting a hollowed-out seagrass pod. The pod provides defence as well as nutrition.	0	
+item	Reelbug Pondskater	Pondpollo	items/9154bc7a74db6836f0bb5b47.webp	Larval form of a Pond Skipper. Relies on its parents for food.	0	
+item	Reelbug Greyrag	Raggle	items/9154bc7ac46571f7918e7fef.webp	Simple lake-dwelling bug that disguises itself as discarded rag.	0	
+item	Reelbug Red Crab	Red Grendis	items/9154bc7ac958c1bb7a5fe143.webp	Vibrant swimmer with a thick-plated mask and pointed claws. An effective hunter of smaller seabugs.	0	
+item	Reelbug Sail	Salornia	items/9154bc7a91af354ef2634f30.webp	Nimble aquatic bug. Prized as a delicacy and for the supposed medicinal qualities of its long fins.	0	
+item	Reelbug Urchin	Salt Urchin	items/9154bc7a26a946993693dcf6.webp	Common ocean creature. Filters salt from the water to fortify its shell.	0	
+item	Reelbug Muckbaby	Scradlug	items/9154bc7a00b30641d7de4e84.webp	Younger form of a Slubberlug. Uses its newly-developed jaws to snap at anything it encounters.	0	
+item	Reelbug Scuttler	Scutter	items/9154bc7a7090e23c9e479663.webp	Common scuttling bug found on the floors of lakes and ponds.	0	
+item	Reelbug Sea Crab	Sea Criggle	items/9154bc7abc269fcd18cb65ce.webp	Crusty crawler that lives amongst large herds upon Pharloom Bay’s shallow reefs.	0	
+item	Reelbug Jelly	Sea Gel	items/9154bc7ac330331b034e5efa.webp	Simple gelatinous creature of the Undersea’s deeper, greener caverns.	0	
+item	Reelbug Servitor	Servitor Lis	items/9154bc7a622fcce3c1cc5f4a.webp	Aquatic servant of the Weavers, tasked with searching and purifying natural sources of water.	0	
+item	Reelbug Shardswimmer	Shardfin	items/9154bc7a6dd63203e6a748b6.webp	Armoured aquatic creature.	0	
+item	Reelbug Hermit Basic	Shell Hermit	items/9154bc7a6b61ebc08c75758d.webp	Soft crustacean inhabiting a discarded shell for defence. As it grows larger, it will seek out new shells.	0	
+item	Reelbug Bone Urchin	Skurklin	items/9154bc7a342eb4ea1a98ccce.webp	Round, hard-plated creature that nestles in the kingdom’s super-heated depths.	0	
+item	Reelbug Sea Slug	Slig	items/9154bc7a0f7c15fbabce8697.webp	Soft, tentacled creature that floats along ocean currents, feeding on detritus.	0	
+item	Reelbug Cauldron Bug	Smelg	items/9154bc7a758239e6082dce56.webp	Magma-dwelling crustacean. Leeches metals from its surroundings to fortify its shell.	0	
+item	Reelbug Seahorse	Sorsha	items/9154bc7a512a29ff6f54efdb.webp	Mysterious ocean creature, often found dancing in large schools.	0	
+item	Reelbug Spindle	Spindlefin	items/9154bc7a630d7b15c2e7fb8c.webp	Common ocean dweller. Swims close to coastlines in small schools, searching for food.	0	
+item	Reelbug Mosquito Spit Larva	Spit Squittle	items/9154bc7a775def928e5f7c01.webp	Larval form of a Spit Squit, found in stagnant and swampy waters.	0	
+item	Reelbug Stick Insect	Splinterswim	items/9154bc7a040142fe66c51ad0.webp	Brittle lake-dweller that has adapted to disguise itself as a fallen twig.	0	
+item	Reelbug Chunky	Squarb	items/9154bc7a99bcb948687df22b.webp	Bulky, voracious predator found in Pharloom’s midlands. Emits a haunting cry when outside of water.	0	
+item	Reelbug Prawn Baby	Squibble	items/9154bc7a6412d8e924f784f6.webp	Larval form of a Squib. A more effective swimmer than its parents, but cannot yet emerge from the water.	0	
+item	Reelbug Mosquito Larva	Squittle	items/9154bc7a20dcba74d2ddf1da.webp	Larval form of a Swamp Squit. Most often found near the water’s surface due to its buoyancy.	0	
+item	Reelbug Blue Tock	Watertokk	items/9154bc7ae6c24b75116f1e5e.webp	Small swimmer deformed and distended by a cursed substance.	0	
+item	Reelbug Redwing	Whitewing	items/9154bc7a4b1d73dca1f34cae.webp	Pale-winged aquatic bug that favours clean water.	0	
+=wishes	Wishes
++Main story
+quest	The Threadspun Town	The Threadspun Town	quests/8b08e66137e663acda24d701.webp	Bellhart
+quest	Grand Gate Bellshrines	Grand Gate	quests/f66b299089008dbcea46027b.webp	Pharloom
+quest	Citadel Seeker	The Great Citadel	quests/8b08e6618f69c64432024007.webp	Pharloom
+quest	Citadel Investigate	Silent Halls	quests/8b08e6618f69c64432024007.webp	Pharloom
+quest	Citadel Ascent Melodies	Pharloom’s Crown	quests/8b08e6618f69c64432024007.webp	Pharloom
+quest	Citadel Ascent Lift	Pharloom’s Crown	quests/8b08e6618f69c64432024007.webp	Pharloom
+quest	Citadel Ascent	Pharloom’s Crown	quests/8b08e6618f69c64432024007.webp	Pharloom
+quest	Silk Defeat Snare	Soul Snare	quests/8b08e66184d5250f97211b0b.webp	Pharloom
+quest	Black Thread Pt0	After the Fall	quests/f66b2990e15a9d30fe153711.webp	Pharloom
+quest	Diving Bell Pt3 Descend	The Dark Below	quests/f66b2990e15a9d30fe153711.webp	Pharloom
+quest	Diving Bell Pt1 Inspect	The Dark Below	quests/f66b2990e15a9d30fe153711.webp	Pharloom
+quest	Diving Bell Pt2 Ballow	The Dark Below	quests/f66b2990e15a9d30fe153711.webp	Pharloom
+quest	Black Thread Pt2 Abyss	The Dark Below	quests/f66b2990e15a9d30fe153711.webp	Pharloom
+quest	Black Thread Pt5 Heart	The Old Hearts	quests/f66b2990e15a9d30fe153711.webp	Pharloom
+quest	Black Thread Pt1 Shamans	Awaiting the End	quests/f66b2990e15a9d30fe153711.webp	Pharloom
+quest	Citadel Ascent Silk Defeat	Pale Monarch	quests/8b08e6618f69c64432024007.webp	Pharloom
+quest	Bellbeast Rescue	Beast in the Bells	quests/8b08e661fa486f71edf8507d.webp	Descend into the bellway and defeat the hostile creature within.
+quest	Black Thread Pt6 Flower	Last Dive	quests/8b08e6611975a41e9e6c9f9e.webp	Dive into the void and cut Pharloom free.
+quest	Black Thread Pt3 Escape	Return to Pharloom	quests/f66b2990e15a9d30fe153711.webp	Escape the Abyss.
+quest	Black Thread Pt4 Return	Spell Seeker	quests/f66b2990e15a9d30fe153711.webp	Return to the Snail Shamans in the Ruined Chapel beside Bone Bottom.
+quest	Bay Crest Pt3	Strength of the Sea	quests/9154bc7aefbd7a88a6bbf0db.webp	Reclaim the stolen shell within the Scourer’s Fort.
+quest	Bay Crest Pt2	Strength of the Sea	quests/9154bc7aefbd7a88a6bbf0db.webp	Solve the scourer’s clues and discover the Bluebloods’ base. Four chimes shall sound the way.
+quest	Bay Crest	Strength of the Sea	quests/9154bc7aefbd7a88a6bbf0db.webp	Reclaim the shell stolen by the scourers.
++From the people
+quest	Soul Snare Pre	Silk and Soul	quests/8b08e661d30507accdc0571e.webp	Caretaker of Songclave
+quest	Soul Snare	Silk and Soul	quests/8b08e661d30507accdc0571e.webp	Caretaker of Songclave
+quest	Building Materials	Bone Bottom Repairs	quests/8b08e661acf52d57e0b583a8.webp	Flick of Bone Bottom
+quest	Pilgrim Rags	Garb of the Pilgrims	quests/8b08e6610a68371424554eae.webp	Residents of Bone Bottom
+quest	Mossberry Collection Pre	Berry Picking	quests/8b08e661b8aa0acab344201f.webp	Druid of Mosshome
+quest	Mossberry Collection 1	Berry Picking	quests/8b08e661b8aa0acab344201f.webp	Druid of Mosshome
+quest	Rock Rollers	Volatile Flintbeetles	quests/8b08e6610a68371424554eae.webp	Residents of Bone Bottom
+quest	Skull King	The Terrible Tyrant	quests/8b08e6616cce59f07d25a24e.webp	Residents of Bone Bottom
+quest	Building Materials (Bridge)	A Lifesaving Bridge	quests/8b08e661acf52d57e0b583a8.webp	Flick of Bone Bottom
+quest	Brolly Get	Flexile Spines	quests/8b08e6610a68371424554eae.webp	Seamstress of Far Fields
+quest	Save Courier Short	My Missing Courier	quests/8b08e661d30507accdc0571e.webp	Frey of Bellhart
+quest	Save Courier Tall	My Missing Brother	quests/8b08e661d30507accdc0571e.webp	Tipp of Bellhart
+quest	Shiny Bell Goomba	Silver Bells	quests/8b08e661b8aa0acab344201f.webp	Residents of Bellhart
+quest	Belltown House Start	Restoration of Bellhart	quests/8b08e661acf52d57e0b583a8.webp	Pavo of Bellhart
+quest	Shell Flowers	Rite of the Pollip	quests/8b08e661b8aa0acab344201f.webp	Greyroot of Shellwood
+quest	Crow Feathers Pre	Crawbug Clearing	quests/8b08e6610a68371424554eae.webp	Creige of the Halfway Home
+quest	Crow Feathers	Crawbug Clearing	quests/8b08e6610a68371424554eae.webp	Creige of the Halfway Home
+quest	Roach Killing	Roach Guts	quests/8b08e6610a68371424554eae.webp	Crull and Benjin of Sinner’s Road
+quest	Save the Fleas Pre	The Lost Fleas	quests/8b08e661d30507accdc0571e.webp	Mooshka of the Flea Caravan
+quest	Save the Fleas	The Lost Fleas	quests/8b08e661d30507accdc0571e.webp	Mooshka of the Flea Caravan
+quest	Beastfly Hunt	Savage Beastfly	quests/8b08e6616cce59f07d25a24e.webp	Residents of Bellhart
+quest	Courier Delivery Pilgrims Rest	Pilgrim’s Rest Supplies	quests/8b08e6619b9e1c9aae8a552f.webp	Pilgrim’s Rest
+quest	Building Materials (Statue)	An Icon of Hope	quests/8b08e661acf52d57e0b583a8.webp	Flick of Bone Bottom
+quest	Extractor Blue	Alchemist’s Assistant	quests/8b08e661b8aa0acab344201f.webp	Alchemist Zylotol of the Wormways
+quest	Save Sherma	Balm for the Wounded	quests/8b08e661d30507accdc0571e.webp	Sherma of Songclave
+quest	Fine Pins	Fine Pins	quests/8b08e6610a68371424554eae.webp	Residents of Songclave
+quest	Song Pilgrim Cloaks	Cloaks of the Choir	quests/8b08e6610a68371424554eae.webp	Residents of Songclave
+quest	Songclave Donation 1	Building Up Songclave	quests/8b08e661acf52d57e0b583a8.webp	Caretaker of Songclave
+quest	Save City Merchant	The Wandering Merchant	quests/8b08e661d30507accdc0571e.webp	Residents of Songclave
+quest	Save City Merchant Bridge	The Lost Merchant	quests/8b08e661d30507accdc0571e.webp	Residents of Songclave
+quest	Great Gourmand	Great Taste of Pharloom	quests/8b08e661b8aa0acab344201f.webp	Mergwin of the Citadel
+quest	Courier Delivery Mask Maker	Liquid Lacquer	quests/8b08e6619b9e1c9aae8a552f.webp	Mount Fay
+quest	Courier Delivery Dustpens Slave	Queen’s Egg	quests/8b08e6619b9e1c9aae8a552f.webp	Sinner’s Road
+quest	Pinstress Battle	Fatal Resolve	quests/8b08e661d30507accdc0571e.webp	Pinstress of Blasted Steps
+quest	Pinstress Battle Pre	Fatal Resolve	quests/8b08e661d30507accdc0571e.webp	Pinstress of Blasted Steps
+quest	Ant Trapper	The Hidden Hunter	quests/8b08e6616cce59f07d25a24e.webp	Gilly of Far Fields
+quest	Journal	Bugs of Pharloom	quests/8b08e661d25c501d5830ff02.webp	Pharloom
+quest	Doctor Curse Cure	Infestation Operation	quests/8b08e661d30507accdc0571e.webp	Yarnaby of Greymoor
+quest	Broodmother Hunt	The Wailing Mother	quests/8b08e6616cce59f07d25a24e.webp	Residents of Songclave
+quest	Songclave Donation 2	Strengthening Songclave	quests/8b08e661acf52d57e0b583a8.webp	Caretaker of Songclave
+quest	Sprintmaster Race	Fastest in Pharloom	quests/8b08e66164d96e7310fecd72.webp	Sprintmaster Swift of Far Fields
+quest	Sprintmaster Pre	Fastest in Pharloom	quests/8b08e66164d96e7310fecd72.webp	Sprintmaster Swift of Far Fields
+quest	Garmond Black Threaded	Hero’s Call	quests/8b08e661d30507accdc0571e.webp	Residents of Bellhart
+quest	Shakra Final Quest	Trail’s End	quests/8b08e661d30507accdc0571e.webp	Shakra
+quest	Tormented Trobbio	Pain, Anguish and Misery	quests/8b08e661d30507accdc0571e.webp	The Tormented One
+quest	Steel Sentinel Pt2	A Vassal Lost	quests/8b08e66119770367ab82a05f.webp	Return to Steel Seer Zi and inform her of Sula’s escape.
+quest	Steel Sentinel	A Vassal Lost	quests/8b08e66119770367ab82a05f.webp	Investigate the resting sites marked by Steel Seer Zi to uncover the location of her vassal.
+quest	Giant Gull Hunt Pre	Abersham the Insatiable	quests/8b08e6616cce59f07d25a24e.webp	Speak to Gurly at the Salty Shell.
+quest	Giant Gull Hunt	Abersham the Insatiable	quests/8b08e6616cce59f07d25a24e.webp	Hunt Abersham the Insatiable atop the Pillars near Pharloom Bay.
+quest	Extractor Blue Worms	Advanced Alchemy	quests/8b08e661b8aa0acab344201f.webp	Collect Plasmified Blood from infected creatures in the Wormways.
+quest	Belltown House Mid	Bellhart’s Glory	quests/8b08e661acf52d57e0b583a8.webp	Donate rosaries to complete the rebuilding of Bellhart.
+quest	Courier Delivery Bonebottom	Bone Bottom Supplies	quests/8b08e6619b9e1c9aae8a552f.webp	Deliver supplies to the fixer Flick in Bone Bottom.
+quest	Huntress Quest	Broodfeast	quests/8b08e6610a68371424554eae.webp	Use tools to acquire organs of various types so Huntress may feed her brood.
+quest	Obtain Lightning Shield	Bugs Adrift	quests/8b08e661d30507accdc0571e.webp	Aid the reelers lost on the seas near Gamorga. Travel to their raft via the Boatbug of Pharloom Bay.
+quest	Destroy Thread Cores	Dark Hearts	quests/8b08e6610a68371424554eae.webp	Destroy Void Masses throughout Pharloom.
+quest	Flea Games	Ecstasy of the End	quests/8b08e661d30507accdc0571e.webp	Achieve the high score in all Flea Games and become the Grand Champion.
+quest	Flea Games Pre	Ecstasy of the End	quests/8b08e661d30507accdc0571e.webp	Speak to Fleamaster Mooshka of Fleatopia.
+quest	Bay Gull Eggs	Egg Gathering	quests/8b08e661b8aa0acab344201f.webp	Collect Groll Eggs from the cliffs above Pharloom Bay.
+quest	Song Knight	Final Audience	quests/8b08e661d30507accdc0571e.webp	Track the Second Sentinel by their markers left near Songclave.
+quest	Courier Delivery Fleatopia	Fleatopia Supplies	quests/8b08e6619b9e1c9aae8a552f.webp	Deliver supplies to the Fleamaster Mooshka in Fleatopia.
+quest	Bay Donation 1	Mercy for the Scoured	quests/8b08e661acf52d57e0b583a8.webp	The Bluebloods have taken nearly all we have. Us still left are slowly starving. If ye have anything, share it!
+quest	Mr Mushroom	Passing of the Age	quests/639ac845519cea8168db1651.webp	That the age may pass, this shroom its witness.
+quest	Courier Delivery Bay	Pharloom Bay Supplies	quests/8b08e6619b9e1c9aae8a552f.webp	Deliver supplies to Brack in Pharloom Bay.
+quest	A Pinsmiths Tools	Pinmaster’s Oil	quests/8b08e661d30507accdc0571e.webp	Retrieve Pale Oil from the Citadel.
+quest	Bay Donation 2	Rebuilding the Bay	quests/8b08e661acf52d57e0b583a8.webp	The scourer attack’s left our home mighty scarred, but we can rebuild it if we all lend a claw... or some rosaries!
+quest	Bay Linecaster	Reeler’s Rite	quests/9154bc7a9716e6532a1dcdd8.webp	Use the Linecaster to catch various species of reelbug from Pharloom’s waters.
+quest	Retrieve Fishing Hooks	Retrieve Squib Jigs	quests/8b08e661b8aa0acab344201f.webp	Collect Squib Jigs from Pharloom Bay and the nearby islands.
+quest	Wood Witch Curse	Rite of Rebirth	quests/8b08e661d30507accdc0571e.webp	Bind the Twisted Bud.
+quest	Huntress Quest Runt	Runtfeast	quests/8b08e6610a68371424554eae.webp	Use tools to acquire organs of various types so Runt may feed.
+quest	Bay Final Treasure	Sea of Sorrow	quests/8b08e661d30507accdc0571e.webp	Find the Lodestone lost in the Undersea’s Drowned Depths.
+quest	Bay Final Treasure Final	Sea of Sorrow	quests/8b08e661d30507accdc0571e.webp	Travel to Hatchery Rock and claim the island’s treasure before the Bluebloods.
+quest	Bay Final Treasure 2	Sea of Sorrow	quests/8b08e661d30507accdc0571e.webp	Speak to Meego, atop the Scourer’s Fort.
+quest	Bay Final Treasure Pre	Sea of Sorrow	quests/8b08e661d30507accdc0571e.webp	Speak to Meego, atop the Scourer’s Fort.
+quest	Courier Delivery Songclave	Songclave Supplies	quests/8b08e6619b9e1c9aae8a552f.webp	Deliver supplies to the Caretaker in Songclave.
+quest	Courier Delivery Fixer	Survivor’s Camp Supplies	quests/8b08e6619b9e1c9aae8a552f.webp	Deliver supplies to Flick at the Survivors’ Camp.
+quest	Courier Bay Access	The Forgotten Sea	quests/8b08e661d30507accdc0571e.webp	Reopen the path between Pharloom and its forgotten sea. A route may have been discovered near Fleatopia.
+quest	Courier Bay Access Pre	The Forgotten Sea	quests/8b08e661d30507accdc0571e.webp	Speak to Couriers Tipp and Pill in Bellhart.
+quest	Courier Bay Access Pt2	The Forgotten Sea	quests/8b08e661d30507accdc0571e.webp	Report to Couriers Tipp and Pill in Bellhart.
+=journal	Journal
++Hunter’s Journal
+foe	Aspid Collector	Aknid	journal/f1420247c2f3170e1128e046.webp	Winged insect that feeds upon moss and lichen in the caves above Bone Bottom.	15
+foe	Bone Flyer	Beastfly	journal/f14202471769ff9e846ba2ec.webp	Aggressive fly of Pharloom’s lowlands. Rams prey with its hardbone mask.	30
+foe	Bone Beast	Bell Beast	journal/f14202478607ca525e62e86a.webp	Huge, hardbone bug that lives within and travels through the veins of old bells across Pharloom.	1
+foe	Bone Circler	Caranid	journal/f142024797dbe3b6fce55567.webp	Common winged bug of the lowlands. Generally docile, but will attack if threats come close.	25
+foe	Rosary Pilgrim	Covetous Pilgrim	journal/f1420247a37bd4f82e84d49c.webp	Strong bug replete with rosaries. If angered they will whip their strings in a ceaseless onslaught.	2
+foe	Roof Crab	Craggler	journal/f14202473082e90c0dda14a8.webp	Thick-plated scuttler that prefers high places.	1
+foe	Crow	Craw	journal/f14202477e2ae4bc6584a558.webp	Screeching scavenger that roosts high in caverns and preys on passing pilgrims.	25
+foe	Dock Charger	Deep Diver	journal/f14202477e644f6c546c3779.webp	Bell-clad bug responsible for mining the deeper, treacherous depths below their docks.	5
+foe	Citadel Bat	Drapefly	journal/f14202478b5c84d16e7a0bf4.webp	Erratic, flying pest that nests in rags and curtains.	30
+foe	Citadel Bat Large	Drapelord	journal/f142024703a0df180d6a544c.webp	Elder Drapefly grown big from age and consumption.	4
+foe	Farmer Catcher	Dreg Catcher	journal/f142024793fd7ac4044d9db1.webp	Bug charged to catch dregs of Silk that fall from the Citadel. Will attack with its staff if provoked.	20
+foe	Pilgrim 05	Elder Pilgrim	journal/f14202471e0209cc78ceb3f0.webp	Thick-set bug consumed by haunted thread. Uses their solid frame to crush others.	5
+foe	Dock Bomber	Flintflame Flyer	journal/f1420247b9fd8e423634fac6.webp	Brave worker carrying unstable flintflame and wearing a heavy bell to protect against potential ignition.	10
+foe	Understore Mite Giant	Giant Drapemite	journal/f1420247503457ff49620ba7.webp	Full-sized mite of the Citadel cloaked in an old curtain.	6
+foe	Song Reed Grand	Grand Reed	journal/f1420247d293b726fbf94bcd.webp	High standing insect of the Choir, bearing a bow. This elite Reed has been trained and fed beyond its smaller fellows.	12
+foe	Bone Worm	Grom	journal/f1420247ca6872ee2ef8189a.webp	Burrowing worm that uses its many blunted teeth to dig through even the hardest bone.	10
+foe	Crypt Worm	Gromling	journal/f1420247d13c2af94286d5f7.webp	Young masked worm that delights in ambushing intruders within its tunnels.	25
+foe	Bone Hunter Trapper	Gurr the Outcast	journal/f142024778a77e683ffc1315.webp	Huge, yet stealthy Skarr. An expert trapper and master of the undergrowth.	1
+foe	Bone Hopper	Hardbone Hopper	journal/f14202470ddff32ca759d4c2.webp	Grazing creature with sharp senses that nimbly retreats from danger.	20
+foe	Spine Floater	Hoker	journal/f142024773767642206c44f3.webp	Spine-shooting drifter of the lowlands.	15
+foe	Bone Crawler	Kilik	journal/f1420247ed066372ec87654d.webp	Small bony bug that favours dark tunnels. Can expand its spiked carapace to ward against attacking predators.	25
+foe	Lace	Lace	journal/f142024710cdcd1b20f1deee.webp	Manic fencer who delights in battle.	2
+foe	Bone Hunter Chief	Last Claw	journal/f142024712f0df99fbd28178.webp	Elite former hunter acting as the final line of defence before their mother.	6
+foe	Tar Slug	Lavalug	journal/f14202473f17e90062ccbf9a.webp	Sticky mollusc that defends itself by spraying burning fluid from growths on its back.	12
+foe	Bone Thumper	Marrowmaw	journal/f1420247f077174ff073f164.webp	Giant roller of the lowlands. Its ridged hide will crush smaller creatures beneath it.	8
+foe	Bone Roller	Mawling	journal/f1420247c469f53fbeb86e12.webp	Young, bony bug that can curl its body to form a ball.	30
+foe	Mite	Mite	journal/f14202475dc77ed51fdb6251.webp	Verminous pest, common throughout the dark corners of Greymoor.	30
+foe	Vampire Gnat	Moorwing	journal/f1420247230c9f5fd8bf56d7.webp	Winged mite-beast, bred large to catch workers who once tried to flee their tasks.	1
+foe	Mossbone Mother	Moss Mother	journal/f14202471080ea5a49948b36.webp	Adult Mossmir with a fully developed stinger and hardened hide.	3
+foe	MossBone Crawler	Mossgrub	journal/f1420247b95570d6967ed2bb.webp	Fur covered crawler with a series of sharp spikes along its back.	25
+foe	MossBone Fly	Mossmir	journal/f1420247b4dbb0180c76f2f0.webp	Small fluttering creature capable of defending itself with its small stinger.	20
+foe	Maggots	Muckmaggot	journal/f142024751c413641f98d284.webp	Mindless infant larva, coated in thick slime.	80
+foe	Pilgrim Moss Spitter	Overgrown Pilgrim	journal/f1420247e4b54456c45ffa99.webp	Aged pilgrim, overgrown with lichen and moss.	20
+foe	Pilgrim Bell Thrower	Pilgrim Bellbearer	journal/f14202475d67e82d678d99cb.webp	Common bug wielding a set of old bells. The bug will fling the bells at anyone it deems still free.	10
+foe	Pilgrim 03	Pilgrim Groveller	journal/f14202478cea3aa3440c3dc0.webp	Basic bug of Pharloom, laid low upon the ground.	35
+foe	Pilgrim StaffWielder	Pilgrim Guide	journal/f1420247138ea968e0266fce.webp	Old pilgrim carrying a heavy iron bell staff.	15
+foe	Pilgrim Hiker	Pilgrim Hiker	journal/f1420247c8bdf1d69fbe9c25.webp	Hard-shelled bug with a climber’s pin. Their pin, once aid, has become a weapon, though the bug is unrefined in its use.	10
+foe	Pilgrim 04	Pilgrim Hornfly	journal/f1420247b1ef5f0541bdc811.webp	Short pilgrim that uses their long horn to launch upon threats.	15
+foe	Pilgrim 02	Pilgrim Hulk	journal/f142024727ca849d38655893.webp	Sturdy bug lost to the Haunting. Rolls at threats with no care for its own discomfort.	10
+foe	Pilgrim 01	Pilgrim Pouncer	journal/f1420247db567f0bcefe7329.webp	Agile bug of Pharloom, its higher functions have been lost to the Haunting.	35
+foe	Song Reed	Reed	journal/f14202471c7884d79bac780d.webp	Disciple of the Choir, charged to maintain its perfect order, by sharp pin if necessary.	30
+foe	Rhino	Rhinogrund	journal/f14202477ae5cf8ede3bba5d.webp	Long-horned beast of Pharloom’s lowlands.	2
+foe	Roachfeeder Tall	Roachfeeder	journal/f1420247c3f26db95c0b823a.webp	Tall roach tender charged to feed Muckroaches on a lean diet of maggot gruel.	20
+foe	Roachkeeper	Roachkeeper	journal/f1420247763d28db9597c891.webp	Grizzled older roach tender weighted with a lasso of heavy chain.	10
+foe	Bone Flyer Giant	Savage Beastfly	journal/f1420247a9f4f27b0de3fe74.webp	Angered, adult Beastfly with a weighty body and a thickened hardshell mask.	2
+foe	Farmer Scissors	Silk Snipper	journal/f1420247f4e03122face6ae5.webp	Scissor-wielding bug charged to cut and spool fallen dregs of Silk for return to the Citadel above.	25
+foe	Bone Hunter Child	Skarr Scout	journal/f14202473843893ef44cf201.webp	Young ant hunter wielding sickles carved from teeth. Will often call for aid if danger comes close.	20
+foe	Bone Hunter	Skarr Stalker	journal/f14202473b210f579e615934.webp	Skilled ant hunter bearing blade and armour fashioned from bone.	15
+foe	Bone Hunter Tiny	Skarrlid	journal/f14202470590e055945c4cbd.webp	Small burrowing ant, servant to the larger Skarr.	25
+foe	Bone Hunter Buzzer	Skarrwing	journal/f1420247d1846bdb1795ef07.webp	Darting predator that clings fast to roofs and outcrops, often summoned to aid its larger companions.	30
+foe	Bone Goomba Large	Skull Brute	journal/f1420247bf1f5bab58c7707f.webp	Soft bug beneath a huge, horned skull. Charges at intruders to protect its territory and its smaller companions.	15
+foe	Bone Goomba	Skull Scuttler	journal/f1420247662c68f49e29450e.webp	Small, soft bug that uses the hard skulls of the Marrow for protection and disguise.	35
+foe	Skull King	Skull Tyrant	journal/f1420247388449a2e447a725.webp	Rare, enormous Skull Scuttler. The Marrow’s largest predator, and the most feared for its ferocious temperament.	1
+foe	Shield Dock Worker	Smokerock Sifter	journal/f142024712ab19c5f175ebf9.webp	Cymbal bearing worker of the Deep Docks. Pans the hauls of smokerock to find traces of more precious minerals.	10
+foe	Rosary Thief	Snitchfly	journal/f1420247940c89ab3e4299e5.webp	Pernicious looter found all over Pharloom.	4
+foe	Crowman Dagger	Squatcraw	journal/f1420247c8780cf1d5cbd035.webp	Stout adult crawbug bearing several short pins.	15
+foe	Crowman	Tallcraw	journal/f1420247499ae538aac97bbe.webp	Rag-winged adult crawbug bearing a scavenged pin.	20
+foe	Bone Spitter	Tarmite	journal/f1420247e9e7dc29505822e8.webp	Flying bone mite that lives near magma. Roasts its prey by spitting scorching tar.	10
+foe	Farmer Centipede	Thread Raker	journal/f1420247fbc4f70567659f5d.webp	Tall bug charged to pile Silk dregs in preparation for respooling.	15
+foe	Bone Circler Vicious	Vicious Caranid	journal/f142024796b942d40f48d31c.webp	Aggressive winged bug of the lowlands. When angered, it rapidly whips its bladed tail as a weapon.	15
+foe	Slab Fly Large	Wardenfly	journal/f1420247167bfeb1fedc7afa.webp	Heavy, hairy jailer responsible for capturing sinners and punishing prisoners.	8
+foe	Pilgrim Fly	Winged Pilgrim	journal/f14202479726962b66fd700f.webp	Short-horned bug born with underdeveloped wings.	25
+foe	Wisp	Wisp	journal/f14202479693ed34f7a038c0.webp	Short-lived sprite born of flickering flame.	15
+foe	Gull Boss	Abersham the Insatiable	journal/ce79cde132ce23aec5f6e4d6.webp	Massive flighted scavenger.	1
+foe	Coral Hunter	Alita	journal/f14202470ed8d9dc8113859a.webp	Leaping hunter of a bygone age. The swiftest of their sect, deftly skilled with spinning foreblades.	6
+foe	Swamp Barnacle	Barnak	journal/f1420247d25adbbb2d13ad71.webp	Toothy growth that lives on cave roofs. Wraps wayward bugs with its long tongue and drags them up to be consumed.	8
+foe	Giant Centipede	Bell Eater	journal/f14202477920f86e08e4f082.webp	Long dormant centipede, awoken and enraged by Pharloom’s crumbling collapse.	1
+foe	Bloat Roach	Bloatroach	journal/f1420247effdf9c7b2394431.webp	Obese offshoot of Muckroaches, born of the Citadel’s exhaust smog.	12
+foe	Slab Fly Broodmother	Broodmother	journal/f1420247de2b8977e78655c7.webp	Mad matriarch of the Slab rarely seen outside her warren. From her all jailers are born and bred.	1
+foe	Fields Flock Flyers	Brushflit	journal/f14202470c38b84cd67b622c.webp	Tiny, timid creatures that huddle in flocks and flee at the first hint of danger.	15
+foe	Farmer Wisp	Burning Bug	journal/f142024738cb33405d904d52.webp	Many-legged insect fanatically obsessed with flame.	8
+foe	Pirate Boss	Captain Blueblood	journal/ce79cde18032fc2970506fd2.webp	Charismatic captain seeking plunder and prizes across the Undersea.	1
+foe	Pilgrim 03 Song	Choir Bellbearer	journal/f1420247504bf2f78994385b.webp	Winged devout of the Citadel, carrying a brace of gilded bells.	25
+foe	Song Heavy Sentry	Choir Clapper	journal/f14202478aebd1ee104ee04f.webp	Mighty percussive disciple of the Choir, wielding a mallet and a Silk spool to wrap and enhance their attacks.	3
+foe	Pilgrim Stomper Song	Choir Elder	journal/f1420247edcd04237aa0afb4.webp	Aged former pilgrim. Uses their wings to position above threats and crush them under their large shell.	6
+foe	Pilgrim 04 Song	Choir Flyer	journal/f14202479e09a57b6e9cbedc.webp	Aerial bug of the Citadel, unarmed but for its short horn.	20
+foe	Pilgrim 02 Song	Choir Hornhead	journal/f1420247662adbb07feff08f.webp	Full-grown former pilgrim serving the Citadel.	15
+foe	Pilgrim 01 Song	Choir Pouncer	journal/f14202479859a068fcc4b4ef.webp	Agile bug, and one of few hardy pilgrims to have reached the Citadel.	30
+foe	Song Pilgrim 03	Choristor	journal/f142024702d81e2aa88a9748.webp	Disciple of the Choir, elevated above other pilgrims, and forced to cowl their face forever more.	25
+foe	Clam Goomba	Clambeast	journal/ce79cde15d2401447c4e60db.webp	Many-legged clam, more aggressive than its less mobile cousins but also more likely to hold pearls within its shell.	8
+foe	Song Handmaiden	Clawmaiden	journal/f14202475db05a72cef6c74a.webp	Puppet servant of the Citadel, suspended on strings of Silk.	10
+foe	Clover Dancer	Clover Dancers	journal/f1420247c92c43187ff4ff29.webp	Dual princes of old Verdania, beloved by their subjects for their grace and for the ballet of death they delivered upon outsiders.	1
+foe	Cloverstag	Cloverstag	journal/f1420247a46fac9b0bb564c4.webp	Placid native of Verdania. Its hide closely mimics the flora of its territory.	10
+foe	Song Automaton 01	Cogwork Choirbug	journal/f142024760fe250059aef686.webp	Bug forged of iron, rotor and cog. The automaton works tirelessly to maintain the Core that houses it.	20
+foe	Song Automaton Ball	Cogwork Clapper	journal/f1420247b12bb8dac9919b7e.webp	Rare automaton intended to perform the ringing of bells and cymbals in the depths of the Core.	1
+foe	Song Automaton 02	Cogwork Cleanser	journal/f142024704a1b675d8b96f8f.webp	Steam shooting automaton, forged to clean the Cogwork Core and keep it free of infestation.	12
+foe	Song Automaton Goomba	Cogwork Crawler	journal/f1420247315883323e3da5f5.webp	Automaton built in the shape of a scuttling bug.	15
+foe	Clockwork Dancer	Cogwork Dancers	journal/f14202472cd5e38700719a08.webp	Automatons of impeccable construction, welcoming entrants to their chamber with a display of deadly dance.	1
+foe	Song Automaton Shield	Cogwork Defender	journal/f1420247408ff767c0fadcdd.webp	Cogwork construct forged primarily for the Core’s protection.	8
+foe	Understore Automaton EX	Cogwork Hauler	journal/f1420247f99d7fca14d2e9ce.webp	Small automaton with a shielded shell, intended to carry loads of dangerous flintflame.	12
+foe	Song Automaton Fly Spike	Cogwork Spine	journal/f1420247933a3873a30e6286.webp	Spherical, winged automaton housing many sharp spikes.	10
+foe	Understore Automaton	Cogwork Underfly	journal/f1420247fd638b97f60a197b.webp	Small automaton built to work, without complaint, in the scorching heat of the Underworks’ Cauldron.	25
+foe	Song Automaton Fly	Cogworker	journal/f1420247d125f6f0828f0fa9.webp	Flighted automaton, responsible for repairing and extending the Core.	15
+foe	Coral Conch Driller	Conchfly	journal/f1420247422bfa5255e2fe31.webp	Small bug that crafts a shell of sharpened coral. Spins its shell at rapid speed to cut through crust and bone.	8
+foe	Coral Spike Goomba	Coral Furm	journal/f14202470962084c8de6c8eb.webp	Dark-furred bug protecting itself with a spiked coral nut.	15
+foe	Coral Bubble Brute	Corrcrust Karaka	journal/f14202472906b335d97bf8f2.webp	Overgrown elder, able to spawn burning bubbles from within its coral-cased shell.	6
+foe	Small Crab	Cragglite	journal/f1420247ddca0a1ddfcb50a7.webp	Infant form of the more formidable Craggler.	3
+foe	Crowman Juror Tiny	Craw Juror	journal/f1420247ecd30b3b4b153665.webp	Screeching scavenger dyed black in mourning at their land’s collapse.	15
+foe	Crawfather	Crawfather	journal/f14202475ad98ec5f115c0d7.webp	Lord and justice of Pharloom’s craws. Delivers death to condemned bugs with his steel-plated beak.	1
+foe	Woodtock Small	Creeping Tokk	journal/ce79cde1b094fcd066b1bb13.webp	Pale climber found only on Gamorga. Its body has been deformed by a foreign substance, but it remains docile.	8
+foe	Coral King	Crust King Khann	journal/f14202475837250564592204.webp	Hardened warrior lord of a bygone age, able to command the coral crust to his bidding.	1
+foe	Coral Goomba Large	Crustcrag	journal/f142024746f8dfb28875be68.webp	Coral hulk with a dense shell, bred to immense size by the Citadel’s Memorium.	6
+foe	Coral Goombas	Crustcrawler	journal/f1420247fcf3adbbfb01bde2.webp	Soft-shelled scrambler encased in coral.	10
+foe	Roachkeeper Chef	Disgraced Chef Lugoli	journal/f1420247fc9a8ce73ed4aca0.webp	Once exalted chef, exiled from the Citadel for repeated culinary crimes.	1
+foe	Mite Heavy	Drapemite	journal/f1420247b5cc58535ec23081.webp	Cloth-covered crawler with sharpened forelimbs. Lives and breeds in dark places.	20
+foe	Pirate Boss Kelp	Dreadclaw	journal/ce79cde19030e5f25dbcb2df.webp	Fabled captain of an earlier age, long ago sunk to the depths of the Undersea.	1
+foe	Song Threaded Husk	Dreg Husk	journal/f14202475ab0f332af6d81fd.webp	Remains of a Citadel bug possessed by Silk dregs.	8
+foe	Song Threaded Husk Spin	Dregwheel	journal/f14202474ff4428dbb7cd0de.webp	Shell of a small bug possessed by Silk dregs. The husk will stretch its Silk to form a crude, crushing wheel.	8
+foe	Peaks Drifter	Driftlin	journal/f1420247631678edc59e746f.webp	Gentle glider of Mount Fay. Its downy wings and cowl allow it to resist even the most cutting cold.	20
+foe	Coral Conch Shooter Heavy	Driznarga	journal/f1420247635826d763b6e843.webp	Large male Driznit, ferocious and territorial. Fires its heavy coral mask at intruders.	14
+foe	Coral Conch Shooter	Driznit	journal/f142024722f812937518b868.webp	Nesting creature that fuses its face with sharpened coral.	25
+foe	Swamp Ductsucker	Ductsucker	journal/f14202471ce4b6a156177fae.webp	Suction creature surviving on the thick slime that coats its caves.	6
+foe	Song Pilgrim 01	Envoy	journal/f142024764824e4a56e12dc9.webp	Guide and ofttimes leader within the Citadel’s Choir.	20
+foe	Grasshopper Fly	Escalion	journal/f1420247f44ead731c19270e.webp	Blindingly fast, winged warrior able to launch pointed pinions from its forelimbs.	10
+foe	Wisp Pyre Effigy	Father of the Flame	journal/f142024726bcbdc81c64d3c8.webp	Totem and god, built and worshipped by the Burning Bugs.	1
+foe	Fields Goomba	Fertid	journal/f14202479e06c69501971a16.webp	Skittish scrambler of the Far Fields. Its antennae resemble stalks of grass to aid in camouflage.	25
+foe	First Weaver	First Sinner	journal/f1420247ba15a3be799c3a31.webp	Ancient Weaver condemned for a transgression lost to time.	1
+foe	Fields Flyer	Flapping Fertid	journal/f1420247b8df40742f4556ac.webp	Docile bug whose wings mimic the grasses of the Far Fields. A common snack for larger predators.	20
+foe	Flying Reelbug	Flinnskipper	journal/ce79cde192a5d6a43fbf89f6.webp	Lightweight water-dwellers capable of short flights above the sea’s surface.	40
+foe	Dock Flyer	Flintstone Flyer	journal/f14202479130bb2cf3062881.webp	Aerial worker lost to Pharloom’s Haunting. Bears a pouch full with flintstone which they will fling at intruders.	25
+foe	Mitefly	Fluttermite	journal/f1420247ec982000b37687c4.webp	Airborne pest, less common than its grounded siblings. Attacks with sharp fangs if agitated.	25
+foe	Dock Guard Thrower	Forebrothers Signis & Gron	journal/f14202476f006c3cc64bce2f.webp	Elder overseers of the Deep Docks, responsible for the oversight and punishment of lesser workers.	1
+foe	Song Golem	Fourth Chorus	journal/f1420247bc354ef3ffe85aec.webp	Towering iron automaton, driven by rotor and cog.	1
+foe	Slab Fly Small Fresh	Freshfly	journal/f14202477673c6d4e96ca399.webp	Infant fly, freshly hatched. At this age the soft, blind fly is little more than a bother.	20
+foe	Bell Goomba	Furm	journal/f1420247b8ac551a6722d21a.webp	Burrower that nests in the Bellvein and seeks out hard bells to protect its soft body.	25
+foe	Bloom Puncher	Gahlia	journal/f1420247b05916d1627ee928.webp	Floral foe with a core shaped to mimic a mask. The core can be thrust forth to bludgeon unwary bugs.	20
+foe	Gloom Beast	Gargant Gloom	journal/f1420247d0e47045bcd8e705.webp	Enormous tubular beast uniquely suited to living close to the void below.	4
+foe	Centipede Trap	Garpid	journal/f14202472b4750031ce43c2e.webp	Sightless burrower that reacts violently to the slightest sound.	30
+foe	Gloomfly	Gloomsac	journal/f14202476943be356bac3c55.webp	Tiny empty creature, barely a bug. Swallows its prey whole and sucks their nutrients until nothing remains.	15
+foe	Silk Boss	Grand Mother Silk	journal/f142024707917bf702686fe2.webp	Monarch of Pharloom, and the primal source of Silk.	1
+foe	Coral Conch Driller Giant	Great Conchfly	journal/f1420247a34572d733637463.webp	Elder Conchfly crowned with a huge coral horn. Once partnered with a mate, they will rarely be seen alone.	2
+foe	Prawn Kelp	Greensquib	journal/ce79cde1b981670c5260b734.webp	Cousin of the common Squib, found in the deepest caverns of the Undersea.	10
+foe	Swamp Shaman	Groal the Great	journal/f1420247928baa1406c99369.webp	Chief and chaplain of the Stilkin, forever raging against the Citadel that chokes their caves and sees them suffer.	1
+foe	Gull Small	Groll	journal/ce79cde152aea0d1f5117ac2.webp	Flighted scavenger that nests in sea cliffs and other high places. Searches for food in large, noisy flocks.	25
+foe	Slab Fly Mid	Guardfly	journal/f142024708a9058322167f6f.webp	Starved servant of the Slab, bearing a hooked longpin.	10
+foe	Clam Air	Gust Clam	journal/ce79cde19d43f13b43710ac5.webp	Simple, crusted creature of limited mind or care.	8
+foe	Bone Hopper Giant	Hardbone Elder	journal/f1420247b48b47935a129a0d.webp	Tall creature with sharp senses. Defends its herd with powerful legs and a sharp-tipped mask.	10
+foe	Catcher Long	Harpoon Hermit	journal/ce79cde1658fa5269eed99e2.webp	Large reeler of Pharloom Bay bearing a heavy seashell upon their back.	10
+foe	Gull Mid	Heavy Groll	journal/ce79cde134e39316307c8a39.webp	Flighted seabug, grown obese from many scavenged meals. Excretes excess to lighten its load and deter predators.	10
+foe	Catcher	Hook Hermit	journal/ce79cde127b34300df3a0cee.webp	Reeler of Pharloom Bay hiding within a thick-crusted seashell. Uses their barbed hook to assail opponents.	12
+foe	Giant Flea	Huge Flea	journal/f14202472c2121b565c55625.webp	Oversized bug, briefly consumed by anger after its long time caged.	1
+foe	Spike Lazy Flyer	Imoba	journal/f1420247b41da3b00c66b8ad.webp	Slow drifting bug with a heavy top shell. The bug reacts little to threats, even those that could claim its life.	4
+foe	Coral Judge	Judge	journal/f14202477e8c3c76ad4c969d.webp	Gilded guardian of the Blasted Steps, bearing a cymbal and mallet.	15
+foe	Coral Swimmer Fat	Kai	journal/f1420247625b091b1bc6a8af.webp	Plump, plentiful drifter of a coral past.	10
+foe	Coral Flyer	Kakri	journal/f1420247731d609e23e7b62f.webp	Lithe, winged scouts frequently paired with their heavier brethren.	10
+foe	Coral Brawler	Karak Gor	journal/f1420247395eabc583321d0d.webp	Heavy, hard-shelled charger relying on weight and strength.	8
+foe	Coral Warrior	Karaka	journal/f1420247c42752f9ef3024d4.webp	Staunch and skilled bladebug of a once flourishing land lost to time.	10
+foe	Grasshopper Child	Kindanir	journal/f14202477e70074911208fb1.webp	Child of Verdania, fully capable to fight despite its young age.	10
+foe	Squid	Kuttler	journal/ce79cde1aff3cf4ddf97593b.webp	Tentacled seabug that defends itself by spraying blinding ink. Hunts prey both above and beneath the water.	10
+foe	Lightbearer	Lampbearer	journal/f1420247918eadebeee11fa2.webp	Disciple of the Whispering Vaults, tasked to navigate its dim recesses to retrieve old scrolls.	20
+foe	Jelly Tiny	Laola	journal/ce79cde1b139875fc7eea1cb.webp	Thick-coated gelatinous creature found drifting in kelp-coated caverns.	40
+foe	Jelly Giant	Laomuu	journal/ce79cde100c448bbd3580220.webp	Large, thick-coated gelatinous creature.	4
+foe	Last Judge	Last Judge	journal/f1420247983f244f52cab197.webp	Final arbiter of the Blasted Steps, tasked to ensure only the sinless ever step beyond the Grand Gate.	1
+foe	Tar Slug Huge	Lavalarga	journal/f142024765f0a7b6fae0a6b2.webp	Fully grown mollusc able to unleash a gushing torrent of burning fluid from its back.	8
+foe	Lilypad Fly	Leaf Glider	journal/f14202478efaec93ed1ab948.webp	Fine winged flyer that survives in flocks.	12
+foe	Grass Goomba	Leaf Roller	journal/f1420247dbe230f7a28a075c.webp	Pointed scurrier posing as plant life.	10
+foe	Song Pilgrim Maestro	Maestro	journal/f1420247b1ad6dab8a53b1a2.webp	Choir commander of the High Halls, able to summon and command cogflies at a flick of their baton.	6
+foe	MossBone Crawler Fat	Massive Mossgrub	journal/f142024791c46abf0822922f.webp	Unnaturally overgrown Mossgrub, bred within the Citadel’s Memorium.	3
+foe	Arborium Keeper	Memoria	journal/f1420247faaf87173720c477.webp	Learned disciple of the Choir charged to maintain the Citadel’s Memorium.	2
+foe	Song Administrator	Minister	journal/f142024701d4af6f5d7ac1b7.webp	Gold ranked disciple of the Choir and direct servant to the Citadel’s Conductors.	15
+foe	Swamp Goomba	Miremite	journal/f14202475f57237dcb15e98f.webp	Crawling insect with a sizzling bile sack in its abdomen.	20
+foe	Gnat Giant	Mitemother	journal/f142024760a2aa40fde95d21.webp	Aged female mite, grown larger and stronger than most of its kin.	10
+foe	Crystal Drifter	Mnemonid	journal/f14202474c7745919940040e.webp	Flighted creature formed from coldshard. If shattered it will quickly reform.	10
+foe	Crystal Drifter Giant	Mnemonord	journal/f1420247c6ace40661775575.webp	Huge flighted creature formed from coldshard.	3
+foe	Song Creeper	Mortician	journal/f1420247cc22502e76d47a7d.webp	Altered servant of the Citadel’s Whiteward, responsible for the cremation of husks and the recycling of Silk from their shells.	10
+foe	Swamp Drifter	Mothleaf Lagnia	journal/f14202477ddb29fcfd54802c.webp	A rare, calmer bug of Bilewater, survives its hazardous surroundings by hiding as a plant.	25
+foe	Dustroach	Muckroach	journal/f142024759e1cf3963de8e8c.webp	Starved pack bug with an insatiable appetite.	20
+foe	Lilypad Trap	Nuphar	journal/f1420247401efb0d9c65ff42.webp	Predatory plant with a powerful jaw shaped to resemble a lily pad.	6
+foe	Flower Queen	Nyleth	journal/f1420247a4a07724c3c576a3.webp	Ancient heart of Shellwood, connected to all its living things.	1
+foe	Hornet Dragonfly	Pendra	journal/f1420247b133e2d983140c5d.webp	Flighty insect that lives beside still waters.	10
+foe	Dragonfly Large	Pendragor	journal/f14202474f192462599149f8.webp	Heavy insect that lives near large bodies of water. Its weighty body is best avoided.	10
+foe	Slab Prisoner Leaper New	Penitent	journal/f1420247b34659cd4752b7c1.webp	Humbled prisoner serving their sentence for sin committed within the Citadel.	8
+foe	Flower Drifter	Phacia	journal/f1420247fb4224337303a410.webp	Drifting bug disguised as a flower. Disperses crackling clouds of pollen if threatened.	25
+foe	Phantom	Phantom	journal/f14202471443b13211fba27b.webp	Mournful creature tasked alone to expel the Citadel’s choking refuse. Their talent with a longpin is unmatched.	1
+foe	Blade Spider	Pharlid	journal/f1420247f3c832c8be96a657.webp	Small arachnid found in many crevices and caves throughout Pharloom.	20
+foe	Blade Spider Hang	Pharlid Diver	journal/f14202471a90ae3425c0fb12.webp	Arachnid that nestles within dark holes in cavern roofs. Pounces on prey from far above.	10
+foe	Pinstress Boss	Pinstress	journal/f1420247338c13536051b26e.webp	Blade maiden of a once renowned warrior sect, survived long beyond the rest of her order.	1
+foe	Blueblood Whale	Plasmalax	journal/ce79cde1948c8a45432b39a2.webp	Former master alchemist of Gamorga, reformed into enormous, furious form.	1
+foe	Bone Worm BlueBlood	Plasmid	journal/f1420247958cf3dac2a52094.webp	Mutated young worm infected with Plasmium. The new form displays potent regenerative skill.	15
+foe	Bone Worm BlueTurret	Plasmidas	journal/f1420247c37408fcc377f13a.webp	Large worm mutated heavily by Plasmium.	6
+foe	Blueblood Angel	Plasmidia	journal/ce79cde115095517a0177b30.webp	A once mortal bug cursed to eternal unlife by Plasmium.	1
+foe	Squid Blueblood	Plasmified Kuttler	journal/ce79cde17ce11b22294b5c0c.webp	Tentacled seabug transformed by consumption of the Plasmium growths overtaking Gamorga.	8
+foe	Blue Assistant	Plasmified Zango	journal/f1420247f8389293f54cc215.webp	Husk of an alchemist’s assistant granted false life by Plasmium.	1
+foe	Coral Conch Stabber	Pokenabbin	journal/f1420247507f6298f02b71b3.webp	Drifting creature with a wide coral mask and hard proboscis to stab its prey.	16
+foe	Bloom Shooter	Pollenica	journal/f1420247b6056d829e2748af.webp	Floral foe that reacts instinctively to movement nearby. Spits pellets of crackling pollen that burst on impact.	10
+foe	Pond Skater	Pond Skipper	journal/f1420247fd5b9ca2ce1d76c0.webp	Hard-shelled insect common upon the surface of Shellwood Pond. Once a staple food for passing pilgrims.	15
+foe	Pilgrim Fisher	Pondcatcher	journal/f1420247df1d90ccbf40459f.webp	Old catcher over Shellwood Pond, bearing a longpin and stricken by the Haunting.	20
+foe	Slab Prisoner Fly New	Puny Penitent	journal/f1420247c874682e44ae3ed5.webp	Small bug, shackled and cowled for sin committed within the Citadel.	6
+foe	Roachfeeder Short	Roachcatcher	journal/f142024729d47c4f2fa2b710.webp	Short, nimble bug who uses barbed bolas to keep beasts corralled and caged.	20
+foe	Roachkeeper Chef Tiny	Roachserver	journal/f14202479c806b304c5698f3.webp	Brutish cook responsible for dicing Muckroach meat into edible portions.	10
+foe	Saltspore	Saltspore	journal/ce79cde107af46f38a02cbbd.webp	Bloated mollusc that discharges stored salt from within itself at any who come close.	30
+foe	Sand Centipede	Sandcarver	journal/f14202472900c2973fe240e6.webp	Shell plated worm that lives beneath pools of shifting sand.	40
+foe	Slab Fly Small	Scabfly	journal/f1420247eea614eaf8fb5faf.webp	Sticky young fly, born and grown in service to the Slab.	15
+foe	Pirate Huge	Scourer Bosun	journal/ce79cde1c99c696361227e54.webp	Huge crewmaster of a rough and rowdy band.	2
+foe	Pirate Cannonball	Scourer Breacher	journal/ce79cde1095ec8e4af151f82.webp	Stout explosives specialist responsible for the loading and maintaining of cannons and armaments.	12
+foe	Pirate Fly	Scourer Cannoneer	journal/ce79cde156eaa069b100428e.webp	Flighted munitions expert from a hardened band of outlaw bugs.	32
+foe	Pirate Hookshot	Scourer Hookswain	journal/ce79cde128052c58eb5f1b59.webp	Aggressive ruffian of the Undersea. Their rope-strung hook allows them to rapidly reposition before leaping to attack.	32
+foe	Pirate Crab	Scourer Pinchclaw	journal/ce79cde1e5ad57d340684613.webp	Broad bug with uniquely powerful forelimbs useful for cutting and crushing.	12
+foe	Pirate Hookfly	Scourer Rigfly	journal/ce79cde14ed30afee12a09b1.webp	Winged brigand wielding dual hooks. Hangs on high before descending upon their chosen target.	15
+foe	Scrollkeeper	Scrollreader	journal/f1420247267fe0376f5ca0f9.webp	Gilded servant of the Whispering Vaults, born to read and recall the near endless scrolls of prayer.	15
+foe	Song Knight	Second Sentinel	journal/f14202479de445c6c6e21b99.webp	Cogwork knight of Pharloom, once protector of its pilgrims, and master of the scissor blade.	1
+foe	Weaver Servitor Large	Servitor Boran	journal/f142024755a5f9ff726a71ee.webp	Broken construct built by Weavers past, able to fire a focused beam of silklight to carve halls and chambers through ice and bone.	5
+foe	Weaver Servitor	Servitor Ignim	journal/f1420247d6447149fa1662f5.webp	Small construct built by Weavers past, brought to life through Silk runes threaded within.	8
+foe	Abyss Crawler Large	Shadow Charger	journal/f1420247709375b301481349.webp	Bulky worm of the deepest depths. Lives in tight crevices and uses its weighty body to batter.	6
+foe	Abyss Crawler	Shadow Creeper	journal/f14202475cee98960a68b716.webp	Shell-plated worm found only in the deepest depths. Seems to survive despite consuming no food or liquid.	16
+foe	Shell Fossil Mimic	Shardillard	journal/f14202474bfe2ec18d879536.webp	Devious ambusher that poses as a fossil.	3
+foe	Shellwood Gnat	Shellwood Gnat	journal/f142024798b3aef6c74cfd20.webp	Tiny, soft creature that armours itself using the hard, hollow growths of Shellwood.	15
+foe	Seth	Shrine Guardian Seth	journal/f1420247377307688818fdb8.webp	Eternal defender of Shellwood Shrine. His pin and cymbal show many marks of their use.	1
+foe	Splinter Queen	Sister Splinter	journal/f142024771d1503e1cdfc431.webp	Imposing old insect nesting in the heights of Shellwood.	1
+foe	Bone Hunter Throw	Skarrgard	journal/f1420247eacf8899410b8869.webp	Huge ant hunter tasked to protect the stores and passages of its tribe.	2
+foe	Hunter Queen	Skarrsinger Karmelita	journal/f1420247f1b187accbaf3436.webp	Song queen of the Skarr and their most talented warrior.	1
+foe	Surface Scuttler	Skrill	journal/f14202474c4b2f9daa108c44.webp	Common crawler that lives beneath sand.	10
+foe	Bone Goomba Bounce Fly	Skullwing	journal/f14202470a01950299dc65c3.webp	Airborne relative of the grounded Skull Scuttler, found only in the Marrow’s deepest, hottest caves.	15
+foe	Dustroach Pollywog	Slubberlug	journal/f142024711665dd2667cf477.webp	Younger form of a Muckroach. Attacks prey by leaping from the water and snapping with its flexible jaws.	12
+foe	Dock Worker	Smelt Shoveller	journal/f1420247c6fe6f491cfb5710.webp	Low level worker lost to Pharloom’s Haunting.	25
+foe	Bone Hunter Fly	Spear Skarr	journal/f1420247157746503639bd5f.webp	Winged ant hunter that strikes from the air with its bone lance.	10
+foe	Poke Swimmer	Spinebeak Kai	journal/f1420247b16e690a7b780f14.webp	Steel horned floater, able to defend itself and its companions.	10
+foe	Swamp Mosquito Skinny	Spit Squit	journal/f14202473c9eacc3b9014f1b.webp	Hovering pest with a hollowed proboscis able to spit gobs of sizzling bile.	20
+foe	Stick Insect	Splinter	journal/f1420247e7b2f04a37559f48.webp	Insect formed to imitate a branch, capable of remaining perfectly still for long periods, but unexpectedly swift when roused.	12
+foe	Stick Insect Flyer	Splinterbark	journal/f142024732f9e8d455c12d7e.webp	Winged insect with a flaky shell that perfectly mimics its environment.	10
+foe	Stick Insect Charger	Splinterhorn	journal/f142024721226b5a339cbd00.webp	Insect formed to imitate a branch, born with sharp, retractable horns atop its head.	10
+foe	Crowman Dagger Juror	Squatcraw Juror	journal/f142024772f0b208d67caedf.webp	Short elder crawbug eagerly serving in their court.	8
+foe	Prawn	Squib	journal/ce79cde173d51be378b71cd6.webp	Salt-born bug found all across the Undersea. Flails its short tentacles to attack.	12
+foe	Coral Judge Child	Squirrm	journal/f1420247d1809aebbaa0dec1.webp	Wriggling young grub that lives in darkness.	4
+foe	Woodtock Large	Stalking Tokk	journal/ce79cde1239613f6d039017e.webp	Pale climber swollen large by ingestion of a cursed substance.	6
+foe	Spike Swimmer	Steelspine Kai	journal/f14202472b749e87554fd2a7.webp	Toughened Kai capable of extending sharp spikes from within its shellsack.	15
+foe	Swamp Muckman	Stilkin	journal/f142024714da265fa2c16fbc.webp	Cunning bug that hunts with darts fashioned from stake and bile.	15
+foe	Swamp Muckman Tall	Stilkin Trapper	journal/f14202479c3abb8e39aa99a1.webp	Trap setting bug carrying a pouch of sharpened long-stakes.	12
+foe	Abyss Mass	Summoned Saviour	journal/f1420247ca5f3e071a9a3bcb.webp	Mass of old masks swollen and animated by writhing void.	1
+foe	Song Pilgrim 02	Surgeon	journal/f1420247af68d37dbc761327.webp	Cruel physician of Whiteward, responsible for operations and modifications on the Citadel’s bugs.	3
+foe	Swamp Mosquito	Swamp Squit	journal/f1420247704cd7c86287562d.webp	Plentiful pest with a sharp proboscis and a belly full of bile.	30
+foe	Crowman Juror	Tallcraw Juror	journal/f1420247aefcd50892190d40.webp	Elder crawbug serving in a sacred ceremony.	10
+foe	Conductor Boss	The Unravelled	journal/f1420247ae5d75ea18f8eee2.webp	Tormented will of countless husks made manifest in a pit of Silk dregs.	1
+foe	Tormented Trobbio	Tormented Trobbio	journal/f1420247045f7e12915e6551.webp	Depressed thespian, consumed by the melancholy of a collapsing world.	1
+foe	Trobbio	Trobbio	journal/f14202470f1d350d1e815205.webp	Haughty thespian convinced that only dazzling performance can raise Pharloom from the throes of death.	1
+foe	Understore Heavy	Undercrank	journal/f14202473a127e63325cbf99.webp	Heavy, hard-shelled worker, forever repairing the Citadel’s crumbling Underworks.	4
+foe	Understore Thrower	Underloft	journal/f14202475abeb96be68dd2fb.webp	Exhausted bug, grown sickly from the smog of the Underworks.	25
+foe	Understore Poker	Underpoke	journal/f14202471518e7dd9515be33.webp	Drained worker on the verge of collapse. Consumed by the Haunting, they continue to work far beyond their mortal limits.	25
+foe	Pilgrim 03 Understore	Underscrub	journal/f142024720b686fca42d1dce.webp	Drained yet dedicated labourer, wielding a coarse steel brush.	20
+foe	Pilgrim Staff Understore	Undersweep	journal/f1420247ec4e5bb27abff707.webp	Uses their steel-bristled pin to scrub the soot from vents and pipes.	10
+foe	Understore Small	Underworker	journal/f14202476f093d4eda087265.webp	Feeble servant of the Underworks with a long twistpin and hard shell.	15
+foe	Song Scholar Acolyte	Vaultborn	journal/f142024776e097bd7909fdd7.webp	Young acolyte raised in the darkest vaults, destined to ascend to the rank of Scrollreader.	20
+foe	Scholar	Vaultkeeper	journal/f1420247639eec433ac46edc.webp	High caste bug, responsible for delivering sermons and leading prayer for those beyond the walls of the Whispering Vaults.	10
+foe	Grasshopper Slasher	Verdanir	journal/f14202476eb57f415a2b300c.webp	Darting warrior with sharpened forelimbs and heightened senses.	10
+foe	Black Thread Core	Void Mass	journal/f14202470563f220e5215eb4.webp	Dense knot of husks bound tight by void soaked Silk.	8
+foe	Void Tendrils	Void Tendrils	journal/f1420247dcde9ef140ed19a1.webp	Lashing fragments of pure darkness, shaped into sharpened tentacles.	1
+foe	Zap Core Enemy	Voltvyrm	journal/f14202479009344114f2c775.webp	Coiled nest of charged worms. Assaults intruders with bolts of crackling electricity.	1
+foe	Coral Warrior Grey	Watcher at the Edge	journal/f14202471ffe196db1b73568.webp	Old warrior guarding the border of their domain, stiffened by time and awoken by song.	1
+foe	Spinner Boss	Widow	journal/f1420247fb9af776f2f70b78.webp	Crazed fanatic able to guide Pharloom’s haunted Silk by music played upon it.	1
+foe	Bell Fly	Winged Furm	journal/f14202473ef053360546ab47.webp	Furred bug beneath a heavy bell. It has grown too large to burrow, but in maturing has developed small wings.	12
+foe	Catcher Fly	Winged Hermit	journal/ce79cde189201eeacb47735b.webp	Airborne reeler within a fine-point seashell.	8
+foe	Lifeblood Fly	Winged Lifeseed	journal/f142024786f3f7f2fa25aad3.webp	Mindless sack filled with Plasmium. When broken the Plasmium can be consumed for its temporary benefits to health.	8
+foe	Pilgrim Bellthrower Fly	Winged Pilgrim Bellbearer	journal/f1420247d7e3bfc1b1e924b8.webp	Pilgrim endowed with large wings, carrying a brace of iron bells.	10
+foe	White Palace Fly	Wingmould	journal/f1420247bc096a2f98dc6476.webp	False fly with a rune etched shell. A tortured mix of soul and void is caged within.	10
+foe	Shellwood Wasp	Wood Wasp	journal/f1420247528b50b87f0fff1e.webp	Pointed, darting insect that builds a hardy hive from Shellwood’s dried bark.	12
+foe	Wraith	Wraith	journal/f1420247dac7cacaa71e6f0c.webp	Anguished spectre of lingering thread. Despite its ephemeral nature, strong strikes can dispel the Wraith for a time.	10
+foe	Coral Flyer Throw	Yago	journal/f14202472d8212d05653804e.webp	Wide-masked aerial attacker trained to act as support for its grounded companions while remaining at range.	12
+foe	Coral Swimmer Small	Yuma	journal/f1420247118cdf5bd6c587c4.webp	Gelatinous coral drifter of simple mind and placid demeanour.	16
+foe	Coral Big Jellyfish	Yumama	journal/f14202474bbd3ace362198bf.webp	Large, gelatinous drifter. Chases away threats by hurling its bulk around.	3
++Optional entries
+foe	Rock Roller	Flintbeetle	journal/f1420247efa2defb84457a25.webp	Rarely seen beetle that spends most of its life nestled deep in bone and rock.	3
+foe	Garmond_Zaza	Garmond & Zaza	journal/f1420247f0a3890b55cc686a.webp	Vigorous old knight and their noble companion, working together to see their lands cut free from haunted madness.	1
+foe	Garmond	Lost Garmond	journal/f14202474979a1b33df28584.webp	Old knight consumed by black thread.	1
+foe	Lost Lace	Lost Lace	journal/f14202475fc43cfc4f1cfbd0.webp	Silk-spun child possessed by the void.	1
+foe	Cloverstag White	Palestag	journal/f14202477f9fe210c9aa3491.webp	Fabled first Cloverstag of Verdania’s wilds. Commands the grass and leaves to aid its attack.	1
+foe	Shakra	Shakra	journal/f142024728b8aea378f6b147.webp	Warrior cartographer of a tribe from Pharloom’s edge. Her skills in battle could challenge the kingdom’s best.	1
+=travel	Travel
++Maps
+flag	HasMossGrottoMap	Mosslands	area/Area_Art__0011_Mosscave.webp	Shows this area on Hornet’s map		
+flag	HasBoneforestMap	The Marrow	area/Area_Art__0009_Boneforest.webp	Shows this area on Hornet’s map		
+flag	HasDocksMap	Deep Docks	area/Area_Art__0008_Docks.webp	Shows this area on Hornet’s map		
+flag	HasWildsMap	Far Fields	area/Area_Art__0001_Scorchlands_option_02.webp	Shows this area on Hornet’s map		
+flag	HasHuntersNestMap	Hunter’s March	area/Area_Art__0002_Hunters_Nest.webp	Shows this area on Hornet’s map		
+flag	HasGreymoorMap	Greymoor	area/Area_Art__0007_Greymoor.webp	Shows this area on Hornet’s map		
+flag	HasBellhartMap	Bellhart	area/Area_Art__0014_Bellhart.webp	Shows this area on Hornet’s map		
+flag	HasShellwoodMap	Shellwood	area/Area_Art__0006_Shellwood.webp	Shows this area on Hornet’s map		
+flag	HasCrawlMap	Wormways	area/Area_Art__0001_Crawl.webp	Shows this area on Hornet’s map		
+flag	HasDustpensMap	Sinner’s Road	area/Area_Art_Dustpens.webp	Shows this area on Hornet’s map		
+flag	HasJudgeStepsMap	Blasted Steps	area/Area_Art__GrandGate.webp	Shows this area on Hornet’s map		
+flag	HasCoralMap	Sands of Karak	area/Area_Art__0005_Coral-Gorge.webp	Shows this area on Hornet’s map		
+flag	HasPeakMap	Mount Fay	area/Area_Art_Peak.webp	Shows this area on Hornet’s map		
+flag	HasSwampMap	Bilewater	area/Area_Art__0001_Swamp.webp	Shows this area on Hornet’s map		
+flag	HasAqueductMap	Putrified Ducts	area/Area_Art__0001_Aqueduct.webp	Shows this area on Hornet’s map		
+flag	HasSlabMap	The Slab	area/Area_Art__0003_The-Slab.webp	Shows this area on Hornet’s map		
+flag	HasSongGateMap	Grand Gate	area/Area_Art__GrandGate.webp	Shows this area on Hornet’s map		
+flag	HasHallsMap	Choral Chambers	area/Area_Art__0004_City-of-Song.webp	Shows this area on Hornet’s map		
+flag	HasCitadelUnderstoreMap	Underworks	area/Area_Art_Understore.webp	Shows this area on Hornet’s map		
+flag	HasLibraryMap	Whispering Vaults	area/Area_Art__0002_Library.webp	Shows this area on Hornet’s map		
+flag	HasCogMap	Cogwork Core	area/Area_Art_Cog_Core.webp	Shows this area on Hornet’s map		
+flag	HasHangMap	High Halls	area/Area_Art_Hang.webp	Shows this area on Hornet’s map		
+flag	HasWardMap	Whiteward	area/Area_Art__Ward.webp	Shows this area on Hornet’s map		
+flag	HasArboriumMap	Memorium	area/Area_Art_Arborium.webp	Shows this area on Hornet’s map		
+flag	HasCradleMap	The Cradle	area/Area_Art__0001_Cradle_Act1.webp	Shows this area on Hornet’s map		
+flag	HasWeavehomeMap	Weavenest Atla	area/Area_Art__0005_Weaver_Shrine.webp	Shows this area on Hornet’s map		
+flag	HasAbyssMap	The Abyss	area/Area_Art__0001_Abyss.webp	Shows this area on Hornet’s map		
+flag	HasCloverMap	Verdania	area/Area_Art__0001_Clover.webp	Shows this area on Hornet’s map		
+flag	HasBayTownMap	Pharloom Bay	area/Area Art_Pharloom_Bay_new_v1.webp	Shows this area on Hornet’s map		
+flag	HasBaySeaMap	Undersea	area/Area Art_Crawl_Undersea.webp	Shows this area on Hornet’s map		
+flag	HasBayFortMap	Scourer’s Fort	area/Area Art_Crawl_Pirate_Fort.webp	Shows this area on Hornet’s map		
+flag	HasBayKelpForestMap	Drowned Depths	area/Area Art_Kelp_Caves.webp	Shows this area on Hornet’s map		
+flag	HasBayGalleonMap	Dauntilus	area/Area Art_Crawl_Pirate_Fort.webp	Shows this area on Hornet’s map		
+flag	HasBlueIslandMap	Gamorga	area/Area Art_Pharloom_Bay_new_v1.webp	Shows this area on Hornet’s map		
++Bellways
+flag	UnlockedFastTravel	The Marrow	area/Area_Art__0009_Boneforest.webp	A stop for travelling with the Bell Beast		
+flag	UnlockedDocksStation	Deep Docks	area/Area_Art__0008_Docks.webp	A stop for travelling with the Bell Beast		
+flag	UnlockedBoneforestEastStation	Far Fields	area/Area_Art__0001_Scorchlands_option_02.webp	A stop for travelling with the Bell Beast		
+flag	UnlockedGreymoorStation	Greymoor	area/Area_Art__0007_Greymoor.webp	A stop for travelling with the Bell Beast		
+flag	UnlockedBelltownStation	Bellhart	area/Area_Art__0014_Bellhart.webp	A stop for travelling with the Bell Beast		
+flag	UnlockedShellwoodStation	Shellwood	area/Area_Art__0006_Shellwood.webp	A stop for travelling with the Bell Beast		
+flag	UnlockedCoralTowerStation	Blasted Steps	area/Area_Art__GrandGate.webp	A stop for travelling with the Bell Beast		
+flag	UnlockedPeakStation	The Slab	area/Area_Art__0003_The-Slab.webp	A stop for travelling with the Bell Beast		
+flag	UnlockedCityStation	Grand Bellway	area/Area_Art__0004_City-of-Song.webp	A stop for travelling with the Bell Beast		
+flag	UnlockedShadowStation	Bilewater	area/Area_Art__0001_Swamp.webp	A stop for travelling with the Bell Beast		
+flag	UnlockedAqueductStation	Putrified Ducts	area/Area_Art__0001_Aqueduct.webp	A stop for travelling with the Bell Beast		
++Ventrica
+flag	UnlockedSongTube	Choral Chambers	area/Area_Art__0004_City-of-Song.webp	A stop on the Citadel’s tubes		
+flag	UnlockedUnderTube	Underworks	area/Area_Art_Understore.webp	A stop on the Citadel’s tubes		
+flag	UnlockedCityBellwayTube	Grand Bellway	area/Area_Art_Cog_Core.webp	A stop on the Citadel’s tubes		
+flag	UnlockedHangTube	High Halls	area/Area_Art_Hang.webp	A stop on the Citadel’s tubes		
+flag	UnlockedEnclaveTube	First Shrine	area/Area_Art__GrandGate.webp	A stop on the Citadel’s tubes		
+flag	UnlockedArboriumTube	Memorium	area/Area_Art_Arborium.webp	A stop on the Citadel’s tubes		
++Bellshrines
+flag	bellShrineBoneForest	The Marrow	area/Area_Art__0009_Boneforest.webp	A bell that opens the way to the Citadel		
+flag	bellShrineWilds	Far Fields	area/Area_Art__0001_Scorchlands_option_02.webp	A bell that opens the way to the Citadel		
+flag	bellShrineGreymoor	Greymoor	area/Area_Art__0007_Greymoor.webp	A bell that opens the way to the Citadel		
+flag	bellShrineShellwood	Shellwood	area/Area_Art__0006_Shellwood.webp	A bell that opens the way to the Citadel		
+flag	bellShrineBellhart	Bellhart	area/Area_Art__0014_Bellhart.webp	A bell that opens the way to the Citadel		
+flag	bellShrineEnclave	First Shrine	area/Area_Art__GrandGate.webp	A bell that opens the way to the Citadel		
++Lost fleas
+flag	SavedFlea_Bone_06	The Marrow	area/Area_Art__0009_Boneforest.webp	A flea lost from the caravan		
+flag	SavedFlea_Dock_16	Deep Docks	area/Area_Art__0008_Docks.webp	A flea lost from the caravan		
+flag	SavedFlea_Dock_03d	Deep Docks	area/Area_Art__0008_Docks.webp	A flea lost from the caravan		
+flag	SavedFlea_Bone_East_05	Far Fields	area/Area_Art__0001_Scorchlands_option_02.webp	A flea lost from the caravan		
+flag	SavedFlea_Bone_East_17b	Far Fields	area/Area_Art__0001_Scorchlands_option_02.webp	A flea lost from the caravan		
+flag	SavedFlea_Bone_East_10_Church	Pilgrim’s Rest	area/Area_Art_Pilgrims_Rest.webp	A flea lost from the caravan		
+flag	SavedFlea_Ant_03	Hunter’s March	area/Area_Art__0002_Hunters_Nest.webp	A flea lost from the caravan		
+flag	SavedFlea_Greymoor_06	Greymoor	area/Area_Art__0007_Greymoor.webp	A flea lost from the caravan		
+flag	SavedFlea_Greymoor_15b	Greymoor	area/Area_Art__0007_Greymoor.webp	A flea lost from the caravan		
+flag	SavedFlea_Shellwood_03	Shellwood	area/Area_Art__0006_Shellwood.webp	A flea lost from the caravan		
+flag	SavedFlea_Belltown_04	Bellhart	area/Area_Art__0014_Bellhart.webp	A flea lost from the caravan		
+flag	SavedFlea_Crawl_06	Wormways	area/Area_Art__0001_Crawl.webp	A flea lost from the caravan		
+flag	SavedFlea_Dust_09	Sinner’s Road	area/Area_Art_Dustpens.webp	A flea lost from the caravan		
+flag	SavedFlea_Dust_12	Sinner’s Road	area/Area_Art_Dustpens.webp	A flea lost from the caravan		
+flag	SavedFlea_Coral_35	Blasted Steps	area/Area_Art__GrandGate.webp	A flea lost from the caravan		
+flag	SavedFlea_Coral_24	Sands of Karak	area/Area_Art__0005_Coral-Gorge.webp	A flea lost from the caravan		
+flag	SavedFlea_Peak_05c	Mount Fay	area/Area_Art_Peak.webp	A flea lost from the caravan		
+flag	SavedFlea_Slab_06	The Slab	area/Area_Art__0003_The-Slab.webp	A flea lost from the caravan		
+flag	SavedFlea_Slab_Cell	The Slab	area/Area_Art__0003_The-Slab.webp	A flea lost from the caravan		
+flag	SavedFlea_Shadow_10	Bilewater	area/Area_Art__0001_Swamp.webp	A flea lost from the caravan		
+flag	SavedFlea_Shadow_28	Bilewater	area/Area_Art__0001_Swamp.webp	A flea lost from the caravan		
+flag	SavedFlea_Under_21	Underworks	area/Area_Art_Understore.webp	A flea lost from the caravan		
+flag	SavedFlea_Under_23	Underworks	area/Area_Art_Understore.webp	A flea lost from the caravan		
+flag	SavedFlea_Song_11	Choral Chambers	area/Area_Art__0004_City-of-Song.webp	A flea lost from the caravan		
+flag	SavedFlea_Song_14	Choral Chambers	area/Area_Art__0004_City-of-Song.webp	A flea lost from the caravan		
+flag	SavedFlea_Library_01	Whispering Vaults	area/Area_Art__0002_Library.webp	A flea lost from the caravan		
+flag	SavedFlea_Library_09	Whispering Vaults	area/Area_Art__0002_Library.webp	A flea lost from the caravan		
++Map pins
+flag	hasQuill	Quill	items/df0617c2694a7158bd8cc174.webp	Fills in the map while Hornet rests		
+flag	mapAllRooms	Every room mapped	items/8b08e661ac6041b42d39d7a1.webp	Fills in every room on the maps she has		
+flag	hasPinBench	Bench Pins	items/df0617c2694a7158bd8cc174.webp	Shows these places on the map		
+flag	hasPinStag	Bellway Pins	items/df0617c2694a7158bd8cc174.webp	Shows these places on the map		
+flag	hasPinTube	Ventrica Pins	items/df0617c2694a7158bd8cc174.webp	Shows these places on the map		
+flag	hasPinShop	Vendor Pins	items/df0617c2694a7158bd8cc174.webp	Shows these places on the map		
+flag	hasPinFleaMarrowlands	Flea pins: Marrowlands	journal/f14202472c2121b565c55625.webp	Shows these places on the map		
+flag	hasPinFleaMidlands	Flea pins: Midlands	journal/f14202472c2121b565c55625.webp	Shows these places on the map		
+flag	hasPinFleaBlastedlands	Flea pins: Blastedlands	journal/f14202472c2121b565c55625.webp	Shows these places on the map		
+flag	hasPinFleaCitadel	Flea pins: Citadel	journal/f14202472c2121b565c55625.webp	Shows these places on the map		
+flag	hasPinFleaPeaklands	Flea pins: Peaklands	journal/f14202472c2121b565c55625.webp	Shows these places on the map		
+flag	hasPinFleaMucklands	Flea pins: Mucklands	journal/f14202472c2121b565c55625.webp	Shows these places on the map		
+flag	hasMarker_a	Shell Marker	items/df0617c2694a7158bd8cc174.webp	Marks a spot on the map		hasMarker
+flag	hasMarker_b	Ring Marker	items/df0617c2694a7158bd8cc174.webp	Marks a spot on the map		hasMarker
+flag	hasMarker_c	Hunt Marker	items/df0617c2694a7158bd8cc174.webp	Marks a spot on the map		hasMarker
+flag	hasMarker_d	Dark Marker	items/df0617c2694a7158bd8cc174.webp	Marks a spot on the map		hasMarker
+flag	hasMarker_e	Bronze Marker	items/df0617c2694a7158bd8cc174.webp	Marks a spot on the map		hasMarker
+=bosses	Bosses
++Bosses
+flag	defeatedMossMother	Moss Mother	journal/f14202471080ea5a49948b36.webp	Take it back to fight this boss again	boss	
+flag	defeatedBellBeast	Bell Beast	journal/f14202478607ca525e62e86a.webp	Take it back to fight this boss again	boss	
+flag	defeatedLace1	Lace, Deep Docks	journal/f142024710cdcd1b20f1deee.webp	Take it back to fight this boss again	boss	
+flag	defeatedSongGolem	Fourth Chorus	journal/f1420247bc354ef3ffe85aec.webp	Take it back to fight this boss again	boss	
+flag	defeatedBoneFlyerGiant	Savage Beastfly	journal/f1420247a9f4f27b0de3fe74.webp	Take it back to fight this boss again	boss	
+flag	defeatedBoneFlyerGiantGolemScene	Savage Beastfly, Far Fields	journal/f1420247a9f4f27b0de3fe74.webp	Take it back to fight this boss again	boss	
+flag	defeatedDockForemen	Signis & Gron	journal/f14202476f006c3cc64bce2f.webp	Take it back to fight this boss again	boss	
+flag	defeatedAntTrapper	Gurr the Outcast	journal/f142024778a77e683ffc1315.webp	Take it back to fight this boss again	boss	
+flag	defeatedAntQueen	Skarrsinger Karmelita	journal/f1420247f1b187accbaf3436.webp	Take it back to fight this boss again	boss	
+flag	defeatedVampireGnatBoss	Moorwing	journal/f1420247230c9f5fd8bf56d7.webp	Take it back to fight this boss again	boss	
+flag	defeatedCrowCourt	Crawfather	journal/f14202475ad98ec5f115c0d7.webp	Take it back to fight this boss again	boss	
+flag	defeatedWispPyreEffigy	Father of the Flame	journal/f142024726bcbdc81c64d3c8.webp	Take it back to fight this boss again	boss	
+flag	defeatedSplinterQueen	Sister Splinter	journal/f142024771d1503e1cdfc431.webp	Take it back to fight this boss again	boss	
+flag	defeatedSeth	Shrine Guardian Seth	journal/f1420247377307688818fdb8.webp	Take it back to fight this boss again	boss	
+flag	defeatedFlowerQueen	Nyleth	journal/f1420247a4a07724c3c576a3.webp	Take it back to fight this boss again	boss	
+flag	defeatedRoachkeeperChef	Disgraced Chef Lugoli	journal/f1420247fc9a8ce73ed4aca0.webp	Take it back to fight this boss again	boss	
+flag	defeatedPhantom	Phantom	journal/f14202471443b13211fba27b.webp	Take it back to fight this boss again	boss	
+flag	defeatedCoralDrillers	Great Conchflies	journal/f1420247a34572d733637463.webp	Take it back to fight this boss again	boss	
+flag	defeatedCoralDrillerSolo	Raging Conchfly	journal/f1420247a34572d733637463.webp	Take it back to fight this boss again	boss	
+flag	defeatedLastJudge	Last Judge	journal/f1420247983f244f52cab197.webp	Take it back to fight this boss again	boss	
+flag	defeatedCoralKing	Crust King Khann	journal/f14202475837250564592204.webp	Take it back to fight this boss again	boss	
+flag	defeatedZapCoreEnemy	Voltvyrm	journal/f14202479009344114f2c775.webp	Take it back to fight this boss again	boss	
+flag	defeatedGreyWarrior	Watcher at the Edge	journal/f14202471ffe196db1b73568.webp	Take it back to fight this boss again	boss	
+flag	defeatedFirstWeaver	First Sinner	journal/f1420247ba15a3be799c3a31.webp	Take it back to fight this boss again	boss	
+flag	defeatedBroodMother	Broodmother	journal/f1420247de2b8977e78655c7.webp	Take it back to fight this boss again	boss	
+flag	defeatedCogworkDancers	Cogwork Dancers	journal/f14202472cd5e38700719a08.webp	Take it back to fight this boss again	boss	
+flag	defeatedTrobbio	Trobbio	journal/f14202470f1d350d1e815205.webp	Take it back to fight this boss again	boss	
+flag	defeatedTormentedTrobbio	Tormented Trobbio	journal/f1420247045f7e12915e6551.webp	Take it back to fight this boss again	boss	
+flag	defeatedSongChevalierBoss	Second Sentinel	journal/f14202479de445c6c6e21b99.webp	Take it back to fight this boss again	boss	
+flag	defeatedLaceTower	Lace, the Cradle	journal/f142024710cdcd1b20f1deee.webp	Take it back to fight this boss again	boss	
+flag	defeatedWhiteCloverstag	Palestag	journal/f14202477f9fe210c9aa3491.webp	Take it back to fight this boss again	boss	
+flag	defeatedCloverDancers	Clover Dancers	journal/f1420247c92c43187ff4ff29.webp	Take it back to fight this boss again	boss	
+flag	defeatedBayGull	Abersham the Insatiable	journal/ce79cde132ce23aec5f6e4d6.webp	Take it back to fight this boss again	boss	
+flag	defeatedBlueAngel	Plasmidia	journal/ce79cde115095517a0177b30.webp	Take it back to fight this boss again	boss	
+flag	defeatedKelpPirateCrew	Dreadclaw’s crew	journal/ce79cde19030e5f25dbcb2df.webp	Take it back to fight this boss again	boss	
++Threefold Melody
+flag	HasMelodyArchitect	Architect’s Melody	abilities/8b08e66178a361d91c23bf88.webp	Learned in the Cogwork Core	melody	
+flag	HasMelodyLibrarian	Vaultkeeper’s Melody	abilities/8b08e66178a361d91c23bf88.webp	Learned in the Whispering Vaults	melody	
+flag	HasMelodyConductor	Conductor’s Melody	abilities/8b08e66178a361d91c23bf88.webp	Learned in the High Halls	melody	

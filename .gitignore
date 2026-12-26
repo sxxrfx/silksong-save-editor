@@ -4,3 +4,7 @@ backups/
 __pycache__/
 .DS_Store
 node_modules/
+/mac/build/
+/mac/.build/
+/mac/Resources/
+states/
