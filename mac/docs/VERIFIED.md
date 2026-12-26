@@ -1,6 +1,6 @@
 # What was checked
 
-The app of commit `5ebc54b` was checked on 26 December 2026, on one Mac (macOS 27.4, 16 GB). Its code is the same as in `b74a156`. The checks of saving ran on `b4a9cb4`. The commits after it change how VoiceOver finds the tiles, one test, and texts.
+The app of commit `d1db8fd` was checked on 27 December 2026, on one Mac (macOS 27.4, 16 GB). The checks of saving ran on 26 December. The code that writes saves has not changed since.
 
 All saves in these checks were made up. A copy of a real save was also read, written back and compared, and it stayed out of the repo.
 
@@ -20,7 +20,7 @@ Three promises:
 | The real code with the game's steps between its own, at three speeds | All promises held. The code's steps came in the order that the model allows |
 | Four windows and the game as five processes, 100 saves against 60 | 80 of 80 runs passed. Before the last fix about 1 run in 20 lost a save of the game |
 | A small disk with 0 to 360 KB free, while the game saves too | 656 saves, 451 refused, all promises held |
-| The real code with one guard taken out, twelve times | All twelve caught. One, where two threads share a file, first got past the tests on a busy Mac. That test (commit `e1d7e3d`) has threads of its own now, and caught it in 6 of 6 runs |
+| The real code with one guard taken out, twelve times | All twelve caught. One, where two threads share a file, first got past the tests on a busy Mac. That test has threads of its own now, and caught it in 6 of 6 runs |
 
 `.claude/skills/verify-saving/SKILL.md` says how to run these again and what they take for granted.
 
@@ -32,17 +32,18 @@ Three promises:
 - A file that was cut short, has a wrong byte in it, isn't JSON, or belongs to the first Hollow Knight is refused with the reason. Its bytes stay as they were.
 - The names of values were compared with the ones in the installed game, version 1.1.33339. The game's file was only read.
 
-These are part of the 86 unit tests. All of them passed again on the last code of this branch.
+These are part of the 91 unit tests. All of them passed again on this code.
 
 ## The features
 
-Each feature was used in the finished app, in a hidden window: clicks, keys, the command line, and the files read afterwards. All 217 checks passed, and all 38 pictures were looked at.
+Each feature was used in the finished app, in a hidden window: clicks, keys, the command line, and the files read afterwards. All 281 checks passed, and all 63 pictures were looked at.
 
 | Feature | Checks | What was shown |
 | --- | --- | --- |
 | Open a slot | 17 | Four slots, an empty one, a folder without saves, the same slot at the next start |
 | Change things | 30 | Give, take, sweep, count, crests, all of a kind |
-| Find | 14 | By name, by command, values without a tile |
+| Overview | 22 | The numbers are the ones of the command line, each section can be pointed at, changes count before they are saved, the longest numbers fit |
+| Find | 17 | By name, by command, values without a tile, and a number that is refused is told in words |
 | Undo | 6 | One step, many steps, all changes |
 | Save | 16 | The change is in the file, the save before it is kept, the game saved in between, a locked folder |
 | Silksong is open | 10 | It asks, waits for the game to quit, or saves at once. The game was a pretend one |
@@ -52,10 +53,10 @@ Each feature was used in the finished app, in a hidden window: clicks, keys, the
 | Close | 12 | It asks about changes, no process is left, it starts again after a crash |
 | Command line | 16 | Every command that works on files, and its errors |
 | Agents | 10 | See and press what is in the window. Only the same user can, and no network port is open |
-| Keyboard and VoiceOver | 19 | Everything can be reached without a mouse and has a name |
-| Window sizes | 16 | Smallest to large, light and dark, no text cut off |
+| Keyboard and VoiceOver | 29 | Everything can be reached without a mouse and has a name |
+| Window sizes | 45 | Smallest to large, light and dark, no text cut off |
 
-The pictures and the steps are in `build/verified/5ebc54b`, which isn't in git. `.claude/skills/verify-editor/drive.py run` makes them again.
+The pictures and the steps are in `build/verified/d1db8fd`, which isn't in git. `.claude/skills/verify-editor/drive.py run` makes them again.
 
 Another program also read the window from outside, the way VoiceOver does. It found 915 elements and could press them.
 
@@ -65,17 +66,17 @@ Two reviewers looked for faults and found 17, among them a crash and a wrong mes
 
 ## Old and new
 
-The browser editor (old) and this app (new) took turns on the same Mac with the same made-up save. These are medians. [BUDGET.md](BUDGET.md) has the ranges and says how each one was counted.
+The browser editor (old) and this app (new) took turns on the same Mac with the same made-up save. These are medians. Times and memory were measured before the overview and the new look came in. [BUDGET.md](BUDGET.md) has the ranges and says how each one was counted.
 
 | | Old | New |
 | --- | --- | --- |
-| Installed size | 5.7 MB | 1.2 MB |
+| Installed size | 5.7 MB | 1.3 MB |
 | Memory while open | 283 MB | 42 MB |
 | Open another slot | 105 ms | 53 ms |
 | Save | 126 ms | 42 ms |
 | Start, with the browser's own start | 848 ms | 323 ms |
 | Start, with the browser already open | 325 ms | 371 ms |
-| Lines of code, with tests | 2,009 | 7,414 |
+| Lines of code, with tests | 2,009 | 7,877 |
 
 The aim was a tenth of everything, and nothing reached it. Other programs kept the Mac busy during all runs, so the times would be lower on a quiet one.
 

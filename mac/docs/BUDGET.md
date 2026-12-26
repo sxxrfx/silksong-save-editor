@@ -25,19 +25,19 @@ What people do most:
 
 ## Old and new
 
-Measured on 26 December 2026 on this Mac (macOS 27.4, 16 GB) with a made-up save of 439 KB. The browser editor (old) and this app (new) took turns, 20 times each, while other programs kept the Mac busy (load 8 to 20). The table has the medians, with the lowest and the highest in brackets.
+Measured on 26 December 2026 on this Mac (macOS 27.4, 16 GB) with a made-up save of 439 KB. The browser editor (old) and this app (new) took turns, 20 times each, while other programs kept the Mac busy (load 8 to 20). The table has the medians, with the lowest and the highest in brackets. Size and lines are of the app as it is now. Times and memory were measured before the overview of a save and the new look came in.
 
 | | Old | New | Better by |
 | --- | --- | --- | --- |
-| Installed size | 5.7 MB | 1.2 MB | 4.6 times |
+| Installed size | 5.7 MB | 1.3 MB | 4.3 times |
 | Memory while open | 283 MB (204 to 422) | 42 MB (37 to 43) | 6.7 times |
 | Open another slot | 105 ms (59 to 184) | 53 ms (45 to 107) | 2 times |
 | Save | 126 ms (63 to 652) | 42 ms (18 to 500) | 3 times |
 | Start, with the browser's own start | 848 ms (502 to 1,851) | 323 ms (223 to 1,179) | 2.6 times |
 | Start, with the browser already open | 325 ms (207 to 974) | 371 ms (198 to 1,849) | No better. It was faster in 8 of 20 turns |
-| Lines of code, with tests | 2,009 | 7,414 | 3.7 times more |
+| Lines of code, with tests | 2,009 | 7,877 | 3.9 times more |
 
-**The aim was a tenth of everything, and half at the least.** Nothing reached a tenth. Size, memory, opening and saving are at half or below. Starting is only below half when the browser has to start too. The code grew: versions, going back, a command line, a socket for agents, VoiceOver and a window that draws itself are new, and 1,829 of the lines are tests.
+**The aim was a tenth of everything, and half at the least.** Nothing reached a tenth. Size, memory, opening and saving are at half or below. Starting is only below half when the browser has to start too. The code grew: versions, going back, a command line, a socket for agents, VoiceOver and a window that draws itself are new, and 1,907 of the lines are tests.
 
 How it was counted:
 

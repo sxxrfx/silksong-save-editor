@@ -649,11 +649,13 @@ def keyboard_and_voiceover(f):
         f.check(f'{when}: VoiceOver reaches what is on the screen', not lost, lost or needs)
         wrong = [(e['label'], e['hit']) for e in inner if e['hit'] != e['label'] and e['hit'] not in over]
         f.check(f'{when}: what is under the finger is what it says', not wrong, wrong[:5])
-    look('on the board', ['Slot 1', 'Undo', 'Saved', 'Find on the board', 'Hornet', 'Add 9 to Hornet', 'Rosaries, 3,191', 'Today'])
+    # The newest made-up save is two hours old, which is yesterday just after midnight.
+    day = 'Today' if time.localtime((c.saves / 'user1.dat').stat().st_mtime)[:3] == time.localtime()[:3] else 'Yesterday'
+    look('on the board', ['Slot 1', 'Undo', 'Saved', 'Find on the board', 'Hornet', 'Add 9 to Hornet', 'Rosaries, 3,191', day])
     c('press', 'Rosaries')
     look('in the small editor', ['Rosaries', 'Less', 'More', '9,999'], ['', *(e['label'] for e in c.voiceover()[-10:])])
     c.keys('esc', 'cmd+i')
-    look('in the overview', ['63% of the game is complete', 'Back to the board', '34 h 26 min of play, in Act II', 'Show them', 'Journal, 99 of 265 missing', 'Today'])
+    look('in the overview', ['63% of the game is complete', 'Back to the board', '34 h 26 min of play, in Act II', 'Show them', 'Journal, 99 of 265 missing', day])
     c.keys('esc', 'cmd+,')
     look('in the settings', ['The last 100', 'Bring in the copies Silksong keeps', 'Close'])
     c.keys('esc')

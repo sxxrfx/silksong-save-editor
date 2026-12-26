@@ -32,7 +32,7 @@ Three checks, because each sees what the others can't:
 | `Sources/Files/Disk.swift`: `writeFile`, `replaceFile` | `Write` |
 | `Sources/Editor/Session.swift`: `open`, `read`, `put`, `fileChanged` | `Open`, `base`, `Rest` |
 
-Confirmed to describe the code at commit: `b4a9cb4`
+Confirmed to describe the code at commit: `d1db8fd`
 
 `git diff THAT_COMMIT -- Sources/Files Sources/Editor/Session.swift` shows what has changed since. Read it before you trust a pass.
 
