@@ -6,6 +6,8 @@ Edit your *Hollow Knight: Silksong* saves in a page that looks like the game's o
 
 [![The Tools section, with every attack tool unlocked](docs/tools.jpg)](https://sxxrfx.github.io/silksong-save-editor/)
 
+There is also [an app for the Mac](mac/README.md), which opens your slots itself and keeps every version of a save.
+
 ## What you can edit
 
 | Section | What's in it |
