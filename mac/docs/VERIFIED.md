@@ -84,7 +84,7 @@ The new tests first missed five of them too: 5.0, the pouches, Redo, the lowered
 
 ## How long the checks take
 
-Measured on this Mac on 27 December 2026. "Before" is the old tests on commit `f36a2ea`, one part after another, as they had to be run then. "After" is `./check`.
+Measured on this Mac on 27 December 2026. "Before" is the old tests on commit `c17792e`, one part after another, as they had to be run then. "After" is `./check`.
 
 | | Before | After |
 | --- | --- | --- |
