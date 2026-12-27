@@ -1,0 +1,96 @@
+#!/bin/bash
+# Proves everything in this repository, and runs a part again only when something that it reads has changed.
+#   ./check           what has changed      ./check --fresh    builds and runs everything again
+#   ./check PART…     only these parts: tests browser disk features model
+# Off a Mac it checks the browser editor, which is all that runs there. Without `mission` it runs everything.
+cd "$(dirname "$0")/mac" || exit 1
+me=../check fresh='' skills=.claude/skills jar=${TLA_JAR:-$HOME/.cache/tla/tla2tools-1.7.4.jar}
+export PYTHONDONTWRITEBYTECODE=1
+has() { command -v "$1" >/dev/null; }
+
+# reads PART: every file that the part depends on, its tools included. `once` adds this script, and `mission` adds macOS and Apple's compilers.
+reads() {
+  case $1 in
+    tests) on=(build/made/tests Resources/things);;                                                   # the core, the saving and the editing
+    browser) on=(../app ../test ../serve.py "$(command -v node)" "$(command -v python3)");;           # the browser editor and serve.py
+    disk) on=(build/made/tests Resources/things $skills/verify-saving/full-disk);;                    # saving on full disks
+    features) on=("build/Silksong Save Editor.app" build/made/{standin.dylib,othergames.dylib,game,saves} \
+      $skills/verify-editor "$(command -v python3)");;                                                # the real app, hidden, on made-up saves
+    model) on=($skills/verify-saving/{Saving.tla,check} "$jar" ~/Library/Java/JavaVirtualMachines/*/Contents/Home/release);;  # saving in every order
+  esac
+}
+
+run() {
+  # Asked only whether it has to run.
+  [ -n "$ASK" ] && exit 9
+  case $1 in
+    tests) build/made/tests;;
+    browser) node --test --test-reporter=dot ../test/*.test.js;;
+    disk) $skills/verify-saving/full-disk;;
+    features) $(has in-front && echo in-front --) python3 $skills/verify-editor/drive.py run;;
+    model) nice $skills/verify-saving/check;;
+  esac
+}
+
+once() {
+  has mission || { $me run "$1"; return; }
+  local on words=() file
+  reads "$1"
+  for file in $me "${on[@]}"; do words+=(--on "$file"); done
+  mission once $fresh "${words[@]}" -- $me run "$1"
+}
+
+# Runs one part and says how it went, in one piece, because others run at the same time.
+tell() {
+  local said seconds good=ok
+  TIMEFORMAT=%1R
+  said=$( { time once "$1" 2>&1; } 2>&1 ) || good=FAIL
+  seconds=${said##*$'\n'} said=${said%$'\n'*}
+  [ $good = ok ] && said=$(echo "$said" | tail -1)
+  echo "$good  $1, $seconds s  $said"
+  [ $good = ok ]
+}
+
+# The parts before `--` run first, because they are the quick ones, and a fault that they find ends it.
+together() {
+  local running='' bad=0 one
+  for one; do
+    shift
+    [ "$one" = -- ] && break
+    tell "$one" & running="$running $!"
+  done
+  for one in $running; do wait "$one" || bad=1; done
+  [ $bad = 0 ] && [ $# -gt 0 ] && { together "$@"; return; }
+  return $bad
+}
+
+case $1 in
+  run) run "$2"; exit;;
+  together) shift; [ "$1" = --fresh ] && { fresh=--fresh; shift; }; together "$@"; exit;;
+  --fresh) fresh=--fresh; shift;;
+esac
+parts=("${@:-tests}")
+[ $# = 0 ] && parts=(tests browser disk features model)
+[ "$(uname)" = Darwin ] || parts=(browser)
+heavy() { if has mission; then mission heavy "$@"; else while [ "$1" != -- ]; do shift; done; shift; "$@"; fi; }
+
+if [ "${parts[*]}" != browser ]; then
+  if [ -n "$fresh" ] || ! scripts/build.sh ready; then
+    heavy --quick -- env FRESH=$fresh scripts/build.sh all || exit 1
+  fi
+fi
+
+left='' asked=''
+if [ -z "$fresh" ] && has mission; then
+  for one in "${parts[@]}"; do ASK=yes once "$one" >/dev/null 2>&1 & asked="$asked $one:$!"; done
+  for one in $asked; do wait "${one#*:}" || left="$left ${one%:*}"; done
+else left=" ${parts[*]}"; fi
+
+untried=''
+case $left in *model*) { has java && [ -f "$jar" ]; } || { left=${left/ model/} untried=', except the model of saving, which needs Java and TLC (mac/.claude/skills/verify-saving/SKILL.md)'; };; esac
+# The model takes more than a minute, so it doesn't go to the front of the queue.
+quick=--quick; case $left in *model*) quick='';; esac
+first='' then=''
+for one in $left; do case $one in tests|browser) first="$first $one";; *) then="$then $one";; esac; done
+if [ -n "$left" ]; then heavy $quick -- $me together $fresh $first -- $then || exit 1; fi
+echo "Everything passes$untried."

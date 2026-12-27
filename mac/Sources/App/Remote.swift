@@ -200,6 +200,11 @@ final class Remote {
         return true
     }
 
+    private static func swap(_ old: AnyObject, for new: AnyObject, in layer: CALayer) {
+        if let shown = layer.contents as AnyObject?, shown === old { layer.contents = new }
+        layer.sublayers?.forEach { swap(old, for: new, in: $0) }
+    }
+
     /// Works while the window is hidden or behind others.
     private func picture(_ path: String) -> Bool {
         guard let view = screen.window.contentView?.superview ?? screen.window.contentView, !path.isEmpty else { return false }
@@ -210,9 +215,17 @@ final class Remote {
         CATransaction.flush()
         let size = view.bounds.size
         guard let context = CGContext(data: nil, width: Int(size.width) * 2, height: Int(size.height) * 2, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpace(name: CGColorSpace.sRGB)!,
-                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) else { return false }
         context.scaleBy(x: 2, y: 2)
-        view.layer?.render(in: context)
+        // From the memory that the screen shows, macOS would copy the whole sheet for each picture on it. From an image, in this order of colours, it doesn't.
+        if let layer = view.layer, let sheet = screen.pictures.sheet, let image = screen.pictures.image {
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            Remote.swap(sheet, for: image, in: layer)
+            layer.render(in: context)
+            Remote.swap(image, for: sheet, in: layer)
+            CATransaction.commit()
+        }
         guard let image = context.makeImage(), let file = CGImageDestinationCreateWithURL(URL(fileURLWithPath: path) as CFURL, "public.png" as CFString, 1, nil) else { return false }
         CGImageDestinationAddImage(file, image, nil)
         return CGImageDestinationFinalize(file)

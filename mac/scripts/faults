@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Puts one fault at a time into a copy of the last commit. ./check has to notice each of them.
+  scripts/faults            all of them, about five minutes: mission heavy -- scripts/faults
+  scripts/faults NAME...    only these. `none` puts nothing in, and then everything has to pass."""
+import re, shutil, subprocess, sys, tempfile
+from pathlib import Path
+
+SLOT, SESSION = 'Sources/Files/Slot.swift', 'Sources/Editor/Session.swift'
+WAIT = '            if (try? Save(file: bytes, aes)) == nil, abs(time.now() - (written(file.path) ?? 0)) < patience {'
+# What it breaks for the user, the file, and then what is replaced by what.
+FAULTS = {
+    'none': ('nothing', SLOT),
+    # The guards of saving. Saving.tla leaves the same ones out with `Broken`.
+    'keep-nothing': ('the save before isn’t kept', SLOT, '        if let old { try versions.keep(old, .game, time: written(path) ?? now()) }\n', '',
+                     '                _ = try? versions.keep(bytes, .game, time: written(file.path) ?? now())\n', '',
+                     '        if versions.has(print) { unlink(file.path) }', '        unlink(file.path)'),
+    'never-look': ('a save of the game is thrown away', SLOT, '            outcome = try settle(versions)\n', '            if let file = beside() { unlink(file.path) }\n            outcome = .saved\n'),
+    'look-once': ('a second save of the game is thrown away', SLOT, '            try exchange(back)\n', '            try exchange(back)\n            unlink(back.path)\n            return outcome\n'),
+    'never-put-back': ('a save of the game doesn’t go back into the slot', SLOT, '            if print == file.comesOut {', '            if true {'),
+    'never-wait': ('a save is taken while the game writes it', SLOT, WAIT, '            if false {'),
+    'no-rest': ('the game empties a file that was just looked at', SLOT, '            if !rested {', '            if false {'),
+    'drop-unkept': ('a save that couldn’t be kept is thrown away', SLOT, '        if versions.has(print) { unlink(file.path) }', '        unlink(file.path)'),
+    'ignore-leftovers': ('what a crash left is thrown away', SLOT, '            if let left = beside() {\n                _ = try settle(versions)\n',
+                         '            if let left = beside() {\n                unlink(left.path)\n'),
+    'write-in-place': ('half a save in the slot', SLOT, '            try write(new, to: file)\n',
+                       '            try before("name")\n            try writeFile(path, Array(new[..<(new.count / 2)]))\n            try before("swap")\n'
+                       '            try writeFile(path, new)\n            outcome = .saved\n            return outcome\n'),
+    'fill-the-gap': ('an old save is put where the game took one away', SLOT, '            if file.isNew, file.comesOut != Slot.nothing { return }\n', ''),
+    'one-part': ('two windows write the same file', 'Sources/Files/Disk.swift', '-\\(pthread_mach_thread_np(pthread_self()))', ''),
+    'no-lock': ('two windows save at the same time', SLOT, '        while flock(lock, LOCK_EX | LOCK_NB) < 0 {', '        while false {'),
+    # One or more in each of the other parts.
+    'decimals': ('5.0 is written as 5, which the game reads as another kind', 'Sources/Core/Json.swift', 'raw.contains(".") else', 'raw.contains("e") else'),
+    'pouch': ('the first pouches give no room', 'Sources/Core/Rules.swift', 'return storage + storage * pouch / 4', 'return storage + storage * (pouch / 4)'),
+    'old-redo': ('Redo brings back a change after a new one was made', 'Sources/Core/Draft.swift', '        undone = []\n        return true', '        return true'),
+    'old-file': ('changes that waited don’t go onto the save the game made when it quit', SESSION,
+                 '        fileChanged()\n        if isWaiting || isAsking,', '        if isWaiting || isAsking,'),
+    'lowers': ('a number above what the game carries is lowered by another change', SESSION, 'min(edit.value.number, max(most, draft!.sheet[i]))', 'min(edit.value.number, most)'),
+    'close': ('the window closes without asking about changes', 'Sources/App/Screen.swift', '!session.unsaved.isEmpty || session.isBusy else { return true }', 'session.isBusy else { return true }'),
+    'voice': ('VoiceOver says on for off', 'Sources/App/Panel.swift', 'part.isOn.map { $0 ? 1 : 0 }', 'part.isOn.map { $0 ? 0 : 1 }'),
+    'exit': ('a script isn’t told that a command failed', 'Sources/App/main.swift', 'exit(isGood ? 0 : 1)', 'exit(0)'),
+}
+
+
+def put_in(folder, name):
+    """Returns what puts the file back."""
+    _, path, *pairs = FAULTS[name]
+    file = folder / path
+    code = broken = file.read_text()
+    for old, new in zip(pairs[::2], pairs[1::2]):
+        assert old in broken, f'{name}: the code has changed, so change this script and Saving.tla with it'
+        broken = broken.replace(old, new, 1)
+    file.write_text(broken)
+    return lambda: file.write_text(code)
+
+
+def look(mac, *words):
+    done = subprocess.run(['nice', '-n', '10', *words], cwd=mac, capture_output=True, text=True)
+    return done.returncode, done.stdout + done.stderr
+
+
+def noticed(mac):
+    """Which part noticed, and what it said."""
+    code, said = look(mac, 'scripts/build.sh', 'all')
+    assert code == 0, said[-2000:]
+    for part, sign in ('tests', r'^FAIL  (.*)'), ('disk', r'(.*saves\. The disk.*)'), ('features', r'^FAIL  \S+.*\n      (.*)'):
+        code, said = look(mac, '../check', 'run', part)
+        what = re.findall(sign, said, re.M)
+        if code and what: return part, what
+        # Neither passed nor failed a check: it was too slow, or it crashed. That proves nothing.
+        assert code == 0, f'{part} gave no answer, it ended with {code}\n{said[-1500:]}'
+    return None, []
+
+
+def main():
+    root, bad = Path(__file__).resolve().parents[2], False
+    work = Path(tempfile.mkdtemp())
+    # The last commit, so that nobody has to stop working while this runs.
+    subprocess.run(f'git archive HEAD | tar -x -C "{work}" && cp -cR mac/Resources "{work}/mac" && mkdir "{work}/mac/build" && cp -cR mac/build/made "{work}/mac/build"', cwd=root, shell=True, check=True)
+    for name in sys.argv[1:] or FAULTS:
+        undo = put_in(work / 'mac', name)
+        try: part, what = noticed(work / 'mac')
+        except AssertionError as trouble: part, what = 'NO ANSWER', [str(trouble)[-600:]]
+        undo()
+        good = part != 'NO ANSWER' and bool(part) == (name != 'none')
+        bad |= not good
+        print(f'{"ok   " if good else "WRONG"} {name:18}{FAULTS[name][0]}. ' + (f'{part}, {len(what)}: {what[0]}' if part else 'Everything passes.'), flush=True)
+    shutil.rmtree(work)
+    sys.exit(bad)
+
+
+if __name__ == '__main__': main()

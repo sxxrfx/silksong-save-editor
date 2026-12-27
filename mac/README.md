@@ -58,12 +58,7 @@ silksong back 1
 
 The code that reads and writes saves (`Sources/Core`, `Sources/Files`) doesn't know about the window (`Sources/App`).
 
-The tests need the packed names, so build the app first:
-
-```sh
-swift build -c release --build-tests
-SAVER=.build/release/saver swift test -c release --skip-build
-```
+`./check` in the folder above builds the app and proves everything in this repository. `./check tests` runs only the quick tests, which take about a second.
 
 ## License
 

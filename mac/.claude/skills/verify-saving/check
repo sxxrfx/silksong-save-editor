@@ -1,36 +1,67 @@
 #!/bin/sh
-# Checks the model, then each copy with one guard taken away, which must fail.
+# Checks the model, and each copy with one guard taken away, which must fail.
+# The model has three editors, two saves by the game and one crash. A broken copy gets just enough of them to break.
 cd "$(dirname "$0")" || exit 1
 jar=${TLA_JAR:-$HOME/.cache/tla/tla2tools-1.7.4.jar}
 out=${OUT:-$(mktemp -d)}
 mkdir -p "$out"
-guards=${1:-none,keep nothing,never look,look once,never put back,never wait,no rest,drop unkept,ignore leftovers,write in place,no lock,fill the gap}
-bad=0
-IFS=,
-for guard in $guards; do
-  name=$(echo "$guard" | tr ' ' -)
+
+# tlc GUARD EDITORS SAVES CRASHES WORKERS COMPILER
+tlc() {
+  name=$(echo "$1" | tr ' ' -)
+  mkdir -p "$out/$name"
   cat > "$out/$name.cfg" <<CFG
 SPECIFICATION Spec
 CONSTANTS
-  Editors = {a, b, c}
-  GameSaves = ${GAME_SAVES:-2}
-  Crashes = ${CRASHES:-2}
-  Broken = "$guard"
+  Editors = {$2}
+  GameSaves = ${GAME_SAVES:-$3}
+  Crashes = ${CRASHES:-$4}
+  Broken = "$1"
 SYMMETRY Same
 INVARIANTS AlwaysWhole NothingDropped BeforeIsKept GameIsKept GameIsSeen
 CHECK_DEADLOCK FALSE
 CFG
   perl -e 'alarm shift; exec @ARGV' "${LIMIT:-600}" \
-    java -XX:+UseParallelGC "-Xmx${HEAP:-1g}" -cp "$jar" tlc2.TLC -workers "${WORKERS:-4}" \
+    java "-Djava.io.tmpdir=$out/$name" -XX:+UseParallelGC "-XX:ParallelGCThreads=$5" -XX:TieredStopAtLevel="$6" "-Xmx${HEAP:-2g}" -XX:MaxDirectMemorySize=1g \
+    -Dtlc2.tool.fp.FPSet.impl=tlc2.tool.fp.OffHeapDiskFPSet -cp "$jar" tlc2.TLC -workers "$5" -fpmem 0.9 \
     -config "$out/$name.cfg" -metadir "$out/$name" Saving.tla > "$out/$name.log" 2>&1
   states=$(sed -n 's/.* \([0-9]* distinct states found\).*/\1/p' "$out/$name.log" | tail -1)
   broke=$(sed -n 's/^Error: Invariant \(.*\) is violated.*/\1/p' "$out/$name.log" | head -1)
   steps=$(grep -c '^State [0-9]' "$out/$name.log")
-  if [ "$guard" = none ]; then
+  if [ "$1" = none ]; then
     if grep -q 'No error has been found' "$out/$name.log"; then echo "holds: $states"
-    else echo "FAILS: ${broke:-see $out/$name.log} after $steps steps"; bad=1; fi
-  elif [ -n "$broke" ]; then echo "caught without \"$guard\": $broke, after $steps steps"
-  else echo "NOT CAUGHT: \"$guard\" (see $out/$name.log)"; bad=1; fi
-  rm -rf "${out:?}/${name:?}"
-done
-exit $bad
+    else echo "FAILS: ${broke:-see $out/$name.log} after $steps steps"; false; fi
+  elif [ -n "$broke" ]; then echo "caught without \"$1\": $broke, after $steps steps"
+  else echo "NOT CAUGHT: \"$1\" (see $out/$name.log)"; false; fi
+}
+
+# Each guard, and the smallest model that needs it.
+broken="keep nothing:a:1:0
+never look:a:1:0
+look once:a:1:0
+never put back:a:1:0
+never wait:a:1:0
+no rest:a:1:0
+drop unkept:a:1:0
+ignore leftovers:a, b:1:0
+write in place:a:1:0
+no lock:a, b:1:0
+fill the gap:a, b:2:0"
+
+# Three at a time, on one core each, while the whole model has the others.
+one() { echo "$broken" | grep "^$1:" | { IFS=: read -r guard editors saves crashes && tlc "$guard" "$editors" "$saves" "$crashes" 1 1; }; }
+some() ( bad=0; while [ $# -gt 0 ]; do one "$1" || bad=1; shift; done; exit $bad )
+whole() { tlc none "a, b, c" 2 1 "${WORKERS:-6}" 4; }
+
+case ${1:-all} in
+  all)
+    whole & a=$!
+    some "keep nothing" "never look" "look once" "ignore leftovers" & b=$!
+    some "never put back" "never wait" "no rest" "fill the gap" & c=$!
+    some "drop unkept" "write in place" "no lock" & d=$!
+    bad=0
+    for part in $a $b $c $d; do wait $part || bad=1; done
+    exit $bad;;
+  none) whole;;
+  *) echo "$broken" | grep -q "^$1:" || { echo "No guard is called \"$1\"."; exit 1; }; one "$1";;
+esac

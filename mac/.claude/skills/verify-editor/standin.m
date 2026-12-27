@@ -52,6 +52,13 @@ static void on(int number, dispatch_block_t work) {
     dispatch_resume(sources[number]);
 }
 
+// With HURRY, what the app does later comes ten times sooner.
+static void sooner(dispatch_time_t when, dispatch_queue_t queue, dispatch_block_t job) {
+    dispatch_time_t now = dispatch_time(DISPATCH_TIME_NOW, 0);
+    dispatch_after(getenv("HURRY") && when > now ? now + (when - now) / 10 : when, queue, job);
+}
+__attribute__((used, section("__DATA,__interpose"))) static const struct { void *ours, *theirs; } later = { (void *)sooner, (void *)dispatch_after };
+
 __attribute__((constructor)) static void start(void) {
     @autoreleasepool {
         [NSData.data writeToFile:box(@"asked") atomically:NO];

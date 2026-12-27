@@ -13,6 +13,7 @@ public struct Slot {
     /// The game may have opened a save just before it came out of the slot, and macOS still lets it empty and write that file.
     /// So a save rests this long before anybody decides what it is. Zero is enough when Silksong is closed.
     public var rest = 1.0
+    public var time = Time()
     /// Tests use this to stop, or to let the game in, right before a step.
     public var before: (String) throws -> Void = { _ in }
 
@@ -90,7 +91,7 @@ public struct Slot {
         while flock(lock, LOCK_EX | LOCK_NB) < 0 {
             tries += 1
             guard errno == EWOULDBLOCK, tries < 1500 else { throw Trouble(folder) }
-            usleep(20_000)
+            time.pause(0.02)
         }
         return try work()
     }
@@ -120,7 +121,7 @@ public struct Slot {
         while let file = beside() {
             if !rested {
                 try before("rest")
-                usleep(UInt32(rest * 1e6))
+                time.pause(rest)
                 rested = true
             }
             try before("look")
@@ -132,8 +133,8 @@ public struct Slot {
                 continue
             }
             // While the game is writing it, nobody can say what it will be. A date in the future is a wrong one, so it isn't waited for.
-            if (try? Save(file: bytes, aes)) == nil, abs(now() - (written(file.path) ?? 0)) < patience {
-                usleep(10_000)
+            if (try? Save(file: bytes, aes)) == nil, abs(time.now() - (written(file.path) ?? 0)) < patience {
+                time.pause(0.01)
                 continue
             }
             if print == file.comesOut {
