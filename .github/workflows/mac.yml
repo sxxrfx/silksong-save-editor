@@ -1,11 +1,11 @@
 # Proves that a fresh clone builds and passes on a Mac that isn't ours. Everything else is proven by ./check before a push.
+# It takes over a minute and can wait ten for a free Mac, so it runs after a merge. To ask before: gh workflow run mac.yml --ref BRANCH
 name: Mac app
 on:
   push:
     branches: [main]
-    paths: &files [mac/**, '!mac/**/*.md', app/assets/**, check, .github/workflows/mac.yml]
-  pull_request:
-    paths: *files
+    paths: [mac/**, '!mac/**/*.md', app/assets/**, check, .github/workflows/mac.yml]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:

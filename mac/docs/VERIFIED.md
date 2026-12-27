@@ -1,6 +1,6 @@
 # What was checked
 
-The app of commit `COMMIT` was checked on 27 December 2026, on one Mac (macOS 27.4, 16 GB). `./check --fresh` in the folder above builds and runs everything in the first three tables again, except what the tables say was done by hand.
+The app of commit `2625638` was checked on 27 December 2026, on one Mac (macOS 27.4, 16 GB). `./check --fresh` in the folder above builds and runs everything in the first three tables again, except what the tables say was done by hand.
 
 All saves in these checks were made up. A copy of a real save was also read, written back and compared, and it stayed out of the repo.
 
@@ -91,7 +91,7 @@ Measured on this Mac on 27 December 2026. "Before" is the old tests on commit `f
 | Nothing changed | 505 s | 0.13 s |
 | One line changed in the middle of `Core` | 177 s | 24 s |
 | From nothing: build, all tests, all features, the model | 651 s | 143 s |
-| Checks on GitHub | GITHUB |
+| Checks on GitHub for a change to the browser editor | 10 to 31 s | 11 to 29 s |
 
 The full disk, the features and the model were timed once before, and count in each sum they belong to. The model isn't in the second row, because it reads no code. At least half of the processor was idle, except for two parts of the old tests: the features (38% idle, 76 s, in all three rows) and the build and unit tests from nothing (47%). So the old numbers are a little too high.
 
@@ -99,6 +99,7 @@ What is left:
 
 - **Nothing changed**: reading the 700 files or so that the checks depend on, to see that they are the same.
 - **One line**: 4 s to compile and link, 3 s of tests, and 16 s to use every feature in the real app, three copies at a time.
+- **On GitHub**: 5 s of tests. The rest is waiting for a machine and starting it. The Mac app wasn't built there before. Now that happens after a merge, and takes 78 s once a Mac is free.
 - **From nothing**: the model takes 97 s. It tries 9.5 million states, and nothing smaller would prove the same. Compiling everything and packing the pictures takes about 43 s.
 
 A change was made to one file of each kind, to see what runs again:
