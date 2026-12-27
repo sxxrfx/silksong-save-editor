@@ -18,7 +18,7 @@ default:
     box = real(String(cString: mkdtemp(&name)))!
     allTests()
     let good = runTests(words.filter { $0 != "--times" }, copies: 8, times: words.contains("--times"))
-    removefile(box, nil, removefile_flags_t(REMOVEFILE_RECURSIVE))
+    removeAll(box)
     exit(good ? 0 : 1)
 }
 

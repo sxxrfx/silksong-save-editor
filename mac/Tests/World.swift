@@ -212,3 +212,10 @@ final class World {
 }
 
 private func readAll(_ path: String) throws -> [UInt8] { try Files.readFile(path) }
+
+/// A folder with what is in it. A link goes, and what it points to stays.
+func removeAll(_ path: String) {
+    if unlink(path) == 0 { return }
+    names(in: path).forEach { removeAll(path + "/" + $0) }
+    rmdir(path)
+}

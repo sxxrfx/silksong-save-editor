@@ -60,7 +60,7 @@ func full(disk: String, notes: String, part: Int, of parts: Int) throws -> Bool 
                 try world.slot.mend(world.versions)
                 look(world, (mine, base, outcome), "once there was room again, with \(name)")
                 if world.left > 0 { wrong += 1; print("Something is left over with \(name)") }
-                removefile(world.root, nil, removefile_flags_t(REMOVEFILE_RECURSIVE))
+                removeAll(world.root)
                 unlink(notes)
             }
         }
