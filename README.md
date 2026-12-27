@@ -87,6 +87,8 @@ There is nothing to install or build. The site is the `app` folder, in plain Jav
 node --test test/*.test.js
 ```
 
+`./check` proves everything in this repository, the Mac app included, and runs a part again only when something it reads has changed.
+
 After a game update, rebuild the icons and item list from an installed copy. This reads the macOS version of the game and changes nothing in it.
 
 ```sh
