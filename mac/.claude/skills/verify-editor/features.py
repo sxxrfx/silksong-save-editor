@@ -37,6 +37,8 @@ def open_a_slot(f):
     c.start()
     f.check('the next start opens slot 3 again', c.state()['slot'] == 3 and c.state()['place'] == 'open')
 
+    c.end()
+
     none = Copy(f, slots=())
     f.check('without saves it says so', none.state()['place'] == 'noSaves' and 'No Silksong saves on this Mac' in none.controls(), none.controls())
     none.picture('no-saves')
@@ -328,7 +330,7 @@ def silksong_is_open(f):
     c.click('She’s at the main menu, save now')
     f.check('“save now” saves on top of the newest save', c.until(lambda: not c.player(1)['hasNeedolin']) and c.player(1)['geo'] == 333)
     said = c('set', '1', 'rosaries=1')
-    f.check('the command line refuses while the game runs', said.startswith('Silksong is open') and c.player(1)['geo'] == 333)
+    f.check('the command line refuses while the game runs', said.startswith('Silksong is open') and c.player(1)['geo'] == 333, said)
     c('set', '1', 'rosaries=444', '--anyway')
     f.check('and does it with --anyway', c.player(1)['geo'] == 444)
     c.stops_playing()
@@ -389,7 +391,8 @@ def versions(f):
 @feature
 def files(f):
     """Files from elsewhere, copies between slots, and slots that are empty or damaged."""
-    c = Copy(f, settings='slot 2\nbring-in no')
+    # It waits ten seconds for a save that has gone. Here it is one.
+    c = Copy(f, settings='slot 2\nbring-in no', hurry=True)
     before = c.slot(2).read_bytes()
     said = c('export', '1', 'one.json')
     f.check('a slot can be written as plain JSON', read_save(c.home / 'one.json') == read_save(c.slot(1)), said)
@@ -429,6 +432,8 @@ def files(f):
     c.keys('cmd+3')
     c.keys('cmd+1')
     c.slot(3).write_bytes(good[:len(good) // 2])
+    # It looks ten seconds old. In a fresh one the game could still be writing, and that wait is tried in Tests/SlotTests.swift.
+    os.utime(c.slot(3), (time.time() - 11,) * 2)
     broken = c.slot(3).read_bytes()
     c.keys('cmd+3')
     f.check('a damaged file is refused, with the reason', c.state()['place'] == 'damaged' and any('stops halfway through' in n for n in c.controls()), c.controls())
@@ -468,7 +473,7 @@ def settings(f):
     c.keys('cmd+s')
     f.check('it waits for the game without asking', 'Waiting to save' in c.controls() and 'Silksong is open' not in c.controls() and c.slot(1).read_bytes() == before)
     c.stops_playing()
-    f.check('and saves when it has quit', c.until(lambda: c.slot(1).read_bytes() != before))
+    f.check('and saves when it has quit', c.until(lambda: c.slot(1).read_bytes() != before and not c.state()['changes']))
     c('quit')
     c.ended()
     c.start()
@@ -481,12 +486,14 @@ def settings(f):
     shutil.copy2(c.slot(2), other / 'user2.dat')
     c.chooses(other)
     c.click('Choose the folder with the saves')
-    f.check('saves in another folder can be chosen', c.until(lambda: c.state()['place'] == 'open') and c.state()['slot'] == 2 and f'folder {other}' in (c.data / 'settings').read_text())
+    f.check('saves in another folder can be chosen', c.until(lambda: c.state()['place'] == 'open' and c.state()['slot'] == 2) and f'folder {other}' in (c.data / 'settings').read_text())
     (c.home / 'nothing').mkdir()
     c.chooses(c.home / 'nothing')
     c.keys('cmd+,')
     c.click('Choose the folder with the saves')
     f.check('a folder without saves is refused', c.until(lambda: 'no Silksong saves in that folder' in c.message()), c.message())
+
+    c.end()
 
     old = Copy(f, settings='slot 1\nkeep The last 30 days', start=False)
     for i in range(5):
@@ -580,25 +587,32 @@ def agents(f):
     s = json.loads(c('state', '--json'))
     f.check('state has the slot, the changes and every control', {'slot', 'changes', 'controls', 'keyboardOn', 'message'} <= s.keys())
     f.check('a press on something that isn’t there is an error', not c.quiet('press', 'Dance')[1])
-    here = os.getcwd()
-    os.chdir(c.data)
     slow = [socket.socket(socket.AF_UNIX) for _ in range(5)]
     for one in slow:
-        one.connect('socket')
-    os.chdir(here)
+        one.connect(str(path))
     took = []
     for byte in b'state':
         slow[0].send(bytes([byte]))
         start = time.time()
         c.quiet('state')
-        took.append(round(time.time() - start, 2))
-        time.sleep(.3)
+        took.append(round(time.time() - start, 3))
     f.check('callers that are slow or say nothing hold nobody up', max(took) < .5, took)
-    for one in slow:
+    many = [socket.socket(socket.AF_UNIX) for _ in range(60)]
+    for one in many:
+        one.settimeout(20)
+        one.connect(str(path))
+    for one in many:
+        one.sendall(b'state')
+        one.shutdown(socket.SHUT_WR)
+    answers = [b''.join(iter(lambda: one.recv(1 << 18), b'')) for one in many]
+    f.check('60 callers at once all get an answer', {a[:1] for a in answers} == {b'\1'} and len(set(answers)) == 1, len(set(answers)))
+    for one in slow + many:
         one.close()
-    many = [subprocess.Popen([*c.words, 'state'], env=c.env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) for _ in range(60)]
-    wrong = [said for said in (one.communicate(timeout=60)[1].decode() for one in many) if said]
-    f.check('60 callers at once all get an answer', not wrong, (len(wrong), wrong[:1]))
+    f.check('the program in Terminal asks the same window', c.terminal('state') == c.quiet('state') and json.loads(c.terminal('state', '--json')[0]) == json.loads(c('state', '--json')))
+    said = [c.terminal('press', 'Clawline'), c.terminal('key', 'cmd+z'), c.terminal('screenshot', 'here.png'), c.terminal('press', 'Dance')]
+    f.check('and presses, writes pictures and fails like it', [good for _, good in said] == [True] * 3 + [False] and (c.home / 'here.png').read_bytes()[1:4] == b'PNG', said)
+    if not os.path.exists('/Applications/CuaDriver.app'):
+        return f.log('      cua-driver isn’t on this Mac, so what the editor does with it was not checked')
     said = c('cua', 'start')
     if f.check('cua-driver starts when it is asked for', 'runs as part of this app' in said, said):
         cua = '/Applications/CuaDriver.app/Contents/MacOS/cua-driver'
@@ -658,6 +672,8 @@ def keyboard_and_voiceover(f):
     look('in the overview', ['63% of the game is complete', 'Back to the board', '34 h 26 min of play, in Act II', 'Show them', 'Journal, 99 of 265 missing', day])
     c.keys('esc', 'cmd+,')
     look('in the settings', ['The last 100', 'Bring in the copies Silksong keeps', 'Close'])
+    told = {e['label']: e['value'] for e in c.voiceover() if e['role'] == 'AXCheckBox'}
+    f.check('VoiceOver tells what is on and what is off', [told.get(name) for name in ('Like the Mac', 'Light', 'Dark')] == ['1', '0', '0'], told)
     c.keys('esc')
     c('press', 'Clawline')
     c.keys('cmd+s')
@@ -665,10 +681,8 @@ def keyboard_and_voiceover(f):
     look('with the message after saving', ['1 change saved to slot 1', 'is kept', 'Undo', 'Close message'], ['', *c.controls()])
 
 
-@feature
-def sizes(f):
-    """The smallest window, a large one, and both looks: nothing is cut off or lies over something else."""
-    for name, size, look in (('smallest', '900, 600', 'Dark'), ('smallest-light', '900, 600', 'Light'), ('usual', '1180, 760', 'Dark'), ('usual-light', '1180, 760', 'Light'), ('large', '1700, 1000', 'Dark')):
+def size(name, size, look):
+    def work(f):
         c = Copy(f, settings='slot 1\nlook ' + look + '\nwindow {{0, 0}, {' + size + '}}')
         c.picture(name)
         width, height = map(int, size.split(', '))
@@ -693,4 +707,9 @@ def sizes(f):
         (c.data / 'settings').write_text(f'look {look}\nwindow {{{{0, 0}}, {{{size}}}}}\n')
         c.start()
         c.picture(name + '-which-save')
-        c.end()
+    work.__doc__ = f'A window of {size.replace(", ", " by ")}, {look}: nothing is cut off or lies over something else.'
+    all['sizes-' + name] = work
+
+
+for one in ('smallest', '900, 600', 'Dark'), ('smallest-light', '900, 600', 'Light'), ('usual', '1180, 760', 'Dark'), ('usual-light', '1180, 760', 'Light'), ('large', '1700, 1000', 'Dark'):
+    size(*one)

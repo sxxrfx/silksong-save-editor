@@ -1,19 +1,19 @@
 # Try it
 
-Everything here is in Terminal, from the `mac` folder. Build both programs first:
+Everything here is in Terminal, from the `mac` folder. Build the app and the program behind the made-up saves first:
 
 ```sh
 scripts/build.sh
-swift build -c release --product saver
+scripts/build.sh tests
 ```
 
-The first line makes the app. The second makes the program behind the made-up saves. Nothing is installed.
+Nothing is installed.
 
 ## With made-up saves
 
 ```sh
 app="build/Silksong Save Editor.app/Contents/MacOS/silksong"
-.build/release/saver make build/try/saves Resources/things
+build/made/tests make build/try/saves
 "$app" --saves "$PWD/build/try/saves" --data "$PWD/build/try/data"
 ```
 

@@ -24,6 +24,7 @@ final class Pictures {
 
     /// macOS shows this memory as it is, so the 5 MB are there once and not three times.
     var sheet: IOSurface? { ready?.surface }
+    var image: CGImage? { ready?.image }
 
     private static func open(_ path: String) -> CGImage? {
         guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, [kCGImageSourceShouldCache: false] as CFDictionary) else { return nil }

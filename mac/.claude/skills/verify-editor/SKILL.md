@@ -12,16 +12,15 @@ Run everything from the `mac` folder. `D=.claude/skills/verify-editor/drive.py`.
 ## Launch
 
 ```
-scripts/build.sh                          # makes build/Silksong Save Editor.app
-swift build -c release --product saver    # the tool that makes the made-up saves
-$D try                                    # one copy to look around in; prints how to talk to it, ends when you press Return
+scripts/build.sh all    # makes build/Silksong Save Editor.app, the made-up saves and the stand-ins
+$D try                  # one copy to look around in; prints how to talk to it, ends when you press Return
 ```
 
 A copy is ready when `silksong state` answers. `drive.py` waits for that. By hand it is:
 
 ```
 A="build/Silksong Save Editor.app/Contents/MacOS/silksong"
-.build/release/saver make /some/empty/folder/saves Resources/things
+build/made/tests make /some/empty/folder/saves
 "$A" --hidden --saves /some/empty/folder/saves --data /some/empty/folder/data &
 "$A" --data /some/empty/folder/data state
 ```
@@ -34,17 +33,17 @@ Never start the app without `--saves` and `--data`, or a HOME of its own. Withou
 $D doctor
 ```
 
-It changes nothing in the repo. It checks that the build is newer than the sources, is signed, starts and answers, and that the tools it needs are there. `run` does this first and stops if it fails. `--any` allows an older build, `--app PATH` another one.
+It changes nothing in the repo. It checks that the build is signed, starts and answers, and that the tools it needs are there. `run` does this first and stops if it fails. `--app PATH` drives another build. `../check features` builds what has changed and then runs all of them.
 
 ## Drive
 
 ```
 $D list                       # every feature, one line each
-$D run                        # all of them, about 3 minutes
+$D run                        # all of them, about 20 seconds
 $D run find settings          # some
 ```
 
-Start one `run` at a time. A pretend Silksong is seen by every copy on this Mac, so another run beside it is asked “Silksong is open” when it saves.
+Three copies work at the same time. Each sees only the pretend Silksong that was started in its own home folder, so neither another copy nor the user's own game disturbs it.
 
 Each feature is a function in `features.py`, described in `features/<name>.md`. In it:
 
@@ -55,17 +54,17 @@ Each feature is a function in `features.py`, described in `features/<name>.md`. 
 - `c.player(1)`, `c.slot(1)`, `c.kept(1)` read the files with Python code that shares nothing with the editor.
 - `c.game_saves(1, geo=777)` writes a save the way the game does. `c.plays()` starts a program with the game's name.
 - `c.voiceover()` is what VoiceOver would find, with what is under the middle of each.
-- `c.until(test)` waits for a result. Never sleep for one.
+- `c.until(test)` waits for a result. Never sleep for one. Where the editor itself waits for seconds, `Copy(hurry=True)` makes its waits ten times shorter.
 
 `standin.m` is loaded into each copy and takes the place of the clipboard, Finder and the panel for choosing files. It also drops a file on the window. What the editor asked of them is in `c.asked()`. Everything else is the shipped code.
 
 ## Evidence
 
-`build/verified/<commit>/<feature>/` holds `steps.txt` (each command, each check, what was seen) and the pictures. `build/verified/<commit>/result.json` has a line for each feature. `--out` puts them elsewhere.
+`build/verified/<feature>/` holds `steps.txt` (the commit, each command, each check, what was seen) and the pictures. The next run replaces them. `build/verified/result.json` has a line for each feature. `--out` puts them elsewhere.
 
 A feature is proven when its checks pass on the release build, the file on the disk has what the window says, and the pictures show what the feature's file says they show. Look at the pictures: a check can't see that a number is covered by the one beside it. That happened, and only a picture showed it.
 
-Passing `swift test` proves nothing here. Neither does this prove that a save survives a crash or a full disk. For that there is `verify-saving`.
+`../check tests` proves nothing about the window. Neither does this prove that a save survives a crash or a full disk. For that there is `verify-saving`.
 
 ## Not driven here
 
@@ -84,7 +83,7 @@ Say so when you report, and check them by hand if the change is about them:
 
 - `drive.py`: the above. Without words it prints its help.
 - `features.py`: what is done and checked.
-- `standin.m`: see Drive. It is compiled for each run.
+- `standin.m`: see Drive. `othergames.c` hides every other Silksong from a copy, and `game.c` is the pretend one. `build.sh` compiles them.
 
 ## Extending it
 

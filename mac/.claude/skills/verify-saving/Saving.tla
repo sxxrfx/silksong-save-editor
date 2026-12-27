@@ -26,13 +26,12 @@ VARIABLES
   knows,     \* the newest game save behind what that user saw
   result,    \* what that user was told
   lock,      \* who holds the lock on the folder
-  full,      \* the disk is full
   game,      \* idle, opened (nothing is written yet), writing (its file is emptied) or moving (the old one is set aside)
   gameIn,    \* where the file that the game has open is now: slot, temp, gone or no
   saved, last, \* the game's saves so far, and the newest one it has not replaced itself
   taken,     \* everything editors took out of the slot and did not put back
   crashes, gaveUp
-vars == <<slot, temp, for, store, pc, base, knows, result, lock, full, game, gameIn,
+vars == <<slot, temp, for, store, pc, base, knows, result, lock, game, gameIn,
           saved, last, taken, crashes, gaveUp>>
 gameVars == <<game, gameIn, saved, last, gaveUp>>
 Nobody == <<"nobody", "none", None, None>>
@@ -41,7 +40,7 @@ Init ==
   /\ slot = Game(0) /\ temp = None /\ for = Nobody /\ store = {}
   /\ pc = [e \in Editors |-> "open"] /\ base = [e \in Editors |-> None]
   /\ knows = [e \in Editors |-> 0] /\ result = [e \in Editors |-> "none"]
-  /\ lock = "free" /\ full = FALSE
+  /\ lock = "free"
   /\ game = "idle" /\ gameIn = "no" /\ saved = 0 /\ last = Game(0)
   /\ taken = {} /\ crashes = 0 /\ gaveUp = FALSE
 
@@ -53,41 +52,41 @@ Replaced == IF slot = last THEN None ELSE last
 GameReplaces ==                     \* writes a new file and renames it over the slot
   /\ game = "idle" /\ saved < GameSaves
   /\ slot' = NextSave /\ last' = NextSave /\ saved' = saved + 1
-  /\ UNCHANGED <<temp, for, store, pc, base, knows, result, lock, full, game, gameIn, taken, crashes, gaveUp>>
+  /\ UNCHANGED <<temp, for, store, pc, base, knows, result, lock, game, gameIn, taken, crashes, gaveUp>>
 GameMoves ==                        \* renames the old file to .bak, and then the new one into place
   /\ game = "idle" /\ saved < GameSaves /\ slot # None
   /\ slot' = None /\ last' = Replaced /\ game' = "moving"
-  /\ UNCHANGED <<temp, for, store, pc, base, knows, result, lock, full, gameIn, saved, taken, crashes, gaveUp>>
+  /\ UNCHANGED <<temp, for, store, pc, base, knows, result, lock, gameIn, saved, taken, crashes, gaveUp>>
 GameMoved ==
   /\ game = "moving"
   /\ slot' = NextSave /\ last' = NextSave /\ saved' = saved + 1 /\ game' = "idle"
-  /\ UNCHANGED <<temp, for, store, pc, base, knows, result, lock, full, gameIn, taken, crashes, gaveUp>>
+  /\ UNCHANGED <<temp, for, store, pc, base, knows, result, lock, gameIn, taken, crashes, gaveUp>>
 GameOpens ==                        \* opens the file, empties it, and then writes. Three steps, even with O_TRUNC
   /\ game = "idle" /\ saved < GameSaves /\ slot # None
   /\ game' = "opened" /\ gameIn' = "slot"
-  /\ UNCHANGED <<slot, temp, for, store, pc, base, knows, result, lock, full, saved, last, taken, crashes, gaveUp>>
+  /\ UNCHANGED <<slot, temp, for, store, pc, base, knows, result, lock, saved, last, taken, crashes, gaveUp>>
 GameEmpties ==
   /\ game = "opened" /\ game' = "writing"
   /\ slot' = IF gameIn = "slot" THEN Half ELSE slot
   /\ temp' = IF gameIn = "temp" THEN Half ELSE temp
   /\ taken' = IF gameIn = "temp" THEN (taken \ {temp}) \cup {Half} ELSE taken
   /\ last' = IF last = (CASE gameIn = "slot" -> slot [] gameIn = "temp" -> temp [] OTHER -> None) THEN None ELSE last
-  /\ UNCHANGED <<for, store, pc, base, knows, result, lock, full, gameIn, saved, crashes, gaveUp>>
+  /\ UNCHANGED <<for, store, pc, base, knows, result, lock, gameIn, saved, crashes, gaveUp>>
 GameWrites ==
   /\ game = "writing"
   /\ slot' = IF gameIn = "slot" THEN NextSave ELSE slot
   /\ temp' = IF gameIn = "temp" THEN NextSave ELSE temp
   /\ taken' = IF gameIn = "temp" THEN (taken \ {Half}) \cup {NextSave} ELSE taken
   /\ last' = NextSave /\ saved' = saved + 1 /\ game' = "idle" /\ gameIn' = "no"
-  /\ UNCHANGED <<for, store, pc, base, knows, result, lock, full, crashes, gaveUp>>
+  /\ UNCHANGED <<for, store, pc, base, knows, result, lock, crashes, gaveUp>>
 GameDies ==                         \* in the middle of a save. It may be started again
   /\ game # "idle"
   /\ game' = "idle" /\ gameIn' = "no" /\ gaveUp' = (gaveUp \/ game # "opened")
-  /\ UNCHANGED <<slot, temp, for, store, pc, base, knows, result, lock, full, saved, last, taken, crashes>>
+  /\ UNCHANGED <<slot, temp, for, store, pc, base, knows, result, lock, saved, last, taken, crashes>>
 
-DiskChanges ==
-  /\ full' = ~full
-  /\ UNCHANGED <<slot, temp, for, store, pc, base, knows, result, lock, taken, crashes, gameVars>>
+(* The disk fills up and gets room again at any time, so each step that      *)
+(* needs room may find either.                                               *)
+Disk == {"has room", "is full"}
 
 ----------------------------------------------------------------------------
 Go(e, s) == pc' = [pc EXCEPT ![e] = s]
@@ -104,33 +103,33 @@ Open(e) ==                          \* [open] and show it. A file the game is st
   /\ pc[e] = "open" /\ ~(gameIn = "slot" /\ game = "writing")
   /\ base' = [base EXCEPT ![e] = slot] /\ knows' = [knows EXCEPT ![e] = Newest(slot)]
   /\ Go(e, "keep")
-  /\ UNCHANGED <<slot, temp, for, store, result, lock, full, taken, crashes, gameVars>>
+  /\ UNCHANGED <<slot, temp, for, store, result, lock, taken, crashes, gameVars>>
 Keep(e) ==                          \* [Versions.keep] No saving before this has worked
-  /\ pc[e] = "keep" /\ (~full \/ Broken = "keep nothing")
+  /\ pc[e] = "keep"
   /\ store' = IF Broken = "keep nothing" THEN store ELSE store \cup ({base[e]} \ {None})
   /\ Go(e, "ready")
-  /\ UNCHANGED <<slot, temp, for, base, knows, result, lock, full, taken, crashes, gameVars>>
+  /\ UNCHANGED <<slot, temp, for, base, knows, result, lock, taken, crashes, gameVars>>
 
 Lock(e) ==                          \* [locked] flock on the folder. macOS lets go of it when an editor dies
   /\ pc[e] = "ready" /\ (lock = "free" \/ Broken = "no lock")
   /\ lock' = e /\ Go(e, IF temp = None \/ Broken = "ignore leftovers" THEN "keepMine" ELSE "rest")
-  /\ UNCHANGED <<slot, temp, for, store, base, knows, result, full, taken, crashes, gameVars>>
+  /\ UNCHANGED <<slot, temp, for, store, base, knows, result, taken, crashes, gameVars>>
 KeepMine(e) ==                      \* [Versions.keep] The edit becomes a version before it goes in
   /\ pc[e] = "keepMine"
-  /\ IF full THEN Go(e, "unlock") /\ Tell(e, "not saved") /\ UNCHANGED store
+  /\ \E disk \in Disk : IF disk = "is full" THEN Go(e, "unlock") /\ Tell(e, "not saved") /\ UNCHANGED store
      ELSE Go(e, "write") /\ store' = store \cup {Mine(e)} /\ UNCHANGED result
-  /\ UNCHANGED <<slot, temp, for, base, knows, lock, full, taken, crashes, gameVars>>
+  /\ UNCHANGED <<slot, temp, for, base, knows, lock, taken, crashes, gameVars>>
 Write(e) ==                         \* [write] under another name, flush, and rename to the name settle looks for
   /\ pc[e] = "write"
-  /\ IF full THEN Go(e, "unlock") /\ Tell(e, "not saved") /\ UNCHANGED <<slot, temp, for, taken>>
+  /\ \E disk \in Disk : IF disk = "is full" THEN Go(e, "unlock") /\ Tell(e, "not saved") /\ UNCHANGED <<slot, temp, for, taken>>
      ELSE IF Broken = "write in place"
      THEN Go(e, "writing") /\ slot' = Half /\ taken' = taken \cup {slot} /\ UNCHANGED <<temp, for, result>>
      ELSE Go(e, "swap") /\ temp' = Mine(e) /\ for' = <<e, "new", Mine(e), base[e]>> /\ UNCHANGED <<slot, taken, result>>
-  /\ UNCHANGED <<store, base, knows, lock, full, crashes, gameVars>>
+  /\ UNCHANGED <<store, base, knows, lock, crashes, gameVars>>
 WriteOn(e) ==                       \* only when it writes in place
   /\ pc[e] = "writing"
   /\ slot' = Mine(e) /\ Tell(e, "saved") /\ Go(e, "unlock")
-  /\ UNCHANGED <<temp, for, store, base, knows, lock, full, taken, crashes, gameVars>>
+  /\ UNCHANGED <<temp, for, store, base, knows, lock, taken, crashes, gameVars>>
 
 (* [settle] The same steps finish a save, and mend one that a crash cut      *)
 (* short. They start from the file beside the slot and its name alone:       *)
@@ -157,15 +156,15 @@ Swap(e) ==                          \* [exchange] renamex_np: RENAME_SWAP, or RE
   /\ IF (slot = None \/ Broken = "never look") /\ Owner = e /\ Kind = "new"
      THEN Tell(e, "saved") ELSE UNCHANGED result
   /\ knows' = IF slot = None /\ Kind = "new" THEN Seen ELSE knows
-  /\ UNCHANGED <<store, base, lock, full, crashes, game, saved, last, gaveUp>>
+  /\ UNCHANGED <<store, base, lock, crashes, game, saved, last, gaveUp>>
 StayOut(e) ==                       \* The user saw a save and the game has put it away: the edit doesn't fill the gap
   /\ pc[e] = "swap" /\ Stays
   /\ Go(e, "rest")
-  /\ UNCHANGED <<slot, temp, for, store, base, knows, result, lock, full, taken, crashes, gameVars>>
+  /\ UNCHANGED <<slot, temp, for, store, base, knows, result, lock, taken, crashes, gameVars>>
 Rest(e) ==                          \* [rest] longer than the game needs from opening a file to emptying it
   /\ pc[e] = "rest" /\ (~(game = "opened" /\ gameIn = "temp") \/ Broken = "no rest")
   /\ Go(e, "look")
-  /\ UNCHANGED <<slot, temp, for, store, base, knows, result, lock, full, taken, crashes, gameVars>>
+  /\ UNCHANGED <<slot, temp, for, store, base, knows, result, lock, taken, crashes, gameVars>>
 Look(e) ==
   /\ pc[e] = "look"
   /\ temp = Half => (gameIn # "temp" \/ Broken = "never wait")  \* [patience] while the game is writing it
@@ -174,16 +173,16 @@ Look(e) ==
        [] temp = ComesOut -> Go(e, "keepOut") /\ say("saved")
        [] OTHER           -> Go(e, IF Broken = "never put back" THEN "keepOut" ELSE "turn") /\ say("changed meanwhile")
   /\ knows' = IF temp = Half /\ temp = ComesOut /\ Kind = "new" THEN Seen ELSE knows
-  /\ UNCHANGED <<slot, temp, for, store, base, lock, full, taken, crashes, gameVars>>
+  /\ UNCHANGED <<slot, temp, for, store, base, lock, taken, crashes, gameVars>>
 KeepOut(e) ==                       \* [Versions.keep]
   /\ pc[e] = "keepOut"
-  /\ store' = IF full \/ Broken = "keep nothing" THEN store ELSE store \cup {temp}
+  /\ \E disk \in Disk : store' = IF disk = "is full" \/ Broken = "keep nothing" THEN store ELSE store \cup {temp}
   /\ Go(e, "drop")
-  /\ UNCHANGED <<slot, temp, for, base, knows, result, lock, full, taken, crashes, gameVars>>
+  /\ UNCHANGED <<slot, temp, for, base, knows, result, lock, taken, crashes, gameVars>>
 Turn(e) ==                          \* [turn] rename: what came out goes in, and what went in should come out
   /\ pc[e] = "turn"
   /\ for' = <<Owner, "back", temp, GoesIn>> /\ Go(e, "swap")
-  /\ UNCHANGED <<slot, temp, store, base, knows, result, lock, full, taken, crashes, gameVars>>
+  /\ UNCHANGED <<slot, temp, store, base, knows, result, lock, taken, crashes, gameVars>>
 Drop(e) ==                          \* [drop] unlink, but never a save that isn't kept
   /\ pc[e] = "drop"
   /\ IF temp \in store \cup {None} \/ Broken \in {"drop unkept", "keep nothing", "never look"}
@@ -192,21 +191,21 @@ Drop(e) ==                          \* [drop] unlink, but never a save that isn'
           /\ Go(e, Done(e)) /\ UNCHANGED result
      ELSE /\ UNCHANGED <<temp, for, gameIn>>          \* left there for the next start
           /\ Go(e, "unlock") /\ IF Owner = e THEN UNCHANGED result ELSE Tell(e, "not saved")
-  /\ UNCHANGED <<slot, store, base, knows, lock, full, taken, crashes, game, saved, last, gaveUp>>
+  /\ UNCHANGED <<slot, store, base, knows, lock, taken, crashes, game, saved, last, gaveUp>>
 Unlock(e) ==
   /\ pc[e] = "unlock"
   /\ lock' = IF lock = e THEN "free" ELSE lock
   /\ Go(e, "end")
-  /\ UNCHANGED <<slot, temp, for, store, base, knows, result, full, taken, crashes, gameVars>>
+  /\ UNCHANGED <<slot, temp, for, store, base, knows, result, taken, crashes, gameVars>>
 
 Crash(e) ==                         \* kill -9 at any step. The other editors find what is left
   /\ crashes < Crashes /\ pc[e] \notin {"open", "end"}
   /\ crashes' = crashes + 1 /\ Go(e, "end")
   /\ lock' = IF lock = e THEN "free" ELSE lock
-  /\ UNCHANGED <<slot, temp, for, store, base, knows, result, full, taken, gameVars>>
+  /\ UNCHANGED <<slot, temp, for, store, base, knows, result, taken, gameVars>>
 
 Next ==
-  \/ GameReplaces \/ GameMoves \/ GameMoved \/ GameOpens \/ GameEmpties \/ GameWrites \/ GameDies \/ DiskChanges
+  \/ GameReplaces \/ GameMoves \/ GameMoved \/ GameOpens \/ GameEmpties \/ GameWrites \/ GameDies
   \/ \E e \in Editors : Open(e) \/ Keep(e) \/ Lock(e) \/ KeepMine(e) \/ Write(e) \/ WriteOn(e) \/ Swap(e) \/ StayOut(e)
                         \/ Rest(e) \/ Look(e) \/ KeepOut(e) \/ Turn(e) \/ Drop(e) \/ Unlock(e) \/ Crash(e)
 Spec == Init /\ [][Next]_vars

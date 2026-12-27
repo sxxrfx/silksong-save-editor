@@ -70,6 +70,7 @@ public final class Session {
     public var back: (@escaping () -> Void) -> Void = { $0() }
     /// Only the app stays long enough to do something later.
     public var after: ((Double, @escaping () -> Void) -> Void)?
+    public var time = Time()
     public var savesAnyway = false
     public var gameRuns: () -> Bool = { Game.running() != nil }
     public var whenGameQuits: (@escaping () -> Void) -> Void = { _ in }
@@ -417,6 +418,7 @@ public final class Session {
         }
         var slot = slot
         if !gameRuns() { slot.rest = 0 }
+        slot.time = time
         let store = store, before = file, old = draft, number = number
         isBusy = true
         away { [weak self, slot] in

@@ -7,22 +7,38 @@
   drive.py try                one copy that stays until Return, to look around by hand
 
   --app PATH    another build     --out FOLDER    another place for the evidence
-  --any         also a build that is older than the sources
 
-Evidence goes to build/verified/<commit>/<feature>/ and stays. Everything else is gone at the end.
+Evidence goes to build/verified/<feature>/ and stays until the next run. Everything else is gone at the end.
 Nothing comes to the screen, and the clipboard, Finder and the user's saves are left alone.
+Three copies work at the same time. They get their commands over the socket, as from `silksong press` and the like in Terminal.
 """
-import base64, json, os, re, shutil, signal, socket, subprocess, sys, tempfile, time, traceback
+import base64, ctypes, json, os, shutil, signal, socket, subprocess, sys, tempfile, threading, time, traceback
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
-KEY = b'UKu52ePUBwetZ9wNX88o54dnfKRu0T1l'.hex()
+MADE = REPO / 'build/made'
+KEY = b'UKu52ePUBwetZ9wNX88o54dnfKRu0T1l'
 HEAD = bytes([0, 1, 0, 0, 0, 255, 255, 255, 255, 1, 0, 0, 0, 0, 0, 0, 0, 6, 1, 0, 0, 0])
 
 
-def aes(way, blocks):
-    return subprocess.run(['openssl', 'enc', way, '-aes-256-ecb', '-K', KEY], input=blocks, capture_output=True, check=True).stdout
+SYSTEM, PACKER = ctypes.CDLL('/usr/lib/libSystem.B.dylib'), ctypes.CDLL('/usr/lib/libcompression.dylib')
+PACKER.compression_decode_buffer.restype = ctypes.c_size_t
+
+
+def aes(way, text):
+    """`way` is 0 to encrypt and 1 to decrypt. `doctor` compares it with OpenSSL."""
+    out, count = ctypes.create_string_buffer(len(text) + 16), ctypes.c_size_t()
+    wrong = SYSTEM.CCCrypt(way, 0, 3, KEY, ctypes.c_size_t(32), None, text, ctypes.c_size_t(len(text)), out, ctypes.c_size_t(len(out)), ctypes.byref(count))
+    assert not wrong, f'AES says {wrong}'
+    return out.raw[:count.value]
+
+
+def unpack(packed, size):
+    out = ctypes.create_string_buffer(size + 1)
+    count = PACKER.compression_decode_buffer(out, ctypes.c_size_t(size + 1), packed, ctypes.c_size_t(len(packed)), None, 0x801)
+    assert count == size, 'a version is damaged'
+    return out.raw[:size]
 
 
 def read_save(path):
@@ -34,12 +50,12 @@ def read_save(path):
     at = len(HEAD)
     while file[at] > 127:
         at += 1
-    return json.loads(aes('-d', base64.b64decode(file[at + 1:-1], validate=True)))
+    return json.loads(aes(1, base64.b64decode(file[at + 1:-1], validate=True)))
 
 
 def write_save(path, save):
     """Saves the way the game does: a new file, renamed over the old one."""
-    body = base64.b64encode(aes('-e', json.dumps(save, separators=(',', ':'), ensure_ascii=False).encode()))
+    body = base64.b64encode(aes(0, json.dumps(save, separators=(',', ':'), ensure_ascii=False).encode()))
     length, size = len(body), b''
     while length > 127:
         size, length = size + bytes([length & 127 | 128]), length >> 7
@@ -65,7 +81,7 @@ class Feature:
         self.bench, self.name, self.out = bench, name, bench.out / name
         shutil.rmtree(self.out, ignore_errors=True)
         self.out.mkdir(parents=True)
-        self.lines, self.failed, self.checks = [], [], 0
+        self.lines, self.failed, self.checks, self.copies = [], [], 0, []
 
     def log(self, line):
         self.lines.append(line)
@@ -79,10 +95,21 @@ class Feature:
         return good
 
 
+def over(path, words):
+    """What the window answers to a command."""
+    with socket.socket(socket.AF_UNIX) as one:
+        one.settimeout(20)
+        one.connect(str(path))
+        one.sendall('\0'.join(words).encode())
+        one.shutdown(socket.SHUT_WR)
+        answer = b''.join(iter(lambda: one.recv(1 << 18), b''))
+    return answer[1:].decode().rstrip('\n'), answer[:1] == b'\1'
+
+
 class Copy:
     """In a home folder of its own, so that the app uses the places it would use for a user."""
 
-    def __init__(self, feature, slots=(1, 2, 3), settings='', start=True, short=False):
+    def __init__(self, feature, slots=(1, 2, 3), settings='', start=True, short=False, hurry=False):
         """macOS allows a socket 104 bytes, and cua-driver uses the whole path, so `short` keeps the folder's path short."""
         self.f, self.bench = feature, feature.bench
         self.home = Path(tempfile.mkdtemp(prefix='h', dir=self.bench.box))
@@ -96,23 +123,37 @@ class Copy:
         for file in self.bench.saves.iterdir():
             if int(file.name[4]) in slots:
                 shutil.copy2(file, self.saves)
+        # A socket's path can't be longer than 104 bytes, so there is a short way to its folder.
+        self.short = self.bench.box / f's{self.home.name[1:]}'
+        self.short.symlink_to(self.data)
         if settings:
             self.data.mkdir()
             (self.data / 'settings').write_text(settings + '\n')
-        self.env = {**os.environ, 'HOME': str(self.home), 'CFFIXED_USER_HOME': str(self.home), 'STANDIN': str(self.home), 'STANDIN_BOARD': 'silksong-' + self.home.name}
+        self.env = {**os.environ, 'HOME': str(self.home), 'CFFIXED_USER_HOME': str(self.home), 'STANDIN': str(self.home), 'DYLD_INSERT_LIBRARIES': str(MADE / 'othergames.dylib'), 'STANDIN_BOARD': 'silksong-' + self.home.name}
+        if hurry:
+            self.env['HURRY'] = 'yes'
         self.process, self.started = None, []
-        self.bench.copies.append(self)
+        feature.copies.append(self)
         if start:
             self.start()
 
     def start(self, *words):
-        self.process = subprocess.Popen([*self.words, '--hidden', *words], env={**self.env, 'DYLD_INSERT_LIBRARIES': str(self.bench.standin)}, stdin=subprocess.DEVNULL,
+        self.process = subprocess.Popen([*self.words, '--hidden', *words], env={**self.env, 'DYLD_INSERT_LIBRARIES': f"{MADE / 'standin.dylib'}:{MADE / 'othergames.dylib'}"}, stdin=subprocess.DEVNULL,
                                         stdout=subprocess.DEVNULL, stderr=(self.home / 'errors').open('a'))
         self.started.append(self.process)
         assert self.until(lambda: self.quiet('state')[1], 20), 'the app didn’t answer'
 
     def quiet(self, *words):
-        said = subprocess.run([*self.words, *map(str, words)], env=self.env, capture_output=True, text=True, timeout=20, stdin=subprocess.DEVNULL, cwd=self.home)
+        words = [*map(str, words)]
+        if words[0] in ('state', 'press', 'click', 'type', 'key', 'hover', 'screenshot', 'cua', 'quit'):
+            try:
+                return over(self.short / 'socket', words)
+            except (FileNotFoundError, ConnectionRefusedError):
+                return 'The window isn’t open. silksong opens it.', False
+        return self.terminal(*words)
+
+    def terminal(self, *words):
+        said = subprocess.run([*self.words, *words], env=self.env, capture_output=True, text=True, timeout=20, stdin=subprocess.DEVNULL, cwd=self.home)
         return (said.stdout + said.stderr).rstrip('\n'), said.returncode == 0
 
     def __call__(self, *words):
@@ -126,7 +167,7 @@ class Copy:
         while time.time() < end:
             if got := test():
                 return got
-            time.sleep(.03)
+            time.sleep(.015)
         return None
 
     def state(self):
@@ -167,7 +208,7 @@ class Copy:
     def kept(self, number):
         for file in sorted(self.data.glob(f'Versions/*/slot {number}/*.save')):
             head, _, packed = file.read_bytes().partition(b'\n')
-            data = subprocess.run(['compression_tool', '-decode', '-a', 'lzfse'], input=packed, capture_output=True, check=True).stdout
+            data = unpack(packed, int(head.split(b' ')[1]))
             yield json.loads(data) if head.startswith(b'dat') else data
 
     def player(self, number):
@@ -181,7 +222,11 @@ class Copy:
 
     def plays(self):
         self.f.log('      Silksong starts')
-        self.game = subprocess.Popen([self.bench.game])
+        # Each copy sees only the game in its own home. It has to be a file of its own: for a linked one macOS may tell the path of another copy's.
+        game = self.home / 'Hollow Knight Silksong'
+        if not game.exists():
+            shutil.copy2(MADE / 'game', game)
+        self.game = subprocess.Popen([game])
 
     def stops_playing(self):
         self.f.log('      Silksong quits')
@@ -221,20 +266,14 @@ class Bench:
     def __init__(self, app, out):
         self.app, self.program, self.out = app, app / 'Contents/MacOS/silksong', out
         self.box = Path(tempfile.mkdtemp(prefix='ssv')).resolve()
-        self.saves, self.standin, self.copies = self.box / 'saves', self.box / 'standin.dylib', []
-        run = lambda *words: subprocess.run([str(w) for w in words], capture_output=True, text=True, cwd=REPO)
-        made = run('clang', '-O', '-fobjc-arc', '-Wno-deprecated-declarations', '-Wno-objc-method-access', '-dynamiclib', '-framework', 'AppKit', HERE / 'standin.m', '-o', self.standin)
-        assert made.returncode == 0, made.stderr
-        self.game = self.box / 'Hollow Knight Silksong'
-        (self.box / 'game.c').write_text('#include <unistd.h>\nint main() { return sleep(300); }')
-        made = run('clang', self.box / 'game.c', '-o', self.game)
-        assert made.returncode == 0, made.stderr
-        made = run('.build/release/saver', 'make', self.saves, 'Resources/things')
-        assert made.returncode == 0, made.stderr
+        # Made-up saves, with dates as if they had been made just now.
+        self.saves = self.box / 'saves'
+        shutil.copytree(MADE / 'saves', self.saves)
+        later = time.time() - 2 * 3600 - (self.saves / 'user1.dat').stat().st_mtime
+        for file in self.saves.iterdir():
+            os.utime(file, (file.stat().st_mtime + later,) * 2)
 
     def close(self):
-        for copy in self.copies:
-            copy.end()
         shutil.rmtree(self.box, ignore_errors=True)
 
 
@@ -242,20 +281,17 @@ def git(*words):
     return subprocess.run(['git', *words], cwd=REPO, capture_output=True, text=True).stdout.strip()
 
 
-def doctor(app, any_build):
+def doctor(app):
     program, wrong = app / 'Contents/MacOS/silksong', []
     if not program.exists():
         return [f'{app} isn’t there. Build it with scripts/build.sh']
-    newest = max((p.stat().st_mtime, p) for folder in ('Sources', 'Resources', 'scripts') for p in (REPO / folder).rglob('*') if p.is_file())
-    if not any_build and newest[0] > program.stat().st_mtime:
-        wrong.append(f'{newest[1].relative_to(REPO)} is newer than the build. Build it with scripts/build.sh, or use --any')
-    if not (REPO / '.build/release/saver').exists():
-        wrong.append('There is nothing to make saves with: swift build -c release --product saver')
+    built = subprocess.run([REPO / 'scripts/build.sh', 'features'], capture_output=True, text=True)
+    if built.returncode:
+        return ['What the features need can’t be built: ' + built.stdout + built.stderr]
     if subprocess.run(['codesign', '--verify', '--strict', app], capture_output=True).returncode:
         wrong.append('The signature is broken')
-    # A program with that name, not a command that only mentions it, such as this search in another run.
-    if subprocess.run(['pgrep', '-f', '^[^ ]*/Hollow Knight [S]ilksong'], capture_output=True).returncode == 0:
-        wrong.append('Silksong is open, or something called like it. The editor would ask before each save')
+    if subprocess.run(['openssl', 'enc', '-aes-256-ecb', '-K', KEY.hex()], input=HEAD * 9, capture_output=True).stdout != aes(0, HEAD * 9):
+        wrong.append('This script encrypts in another way than OpenSSL')
     with tempfile.TemporaryDirectory() as home:
         said = subprocess.run([program, 'list'], env={**os.environ, 'HOME': home}, capture_output=True, text=True)
         if said.stderr.strip() != 'There are no Silksong saves on this Mac.':
@@ -270,8 +306,6 @@ def main():
         word = rest.pop(0)
         if word in ('--app', '--out'):
             options[word] = Path(rest.pop(0)).resolve()
-        elif word == '--any':
-            options[word] = True
         else:
             words.append(word)
     app = options.get('--app', REPO / 'build/Silksong Save Editor.app')
@@ -281,40 +315,52 @@ def main():
         return print(__doc__)
     if words[0] == 'list':
         return print('\n'.join(f'{name:24}{work.__doc__}' for name, work in features.items()))
-    wrong = doctor(app, '--any' in options)
+    wrong = doctor(app)
     if words[0] == 'doctor' or wrong:
         print('\n'.join(wrong) or f'Ready: {app}, {commit}')
         sys.exit(bool(wrong))
-    unknown = [name for name in words[1:] if name not in features]
+    chosen = [name for name in features if not words[1:] or any(name == word or name.startswith(word + '-') for word in words[1:])]
+    unknown = [word for word in words[1:] if not any(name == word or name.startswith(word + '-') for name in features)]
     if unknown:
         sys.exit(f'No feature is called {", ".join(unknown)}. drive.py list shows them.')
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(1))
-    bench = Bench(app, options.get('--out', REPO / 'build/verified' / commit))
-    result, bad = {}, False
-    try:
-        if words[0] == 'try':
-            copy = Copy(Feature(bench, 'try'))
-            print(f'export HOME="{copy.home}"\nalias silksong="{bench.program}"\n\nIt ends when you press Return here.')
-            return input()
-        for name in words[1:] or features:
+    bench = Bench(app, options.get('--out', REPO / 'build/verified'))
+    result, waiting, lock = {}, list(chosen), threading.Lock()
+
+    def lane():
+        while True:
+            with lock:
+                if not waiting:
+                    return
+                name = waiting.pop(0)
             f, start = Feature(bench, name), time.time()
             try:
                 features[name](f)
             except Exception:
                 f.check('it ran to the end', False, traceback.format_exc()[-480:])
-            for copy in bench.copies:
+            for copy in f.copies:
                 copy.end()
-            bench.copies = []
             (f.out / 'steps.txt').write_text(f'{name}: {features[name].__doc__}\n{app}, {commit}, {time.strftime("%Y-%m-%d %H:%M")}\n\n' + '\n'.join(f.lines) + '\n')
-            result[name] = {'passed': not f.failed, 'checks': f.checks, 'failed': f.failed}
-            bad |= bool(f.failed)
-            print(f'{"FAIL" if f.failed else "ok"}  {name:24}{f.checks} checks, {time.time() - start:.0f} s', *(f'\n      {what}' for what in f.failed), flush=True)
+            with lock:
+                result[name] = {'passed': not f.failed, 'checks': f.checks, 'failed': f.failed}
+                print(f'{"FAIL" if f.failed else "ok"}  {name:24}{f.checks} checks, {time.time() - start:.1f} s', *(f'\n      {what}' for what in f.failed), flush=True)
+    try:
+        if words[0] == 'try':
+            copy = Copy(Feature(bench, 'try'))
+            print(f'export HOME="{copy.home}"\nalias silksong="{bench.program}"\n\nIt ends when you press Return here.')
+            input()
+            return copy.end()
+        lanes = [threading.Thread(target=lane) for _ in range(3)]
+        for one in lanes:
+            one.start()
+        for one in lanes:
+            one.join()
         if not words[1:]:
             (bench.out / 'result.json').write_text(json.dumps({'commit': commit, 'features': result}, indent=2) + '\n')
-        print(f'Evidence: {bench.out}')
+        print(f'{sum(r["checks"] for r in result.values())} checks. Evidence: {bench.out}')
     finally:
         bench.close()
-    sys.exit(bad)
+    sys.exit(len(result) < len(chosen) or any(r['failed'] for r in result.values()))
 
 
 if __name__ == '__main__':

@@ -45,6 +45,9 @@ public func readFile(_ path: String) throws -> [UInt8] {
     }
 }
 
+/// Tests only note what is flushed, and don't wait for the disk.
+public nonisolated(unsafe) var flush: (Int32) -> Int32 = { fcntl($0, F_BARRIERFSYNC) < 0 ? fsync($0) : 0 }
+
 /// On return, macOS will put the file on the disk before anything that is written after it.
 func writeFile(_ path: String, _ bytes: [UInt8], mode: mode_t = 0o644) throws {
     let file = try check(open(path, O_WRONLY | O_CREAT | O_TRUNC | O_NOFOLLOW, mode), path)
@@ -58,7 +61,7 @@ func writeFile(_ path: String, _ bytes: [UInt8], mode: mode_t = 0o644) throws {
             done += count
         }
         fchmod(file, mode)
-        if fcntl(file, F_BARRIERFSYNC) < 0 { try check(fsync(file), path) }
+        try check(flush(file), path)
     } catch {
         unlink(path)
         throw error
@@ -104,6 +107,13 @@ public func now() -> Double {
     var time = timespec()
     clock_gettime(CLOCK_REALTIME, &time)
     return Double(time.tv_sec) + Double(time.tv_nsec) / 1e9
+}
+
+/// Tests hand in a clock that jumps, so that they prove the waiting without doing it.
+public struct Time {
+    public var now: () -> Double = Files.now
+    public var pause: (Double) -> Void = { usleep(UInt32($0 * 1e6)) }
+    public init() {}
 }
 
 public func real(_ path: String) -> String? {

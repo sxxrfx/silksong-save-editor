@@ -3,19 +3,26 @@ import Darwin
 import Files
 
 /// The game's steps have the names they have in `Saving.tla`.
-public final class World {
-    public enum GameStep: String, CaseIterable, Sendable {
+final class World {
+    enum GameStep: String, CaseIterable, Sendable {
         case replaces, moves, moved, opens, empties, writes, dies
     }
 
-    public let root: String, folder: String, versions: Versions
-    public var slot: Slot
+    let root: String, folder: String, versions: Versions
+    var slot: Slot
     private let size: Int, notes: String
     private var file: Int32 = -1
     private var log: Int32
 
-    /// A test that fills the disk keeps `notes` on another one.
-    public init(_ root: String, size: Int = 300, fresh: Bool = true, notes: String? = nil) {
+    /// The files that the game wrote, whatever their names are now.
+    private(set) var games: Set<UInt64> = []
+    /// How long the slot has waited, by a clock that jumps instead of waiting.
+    var waited = 0.0
+    /// For a game that dies halfway, which is worth giving up on early.
+    var hurries = false
+
+    /// A test that fills the disk keeps `notes` on another one. Only with other processes around does the slot really have to wait.
+    init(_ root: String, size: Int = 300, fresh: Bool = true, notes: String? = nil, waits: Bool = false) {
         self.root = root
         self.size = size
         folder = root + "/saves"
@@ -27,28 +34,42 @@ public final class World {
         self.notes = notes ?? root + "/log"
         log = open(self.notes, O_RDWR | O_CREAT | O_APPEND, 0o644)
         slot = Slot(folder + "/user1.dat")
-        slot.rest = 0
+        if waits {
+            slot.rest = 0
+            slot.time.pause = { if $0 > 0 { usleep(200) } }
+        } else {
+            slot.time.now = { [unowned self] in now() + waited }
+            slot.time.pause = { [unowned self] in waited += max($0, hurries ? 4 : 0) }
+        }
         if fresh { put(folder + "/user1.dat", World.save("game", 0, size)) }
     }
 
     deinit { close(log) }
 
-    public static func save(_ who: String, _ number: Int, _ size: Int = 300) -> [UInt8] {
+    private static var made: [String: [UInt8]] = [:], lock = os_unfair_lock()
+
+    static func save(_ who: String, _ number: Int, _ size: Int = 300) -> [UInt8] {
+        let name = "\(who) \(number) \(size)"
+        // Some tests make their saves in several threads.
+        os_unfair_lock_lock(&lock)
+        defer { os_unfair_lock_unlock(&lock) }
+        if let save = made[name] { return save }
         var dice = Dice(UInt64(number) &+ 77), pad = ""
         while pad.utf8.count < size { pad += String(dice.next(), radix: 36) }
         let text = "{\"playerData\":{\"silkMax\":9,\"geo\":\(number),\"who\":\"\(who)\",\"pad\":\"\(pad)\"},\"sceneData\":{}}"
-        return Container.close(Array(text.utf8), wrapped: true, aes)
+        made[name] = Container.close(Array(text.utf8), wrapped: true, aes)
+        return made[name]!
     }
 
     @discardableResult
     private func put(_ path: String, _ bytes: [UInt8]) -> Bool {
         let file = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0o644)
         defer { close(file) }
-        return bytes.withUnsafeBytes { Darwin.write(file, $0.baseAddress, bytes.count) } == bytes.count && fsync(file) == 0
+        var info = stat()
+        fstat(file, &info)
+        games.insert(info.st_ino)
+        return bytes.withUnsafeBytes { Darwin.write(file, $0.baseAddress, bytes.count) } == bytes.count
     }
-
-    /// Only a game that dies halfway is worth giving up on early. Otherwise a busy Mac could look like a dead game.
-    public func expect(_ run: [GameStep]) { if run.contains(.dies) { slot.patience = 0.03 } }
 
     private var lines: [(step: GameStep, gone: String?)] {
         String(decoding: (try? readAll(notes)) ?? [], as: UTF8.self).split(separator: "\n").compactMap {
@@ -60,11 +81,11 @@ public final class World {
     private var steps: [GameStep] { lines.map(\.step) }
 
     /// `Slot.rest` is longer than this lasts. A test has to see to it.
-    public var hasJustOpened: Bool { steps.last == .opens }
+    var hasJustOpened: Bool { steps.last == .opens }
 
     private var saves: Int { steps.filter { [.replaces, .moved, .writes].contains($0) }.count }
 
-    public func can(_ step: GameStep) -> Bool {
+    func can(_ step: GameStep) -> Bool {
         let last = steps.last
         return switch step {
         case .replaces, .moves, .opens: last != .moves && last != .opens && last != .empties && (step == .replaces || access(slot.path, F_OK) == 0)
@@ -76,7 +97,7 @@ public final class World {
     }
 
     @discardableResult
-    public func game(_ step: GameStep) -> Bool {
+    func game(_ step: GameStep) -> Bool {
         let next = World.save("game", saves + 1, size), new = folder + "/user1.dat.new", old = folder + "/user1.dat.bak1"
         var gone: [UInt8]?
         switch step {
@@ -148,12 +169,12 @@ public final class World {
     private var beside: [String] { names(in: folder).filter { $0.hasPrefix(".user1.dat.") && !$0.hasSuffix(".part") } }
 
     /// Only the game can leave the slot half written or empty, never an editor.
-    public func isWholeNow() -> Bool {
+    func isWholeNow() -> Bool {
         if let bytes = try? readAll(slot.path), isWhole(bytes) { return true }
         return steps.contains(.empties) || steps.last == .moves || steps.last == .dies
     }
 
-    public func problems(_ edits: [(save: [UInt8], from: [UInt8], outcome: Slot.Outcome?)]) -> [String] {
+    func problems(_ edits: [(save: [UInt8], from: [UInt8], outcome: Slot.Outcome?)]) -> [String] {
         var wrong: [String] = []
         let now = try? readAll(slot.path)
         if !isWholeNow() { wrong.append("AlwaysWhole") }
@@ -179,7 +200,22 @@ public final class World {
         return wrong
     }
 
-    public var left: Int { beside.count }
+    var left: Int { beside.count }
+
+    /// All files and what is in them. A version's name begins with its time, which only counts for the order.
+    var shows: String {
+        let saves = names(in: folder).sorted().map { "\($0) \((try? fingerprint(readAll(folder + "/" + $0))) ?? "")" }
+        let kept = versions.all().map { "\($0.kind) \($0.print) \(versions.note($0)) \((try? fingerprint(versions.read($0))) ?? "damaged")" }
+        let others = names(in: versions.folder).filter { !$0.hasSuffix(".save") }.map { _ in "part" }
+        return (saves + kept + others + lines.map { "\($0.step) \($0.gone ?? "")" }).joined(separator: "\n")
+    }
 }
 
 private func readAll(_ path: String) throws -> [UInt8] { try Files.readFile(path) }
+
+/// A folder with what is in it. A link goes, and what it points to stays.
+func removeAll(_ path: String) {
+    if unlink(path) == 0 { return }
+    names(in: path).forEach { removeAll(path + "/" + $0) }
+    rmdir(path)
+}

@@ -1,15 +1,24 @@
 #!/bin/sh
-set -e
-saver=$(cd "$(dirname "${1:-.build/release/saver}")" && pwd)/saver
-work=$(mktemp -d)
-disk=$(hdiutil attach -nomount ram://49152 2>/dev/null | tr -d ' \t')
-mkdir "$work/disk" "$work/notes"
-trap 'umount "$work/disk" 2>/dev/null; hdiutil detach -quiet "$disk"; rmdir "$work/disk"; rm -r "${work:?}"' EXIT
-newfs_apfs -v silksong-full "$disk" >/dev/null
-volume=
-until [ -n "$volume" ]; do
-  sleep 0.2
-  volume=$(diskutil apfs list | grep -B 9 "Physical Store ${disk#/dev/}$\|Physical Store ${disk#/dev/} " | sed -n 's/.*Container \(disk[0-9]*\).*/\1/p' | tail -1)
-done
-mount -t apfs -o nobrowse "/dev/${volume}s1" "$work/disk"
-perl -e 'alarm shift; exec @ARGV' "${LIMIT:-240}" "$saver" full "$work/disk" "$work/notes"
+# Saves on small disks in memory that are really full. Run it from anywhere; it needs scripts/build.sh tests.
+# Four disks at the same time, each with a quarter of the saves.
+cd "$(dirname "$0")/../../.."
+tests=$PWD/${1:-build/made/tests}
+part() (
+  set -e
+  work=$(mktemp -d)
+  disk=$(hdiutil attach -nomount ram://49152 2>/dev/null | tr -d ' \t')
+  mkdir "$work/disk" "$work/notes"
+  trap 'umount "$work/disk" 2>/dev/null; hdiutil detach -quiet "$disk"; rmdir "$work/disk"; rm -r "${work:?}"' EXIT
+  newfs_apfs -v silksong-full "$disk" >/dev/null
+  volume=
+  until [ -n "$volume" ]; do
+    volume=$(diskutil apfs list | grep -B 9 "Physical Store ${disk#/dev/}$\|Physical Store ${disk#/dev/} " | sed -n 's/.*Container \(disk[0-9]*\).*/\1/p' | tail -1)
+  done
+  mount -t apfs -o nobrowse "/dev/${volume}s1" "$work/disk"
+  perl -e 'alarm shift; exec @ARGV' "${LIMIT:-240}" "$tests" full "$work/disk" "$work/notes" "$1" 4
+)
+running=
+for one in 0 1 2 3; do part $one & running="$running $!"; done
+bad=0
+for one in $running; do wait "$one" || bad=1; done
+exit $bad

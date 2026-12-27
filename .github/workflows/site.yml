@@ -1,33 +1,39 @@
-name: Test and publish
+name: Browser editor
 on:
   push:
     branches: [main]
+    paths: &files [app/**, test/**, serve.py, .github/workflows/site.yml]
   pull_request:
+    paths: *files
 permissions:
   contents: read
+concurrency:
+  group: site-${{ github.ref }}
+  # A newer push replaces an older check, but never stops a website that is being published.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   test:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
       - run: node --test test/*.test.js
+  # One machine tests and publishes, so nothing waits for a second one. A failed test stops it before the website changes.
   publish:
-    if: github.ref == 'refs/heads/main'
-    needs: test
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
+      contents: read
       pages: write
       id-token: write
-    concurrency:
-      group: pages
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+      - run: node --test test/*.test.js
       - uses: actions/upload-pages-artifact@v4
         with:
           path: app

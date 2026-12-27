@@ -35,9 +35,9 @@ Measured on 26 December 2026 on this Mac (macOS 27.4, 16 GB) with a made-up save
 | Save | 126 ms (63 to 652) | 42 ms (18 to 500) | 3 times |
 | Start, with the browser's own start | 848 ms (502 to 1,851) | 323 ms (223 to 1,179) | 2.6 times |
 | Start, with the browser already open | 325 ms (207 to 974) | 371 ms (198 to 1,849) | No better. It was faster in 8 of 20 turns |
-| Lines of code, with tests | 2,009 | 7,877 | 3.9 times more |
+| Lines of code, with tests | 2,009 | 8,344 | 4.2 times more |
 
-**The aim was a tenth of everything, and half at the least.** Nothing reached a tenth. Size, memory, opening and saving are at half or below. Starting is only below half when the browser has to start too. The code grew: versions, going back, a command line, a socket for agents, VoiceOver and a window that draws itself are new, and 1,907 of the lines are tests.
+**The aim was a tenth of everything, and half at the least.** Nothing reached a tenth. Size, memory, opening and saving are at half or below. Starting is only below half when the browser has to start too. The code grew: versions, going back, a command line, a socket for agents, VoiceOver and a window that draws itself are new, and 2,199 of the lines are tests.
 
 How it was counted:
 

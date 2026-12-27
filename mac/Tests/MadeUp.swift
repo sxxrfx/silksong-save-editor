@@ -1,10 +1,10 @@
 import Core
 
-public struct Dice: RandomNumberGenerator {
+struct Dice: RandomNumberGenerator {
     var state: UInt64
-    public init(_ seed: UInt64) { state = seed &* 0x9E37_79B9_7F4A_7C15 | 1 }
+    init(_ seed: UInt64) { state = seed &* 0x9E37_79B9_7F4A_7C15 | 1 }
 
-    public mutating func next() -> UInt64 {
+    mutating func next() -> UInt64 {
         state ^= state << 13
         state ^= state >> 7
         state ^= state << 17
@@ -12,8 +12,8 @@ public struct Dice: RandomNumberGenerator {
     }
 }
 
-public enum MadeUp {
-    public static func save(_ book: Book, progress: Double, seed: UInt64 = 1, scenes: Int = 1500) -> [UInt8] {
+enum MadeUp {
+    static func save(_ book: Book, progress: Double, seed: UInt64 = 1, scenes: Int = 1500) -> [UInt8] {
         var dice = Dice(seed), fields: [Json.Field] = [], known: Set<String> = []
         func put(_ name: String, _ value: Json) { if known.insert(name).inserted { fields.append(Json.Field(name, value)) } }
         func part(_ range: ClosedRange<Int>) -> Json {

@@ -4,7 +4,7 @@ One file for each thing a user can do. The function with the same name in `../fe
 
 ## Before each
 
-`../drive.py doctor` passes, and `scripts/build.sh` has run since the last change. Each feature starts its own copy with four made-up slots: slot 1 is 63% complete with eight older copies kept by the game, slot 2 is 37%, slot 3 is 3%, and slot 4 is empty.
+`../drive.py doctor` passes, and `scripts/build.sh all` has run since the last change. Each feature starts its own copy with four made-up slots: slot 1 is 63% complete with eight older copies kept by the game, slot 2 is 37%, slot 3 is 3%, and slot 4 is empty.
 
 ## Driving
 
@@ -12,7 +12,7 @@ One file for each thing a user can do. The function with the same name in `../fe
 
 ## Proof
 
-`steps.txt` and the pictures in `build/verified/<commit>/<name>/`. A check of a file counts for more than a check of the window. A picture has to be looked at.
+`steps.txt` and the pictures in `build/verified/<name>/`. A check of a file counts for more than a check of the window. A picture has to be looked at.
 
 ## The shape of a file
 

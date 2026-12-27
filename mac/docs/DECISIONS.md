@@ -21,3 +21,9 @@
 **Strong color is only for three moments.** The overview, "saved, and your old save is kept" and the first start have large tiles, big numbers and motion. Editing has a calm panel, plain rows and one lilac accent, and nothing moves between a change and its value. A change that isn't saved, a number that was refused and a damaged file are always told in words too.
 
 **The window answers the Command keys itself.** In about 1 of 100 starts the menu of macOS ignored them until the menu was opened once. Now the window looks a key up in the same list that fills the menu.
+
+**A check runs again only when something it reads has changed.** `./check` asks for each part whether it has passed on exactly these files, tools and system before. If so, that proof still holds, and it isn't made again. `./check --fresh` believes nothing and runs everything. On GitHub only what this Mac can't prove is checked: that a fresh clone builds and passes on another Mac.
+
+**The tests hand in the time.** The editor waits for a second here and ten seconds there, and a test that really waits proves no more than one whose clock jumps. So `Slot` and `Session` get their clock from outside. Killed editors are tested on pictures of the folder at each step, and a few editors that are really killed show that the pictures are true.
+
+**The app is compiled as three libraries and a window.** The tests are linked with the same three libraries, so they run the code that ships. After a change inside a function, only its own library is compiled again. The program is 84 KB larger than when it was compiled in one piece.
